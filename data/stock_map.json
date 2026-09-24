@@ -1,0 +1,5702 @@
+{
+"AADH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AAEA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AAFH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AAGI": {
+"name": "AIA Group Limited",
+"sym": "HKEX:1299",
+"type": "stock"
+},
+"AARE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AAUK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AAXN": {
+"name": "Axon Enterprise Inc",
+"sym": "NASDAQ:AXON",
+"type": "stock"
+},
+"ABB": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ABC": {
+"name": "Cencora, Inc.",
+"sym": "NYSE:COR",
+"type": "stock"
+},
+"ABGF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ABLC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ABPL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ABQF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ABS": {
+"name": "Albertsons Companies, Inc. Class A",
+"sym": "NYSE:ACI",
+"type": "stock"
+},
+"ABUP": {
+"name": "Abu Dhabi Ports Company PJSC",
+"sym": "ADX:ADPORTS",
+"type": "stock"
+},
+"ABYR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ACHN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ACSAY": {
+"name": null,
+"sym": "DUS:USQ24249AA4",
+"type": "bond"
+},
+"ACSBL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ACUE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ADAI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ADIB": {
+"name": null,
+"sym": "DUS:XS264245427",
+"type": "bond"
+},
+"ADNOC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ADOX": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ADRJF": {
+"name": "Empresa Nacional de Telecomunicaciones S.A.",
+"sym": "BCS:ENTEL",
+"type": "stock"
+},
+"ADSL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ADUP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ADVO": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ADVS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AEBV": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AEBZ": {
+"name": "Anadolu Efes Biracilik ve Malt Sanayii A.S.",
+"sym": "BIST:AEFES",
+"type": "stock"
+},
+"AECA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AEGF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AEL": {
+"name": "American National Group Inc Depositary Shs Repr 1/1000th Pfd Rgstrd Shs Series D",
+"sym": "DUS:US25676AQ0",
+"type": "bond"
+},
+"AFNT": {
+"name": null,
+"sym": "NYSE:GNL",
+"type": "stock"
+},
+"AGR": {
+"name": null,
+"sym": "DUS:US5351WAB9",
+"type": "bond"
+},
+"AGREC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AGVR": {
+"name": "YPF SA Sponsored ADR Class D",
+"sym": "BCBA:YPDDB",
+"type": "stock"
+},
+"AHO": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AHSW": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AIBRF": {
+"name": "AIB Group PLC",
+"sym": "AQUISEU:A5GI",
+"type": "stock"
+},
+"AICU": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AIGG": {
+"name": null,
+"sym": "DUS:US138EBP8",
+"type": "bond"
+},
+"AJGG": {
+"name": "Arthur J. Gallagher & Co.",
+"sym": "NYSE:AJG",
+"type": "stock"
+},
+"AJMN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AKBN": {
+"name": "Akbank T.A.S.",
+"sym": "BIST:AKBNK",
+"type": "stock"
+},
+"AKCPF": {
+"name": "Asustek Computer Inc.",
+"sym": "TWSE:2357",
+"type": "stock"
+},
+"AKTG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AKU": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AL": {
+"name": null,
+"sym": "DUS:US914AAK8",
+"type": "bond"
+},
+"ALDS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ALFF": {
+"name": "Nemak SAB de CV",
+"sym": "BMV:NEMAK/A",
+"type": "stock"
+},
+"ALFFF": {
+"name": "Sigma Foods, S.A.B. de C.V.",
+"sym": "BMV:SIGMAF/A",
+"type": "stock"
+},
+"ALHT": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ALIA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ALIZF": {
+"name": "Allianz SE",
+"sym": "XETR:ALV",
+"type": "stock"
+},
+"ALJW": {
+"name": null,
+"sym": "DUS:XS319947485",
+"type": "bond"
+},
+"ALLVF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ALMA": {
+"name": "Alinma Bank",
+"sym": null,
+"type": null
+},
+"ALPV": {
+"name": "Alpek, S.A.B. de C.V. Class A",
+"sym": "BMV:ALPEK/A",
+"type": "stock"
+},
+"ALRJF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ALTMW": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ALTW": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ALUV": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AMEK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AMGGF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AMHK": {
+"name": null,
+"sym": "DUS:USG05891AL3",
+"type": "bond"
+},
+"AMIP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AMKB": {
+"name": "A.P. Moller - Maersk A/S Class A",
+"sym": "OMXCOP:MAERSK_A",
+"type": "stock"
+},
+"AMRG": {
+"name": null,
+"sym": "DUS:US2344BAA4",
+"type": "bond"
+},
+"AMUV": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ANBS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ANCU": {
+"name": "Alimentation Couche-Tard Inc.",
+"sym": "TSX:ATD",
+"type": "stock"
+},
+"ANFGF": {
+"name": "Antofagasta plc",
+"sym": "LSE:ANTO",
+"type": "stock"
+},
+"ANGF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ANRB": {
+"name": "Antero Resources Corporation",
+"sym": "NYSE:AR",
+"type": "stock"
+},
+"ANRTY": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ANTM": {
+"name": "Elevance Health, Inc.",
+"sym": "NYSE:ELV",
+"type": "stock"
+},
+"ANTR": {
+"name": null,
+"sym": "DUS:US440KAD5",
+"type": "bond"
+},
+"ANZ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AOG": {
+"name": null,
+"sym": "NYSE:OVV",
+"type": "stock"
+},
+"APCE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"APTO": {
+"name": null,
+"sym": null,
+"type": null
+},
+"APTW": {
+"name": null,
+"sym": null,
+"type": null
+},
+"APUK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AQDT": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ARCH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ARCJ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ARHPF": {
+"name": "Arch Capital Group Ltd.",
+"sym": "NASDAQ:ACGL",
+"type": "stock"
+},
+"ARKA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ARSU": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ASGN": {
+"name": "Everforth, Inc.",
+"sym": "NYSE:EFOR",
+"type": "stock"
+},
+"ASHT": {
+"name": "Sunbelt Rentals Holdings Inc",
+"sym": "NYSE:SUNB",
+"type": "stock"
+},
+"ASLK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ASOZ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ASUF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ASUK": {
+"name": "Al Dar Properties",
+"sym": "ADX:ALDAR",
+"type": "stock"
+},
+"ATDD": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ATHN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ATHU": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AUGS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AUPZ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AUSZ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AUY": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AVB": {
+"name": "AvalonBay Communities, Inc.",
+"sym": "DUS:US5348EBG3",
+"type": "bond"
+},
+"AVGRF": {
+"name": null,
+"sym": "DUS:XS293278768",
+"type": "bond"
+},
+"AVIQ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AVIZF": {
+"name": "Advanced Info Service Public Co., Ltd.",
+"sym": "SET:ADVANC",
+"type": "stock"
+},
+"AVNC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AVNO": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AVOL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AXAHF": {
+"name": "AXA SA",
+"sym": "EURONEXT:CS",
+"type": "stock"
+},
+"AXCA": {
+"name": "Sixth Street Specialty Lending, Inc.",
+"sym": "NYSE:TSLX",
+"type": "stock"
+},
+"AXIB": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AXL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AXNT": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AYDM": {
+"name": "Aydem Yenilenebilir Enerji AS",
+"sym": "BIST:AYDEM",
+"type": "stock"
+},
+"AZBJ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AZLL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"AZVC": {
+"name": "VINCI SA",
+"sym": "EURONEXT:DG",
+"type": "stock"
+},
+"BACB": {
+"name": null,
+"sym": "DUS:0CFD",
+"type": "bond"
+},
+"BAESF": {
+"name": "BAE Systems plc",
+"sym": "LSE:BA.",
+"type": "stock"
+},
+"BAIN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BAMX": {
+"name": null,
+"sym": "DUS:USU09513KU2",
+"type": "bond"
+},
+"BAPC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BAPX": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BAYZ": {
+"name": null,
+"sym": "DUS:USU07265AF5",
+"type": "bond"
+},
+"BBGG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BBL": {
+"name": null,
+"sym": "DUS:US55451AV0",
+"type": "bond"
+},
+"BBND": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BCCLF": {
+"name": "Becle, S.A.B. de C.V.",
+"sym": "BMV:CUERVO",
+"type": "stock"
+},
+"BCUL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BDLL": {
+"name": "Broadstone Net Lease, Inc.",
+"sym": null,
+"type": null
+},
+"BDOE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BDRB": {
+"name": "Bombardier Inc. Class A",
+"sym": "TSX:BBD.A",
+"type": "stock"
+},
+"BDVSF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BEIG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BEPO": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BESA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BEUS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BF": {
+"name": "Brown-Forman Corporation Class A",
+"sym": "NYSE:BF.A",
+"type": "stock"
+},
+"BFDC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BFDM": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BGF": {
+"name": "B&G Foods, Inc.",
+"sym": "NYSE:BGS",
+"type": "stock"
+},
+"BHTI": {
+"name": "Bharti Airtel Limited",
+"sym": "NSE:BHARTIARTL",
+"type": "stock"
+},
+"BIHS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BIN": {
+"name": "Waste Connections, Inc.",
+"sym": "TSX:WCN",
+"type": "stock"
+},
+"BIOS": {
+"name": "Option Care Health Inc",
+"sym": "NASDAQ:OPCH",
+"type": "stock"
+},
+"BJAS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BJLS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BK": {
+"name": "Bank of New York Mellon Corp",
+"sym": "NYSE:BNY",
+"type": "stock"
+},
+"BKFCF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BKHPF": {
+"name": "Bank Hapoalim BM",
+"sym": "TASE:POLI",
+"type": "stock"
+},
+"BKRIF": {
+"name": "Bank of Ireland Group Plc",
+"sym": "AQUISEU:BIRGI",
+"type": "stock"
+},
+"BKUG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BLL": {
+"name": "Ball Corporation",
+"sym": "NYSE:BALL",
+"type": "stock"
+},
+"BLMIF": {
+"name": "Bank Leumi Le-Israel B.M.",
+"sym": "TASE:LUMI",
+"type": "stock"
+},
+"BLPG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BLRI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BMCD": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BMFA": {
+"name": "B3 SA - Brasil, Bolsa, Balcao",
+"sym": "BMFBOVESPA:B3SA3",
+"type": "stock"
+},
+"BMUSY": {
+"name": "Bank Muscat SAOG",
+"sym": "BAHRAIN:BMUSC",
+"type": "stock"
+},
+"BNDV": {
+"name": "Banco Davivienda SA Pfd",
+"sym": "BVC:PFDAVVNDA",
+"type": "stock"
+},
+"BNPQF": {
+"name": "BNP Paribas S.A. Class A",
+"sym": "EURONEXT:BNP",
+"type": "stock"
+},
+"BNQP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BNRH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BNSH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BORI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BOSF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BPIFF": {
+"name": "Bank of the Philippine Islands",
+"sym": "PSE:BPI",
+"type": "stock"
+},
+"BPL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BRCM": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BRFD": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BRFS": {
+"name": null,
+"sym": "DUS:USP1905CAJ9",
+"type": "bond"
+},
+"BRK": {
+"name": null,
+"sym": "DUS:FH3A",
+"type": "bond"
+},
+"BSFFF": {
+"name": null,
+"sym": "DUS:XS316905218",
+"type": "bond"
+},
+"BSFR": {
+"name": "Banque Saudi Fransi",
+"sym": null,
+"type": null
+},
+"BSKL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BSRF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BSUK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BSWI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BT": {
+"name": null,
+"sym": "LSE:70TD",
+"type": "bond"
+},
+"BTIRS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BULY": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BWIG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BWU": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BWY": {
+"name": null,
+"sym": null,
+"type": null
+},
+"BYTG": {
+"name": null,
+"sym": "DUS:US5971BAM1",
+"type": "bond"
+},
+"BZID": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CAHH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CANT": {
+"name": null,
+"sym": "DUS:USU13809AM7",
+"type": "bond"
+},
+"CAPZ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CARC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CBAAU": {
+"name": "Commonwealth Bank of Australia",
+"sym": "ASX:CBA",
+"type": "stock"
+},
+"CBAU": {
+"name": "Commonwealth Bank of Australia",
+"sym": "ASX:CBA",
+"type": "stock"
+},
+"CBDB": {
+"name": "Commercial Bank of Dubai(PSC)",
+"sym": "DFM:CBD",
+"type": "stock"
+},
+"CBG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CBOE": {
+"name": "Cboe Global Markets Inc",
+"sym": "CBOE:CBOE",
+"type": "stock"
+},
+"CBQF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CBTU": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CCDBF": {
+"name": "CCL Industries Inc. Class A",
+"sym": "TSX:CCL.A",
+"type": "stock"
+},
+"CCPNF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CDEL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CDFL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CDMB": {
+"name": "Compania de Minas Buenaventura SAA",
+"sym": "BVL:BUENAVC1",
+"type": "stock"
+},
+"CDPQ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CDWC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CDYA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CEAE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CELL": {
+"name": null,
+"sym": "DUS:USA4S42PAA3",
+"type": "bond"
+},
+"CFCG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CFDE": {
+"name": "Corporacion Financiera de Desarrollo SA",
+"sym": "BVL:COFIDCC1",
+"type": "stock"
+},
+"CFEK": {
+"name": "CFE Fibra E Series A",
+"sym": null,
+"type": null
+},
+"CFUH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CGKEY": {
+"name": "Chugoku Electric Power Co., Inc.",
+"sym": "TSE:9504",
+"type": "stock"
+},
+"CGOV": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CGPN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CHAF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CHBI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CHCJF": {
+"name": "China Construction Bank Corporation Class A",
+"sym": "SSE:601939",
+"type": "stock"
+},
+"CHGCY": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CHGHK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CHIN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CHK": {
+"name": null,
+"sym": "NASDAQ:EXE",
+"type": "stock"
+},
+"CHPH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CIAG": {
+"name": null,
+"sym": "BCBA:CP38C",
+"type": "bond"
+},
+"CICHY": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CIFAF": {
+"name": "CI Financial Corp.",
+"sym": null,
+"type": null
+},
+"CIHKY": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CIIHF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CILJF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CIOF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CITQ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CIVF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CIVI": {
+"name": null,
+"sym": "NYSE:SM",
+"type": "stock"
+},
+"CIXPF": {
+"name": "CaixaBank SA",
+"sym": "BME:CABK",
+"type": "stock"
+},
+"CKHUF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CKISF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CLLP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CLPH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CLR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CLSR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CLYX": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CMA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CMCLY": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CMCS": {
+"name": "Comcast Corporation Class A",
+"sym": "NASDAQ:CMCSA",
+"type": "stock"
+},
+"CMFE": {
+"name": null,
+"sym": "DUS:USP30179CR7",
+"type": "bond"
+},
+"CMHS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CMLP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CMPO": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CMTD": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CNCO": {
+"name": "Cencosud S.A.",
+"sym": "BCS:CENCOSUD",
+"type": "stock"
+},
+"CNHI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CNHK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CNMLF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CNNG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CNRD": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CNSWF": {
+"name": "Constellation Software Inc.",
+"sym": "TSX:CSU",
+"type": "stock"
+},
+"COBQ": {
+"name": "Commercial Bank of Dubai(PSC)",
+"sym": "DFM:CBD",
+"type": "stock"
+},
+"COCA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CONTF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"COSF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"COSH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"COUS": {
+"name": null,
+"sym": "DUS:US222793AA9",
+"type": "bond"
+},
+"COX": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CPBJ": {
+"name": "Campbell's Company",
+"sym": "NASDAQ:CPB",
+"type": "stock"
+},
+"CPIP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CPMA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CPO": {
+"name": "Ingredion Incorporated",
+"sym": "NYSE:INGR",
+"type": "stock"
+},
+"CPTHF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CRAR": {
+"name": "Credit Agricole SA",
+"sym": "EURONEXT:ACA",
+"type": "stock"
+},
+"CRES": {
+"name": "IRSA Inversiones y Representaciones SA",
+"sym": "BCBA:IRSA.CI",
+"type": "stock"
+},
+"CRET": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CRNU": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CS": {
+"name": "Credit Suisse Group AG Sponsored ADR",
+"sym": "BX:0UB",
+"type": "stock"
+},
+"CSCCF": {
+"name": "Capstone Copper Corp.",
+"sym": "TSX:CS",
+"type": "stock"
+},
+"CSH": {
+"name": "Enova International Inc",
+"sym": "NYSE:ENVA",
+"type": "stock"
+},
+"CSLF": {
+"name": null,
+"sym": "DUS:USG2584CAC0",
+"type": "bond"
+},
+"CSMS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CSPE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CTL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CTRP": {
+"name": "Trip.com Group Ltd.",
+"sym": "HKEX:9961",
+"type": "stock"
+},
+"CTRYF": {
+"name": "Country Garden Holdings Co. Ltd.",
+"sym": "HKEX:2007",
+"type": "stock"
+},
+"CTTG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CUGG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CURLF": {
+"name": "Curaleaf Holdings, Inc.",
+"sym": "TSX:CURA",
+"type": "stock"
+},
+"CUYY": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CVHS": {
+"name": "Telecom Argentina SA Class B",
+"sym": "BCBA:TECO2.CI",
+"type": "stock"
+},
+"CVRE": {
+"name": "CVR Energy, Inc.",
+"sym": "NYSE:CVI",
+"type": "stock"
+},
+"CVXG": {
+"name": null,
+"sym": "DUS:XS325155256",
+"type": "bond"
+},
+"CWSD": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CXAM": {
+"name": null,
+"sym": null,
+"type": null
+},
+"CYBR": {
+"name": "Raiffeisen-Nachhaltigkeit-Mix Miteigentumsfonds gem. Par. 46 iVm Par. 66ff InvFG Thesaurierungs-Anteile R",
+"sym": null,
+"type": null
+},
+"CZTN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"DAAR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"DAEIF": {
+"name": null,
+"sym": "FINRA:DAEIF5846653",
+"type": "bond"
+},
+"DANO": {
+"name": "Danone SA",
+"sym": "EURONEXT:BN",
+"type": "stock"
+},
+"DBWO": {
+"name": null,
+"sym": null,
+"type": null
+},
+"DCNSF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"DDAI": {
+"name": null,
+"sym": "DUS:US233835AQ0",
+"type": "bond"
+},
+"DEMQ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"DETNF": {
+"name": "Aker BP ASA",
+"sym": "OSL:AKRBP",
+"type": "stock"
+},
+"DEXK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"DFS": {
+"name": null,
+"sym": "NYSE:COF",
+"type": "stock"
+},
+"DHAF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"DIGH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"DIHH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"DISC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"DISH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"DLHI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"DNBH": {
+"name": "DNB Bank ASA",
+"sym": "OSL:DNB",
+"type": "stock"
+},
+"DNGF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"DNGT": {
+"name": null,
+"sym": null,
+"type": null
+},
+"DNSK": {
+"name": "Danske Bank A/S",
+"sym": "OMXCOP:DANSKE",
+"type": "stock"
+},
+"DNTR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"DNZOF": {
+"name": "DENSO CORPORATION",
+"sym": "TSE:6902",
+"type": "stock"
+},
+"DOHA": {
+"name": null,
+"sym": "DUS:XS291234291",
+"type": "bond"
+},
+"DPM": {
+"name": null,
+"sym": null,
+"type": null
+},
+"DSFGY": {
+"name": null,
+"sym": null,
+"type": null
+},
+"DSGL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"DTEGF": {
+"name": null,
+"sym": "DUS:US25156PAC7",
+"type": "bond"
+},
+"DTGHF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"DTNOF": {
+"name": "DNO ASA Class A",
+"sym": "OSL:DNO",
+"type": "stock"
+},
+"DUBA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"DWDP": {
+"name": "DuPont de Nemours, Inc.",
+"sym": "NYSE:DD",
+"type": "stock"
+},
+"DXBG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"DXCWI": {
+"name": "DXC Technology Co.",
+"sym": "NYSE:DXC",
+"type": "stock"
+},
+"DXSCF": {
+"name": null,
+"sym": "XETR:DBK",
+"type": "stock"
+},
+"EADS": {
+"name": "Airbus SE",
+"sym": "EURONEXT:AIR",
+"type": "stock"
+},
+"ECA": {
+"name": "Ovintiv Inc",
+"sym": "NYSE:OVV",
+"type": "stock"
+},
+"ECIF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ECOH": {
+"name": "Ecopetrol SA",
+"sym": "BVC:ECOPETROL",
+"type": "stock"
+},
+"EDCT": {
+"name": null,
+"sym": null,
+"type": null
+},
+"EDDM": {
+"name": null,
+"sym": null,
+"type": null
+},
+"EDED": {
+"name": null,
+"sym": null,
+"type": null
+},
+"EDLL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"EDOS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"EDP": {
+"name": null,
+"sym": "DUS:US29379VCL5",
+"type": "bond"
+},
+"EDVM": {
+"name": "Endeavour Mining PLC",
+"sym": "TSX:EDV",
+"type": "stock"
+},
+"EECM": {
+"name": "Colbun SA",
+"sym": "BCS:COLBUN",
+"type": "stock"
+},
+"EEDB": {
+"name": "Esentia Energy Development SAB de CV Class I",
+"sym": "BMV:ESENTIA/I",
+"type": "stock"
+},
+"EEGH": {
+"name": null,
+"sym": "DUS:US27636AAA0",
+"type": "bond"
+},
+"EGLB": {
+"name": null,
+"sym": null,
+"type": null
+},
+"EGUT": {
+"name": null,
+"sym": null,
+"type": null
+},
+"EGVP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"EHMEF": {
+"name": "goeasy Ltd.",
+"sym": "TSX:GSY",
+"type": "stock"
+},
+"EIGP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"EISU": {
+"name": null,
+"sym": null,
+"type": null
+},
+"EKOT": {
+"name": "Ecobank Transnational, Inc.",
+"sym": "NSENG:ETI",
+"type": "stock"
+},
+"ELCPF": {
+"name": null,
+"sym": "DUS:XS223321755",
+"type": "bond"
+},
+"ELEEF": {
+"name": "Element Fleet Management Corporation",
+"sym": "TSX:EFN",
+"type": "stock"
+},
+"ELPQF": {
+"name": "El Puerto de Liverpool SAB de CV",
+"sym": "BMV:LIVEPOL/1",
+"type": "stock"
+},
+"ELVH": {
+"name": "Elevance Health, Inc.",
+"sym": "NYSE:ELV",
+"type": "stock"
+},
+"EMRAF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"EMRB": {
+"name": null,
+"sym": null,
+"type": null
+},
+"EMRU": {
+"name": null,
+"sym": null,
+"type": null
+},
+"EMSR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"EMVK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ENFG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ENL": {
+"name": null,
+"sym": "DUS:US74949LAC6",
+"type": "bond"
+},
+"ENLA": {
+"name": null,
+"sym": "DUS:USL2967VED3",
+"type": "bond"
+},
+"ENQUF": {
+"name": "EnQuest PLC",
+"sym": "LSE:ENQ",
+"type": "stock"
+},
+"EONG": {
+"name": null,
+"sym": "DUS:EOVQ",
+"type": "bond"
+},
+"EQAM": {
+"name": null,
+"sym": null,
+"type": null
+},
+"EQNE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"EQR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"EQSH": {
+"name": "EquipmentShare.com, Inc. Class A",
+"sym": "NASDAQ:EQPT",
+"type": "stock"
+},
+"EQUE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ERAC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ERELY": {
+"name": "Eregli Demir Ve Celik Fabrikalari T.A.S.",
+"sym": "BIST:EREGL",
+"type": "stock"
+},
+"ERJ": {
+"name": null,
+"sym": "DUS:US29082HAF9",
+"type": "bond"
+},
+"ERTS": {
+"name": "Raiffeisen-Nachhaltigkeit-Mix Miteigentumsfonds gem. Par. 46 iVm Par. 66ff InvFG Thesaurierungs-Anteile R",
+"sym": null,
+"type": null
+},
+"ESGR": {
+"name": "Enstar Group Limited Depositary Shs Repr 1/1000th 7 % Non-Cum Red Perp Pfd Rg Series E",
+"sym": null,
+"type": null
+},
+"ETE": {
+"name": "Energy Transfer LP",
+"sym": "DUS:US29273VAW0",
+"type": "bond"
+},
+"ETP": {
+"name": null,
+"sym": "DUS:SUNC",
+"type": "bond"
+},
+"EUSH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"EV": {
+"name": null,
+"sym": null,
+"type": null
+},
+"EVKS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"EVLLF": {
+"name": "FMC Corporation",
+"sym": "NYSE:FMC",
+"type": "stock"
+},
+"EWPP": {
+"name": "E. W. Scripps Company Class A",
+"sym": "NASDAQ:SSP",
+"type": "stock"
+},
+"EXH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"EXPG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"FABUF": {
+"name": "First Abu Dhabi Bank",
+"sym": "ADX:FAB",
+"type": "stock"
+},
+"FB": {
+"name": "Meta Platforms Inc Class A",
+"sym": "NASDAQ:META",
+"type": "stock"
+},
+"FBEL": {
+"name": "Falabella S.A.",
+"sym": "BCS:FALABELLA",
+"type": "stock"
+},
+"FBHS": {
+"name": "Fortune Brands Innovations, Inc.",
+"sym": "NYSE:FBIN",
+"type": "stock"
+},
+"FBRA": {
+"name": null,
+"sym": "BMV:FUNO/11",
+"type": "stock"
+},
+"FBUO": {
+"name": null,
+"sym": null,
+"type": null
+},
+"FCNC": {
+"name": "First Citizens BancShares, Inc. Class A",
+"sym": "NASDAQ:FCNCA",
+"type": "stock"
+},
+"FDCD": {
+"name": null,
+"sym": null,
+"type": null
+},
+"FEZHF": {
+"name": "Far East Horizon Limited",
+"sym": "HKEX:3360",
+"type": "stock"
+},
+"FIEL": {
+"name": null,
+"sym": "BMV:NEXT/25",
+"type": "stock"
+},
+"FKUU": {
+"name": null,
+"sym": null,
+"type": null
+},
+"FLFO": {
+"name": "Flowers Foods, Inc.",
+"sym": "NYSE:FLO",
+"type": "stock"
+},
+"FLXH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"FMGF": {
+"name": null,
+"sym": "DUS:USQ3919KAN1",
+"type": "bond"
+},
+"FNPH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"FOCS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"FOVSY": {
+"name": "Ford Otomotiv Sanayi A.S.",
+"sym": "BIST:FROTO",
+"type": "stock"
+},
+"FOXR": {
+"name": "Fox Corporation Class B",
+"sym": "NASDAQ:FOX",
+"type": "stock"
+},
+"FPAFF": {
+"name": "PT Indofood CBP Sukses Makmur Tbk",
+"sym": "IDX:ICBP",
+"type": "stock"
+},
+"FPFX": {
+"name": null,
+"sym": null,
+"type": null
+},
+"FQVLF": {
+"name": "First Quantum Minerals Ltd.",
+"sym": "TSX:FM",
+"type": "stock"
+},
+"FRBP": {
+"name": "Franklin BSP Capital Corporation",
+"sym": "OTC:FRBP",
+"type": "stock"
+},
+"FRDQ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"FRFHF": {
+"name": "Fairfax Financial Holdings Limited",
+"sym": "TSX:FFH",
+"type": "stock"
+},
+"FRGL": {
+"name": null,
+"sym": "DUS:FR1346496",
+"type": "bond"
+},
+"FROI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"FRTD": {
+"name": null,
+"sym": null,
+"type": null
+},
+"FSIC": {
+"name": "FS KKR Capital Corp.",
+"sym": "NYSE:FSK",
+"type": "stock"
+},
+"FSLM": {
+"name": null,
+"sym": null,
+"type": null
+},
+"FTNS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"FTVQ": {
+"name": "Fortive Corp.",
+"sym": "NYSE:FTV",
+"type": "stock"
+},
+"FUPG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"FURCF": {
+"name": "Forvia SE",
+"sym": "EURONEXT:FRVIA",
+"type": "stock"
+},
+"GABX": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GAFC": {
+"name": null,
+"sym": "DUS:XS298780135",
+"type": "bond"
+},
+"GAGL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GATB": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GBFDF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GBIN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GBTZF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GCHOY": {
+"name": "Grupo Nutresa S.A.",
+"sym": "BVC:NUTRESA",
+"type": "stock"
+},
+"GDLI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GDSZF": {
+"name": "ENGIE S.A.",
+"sym": "EURONEXT:ENGI",
+"type": "stock"
+},
+"GDUF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GDZE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GEBS": {
+"name": "GRUPO ENERGIA BOGOTA S.A. E.S.P",
+"sym": "BVC:GEB",
+"type": "stock"
+},
+"GEHCV": {
+"name": "GE Healthcare Technologies Inc.",
+"sym": "NASDAQ:GEHC",
+"type": "stock"
+},
+"GEOZ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GETJ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GFHS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GFIOF": {
+"name": null,
+"sym": "DUS:XS199396595",
+"type": "bond"
+},
+"GFLE": {
+"name": "GFL Environmental Inc",
+"sym": "NYSE:GFL",
+"type": "stock"
+},
+"GGACF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GHGB": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GHOD": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GLCNF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GLTH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GMALY": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GMBX": {
+"name": "Southern Copper Corporation",
+"sym": "NYSE:SCCO",
+"type": "stock"
+},
+"GMK": {
+"name": "Gruma SAB de CV Class B",
+"sym": "BMV:GRUMA/B",
+"type": "stock"
+},
+"GMT": {
+"name": "GATX Corporation",
+"sym": "NYSE:GATX",
+"type": "stock"
+},
+"GMXAY": {
+"name": "Genmab A/S",
+"sym": "OMXCOP:GMAB",
+"type": "stock"
+},
+"GNFP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GNRT": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GOL": {
+"name": null,
+"sym": "FWB:USL4441RAL0",
+"type": "bond"
+},
+"GOLJ": {
+"name": null,
+"sym": "LUXSE:XS2972812676",
+"type": "bond"
+},
+"GPFOF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GPOLE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GPS": {
+"name": "Gap, Inc.",
+"sym": "NYSE:GAP",
+"type": "stock"
+},
+"GRBMF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GRNK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GRNP": {
+"name": null,
+"sym": "DUS:XS339486450",
+"type": "bond"
+},
+"GRPAF": {
+"name": "Grupo Aeromexico, S.A.B. de C.V.",
+"sym": "BMV:AERO",
+"type": "stock"
+},
+"GRPK": {
+"name": "GeoPark Ltd",
+"sym": "NYSE:GPRK",
+"type": "stock"
+},
+"GRTN": {
+"name": "Gartner, Inc.",
+"sym": "NYSE:IT",
+"type": "stock"
+},
+"GSGR": {
+"name": "Goldman Sachs Group, Inc.",
+"sym": "NYSE:GS",
+"type": "stock"
+},
+"GSHO": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GSKC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GTWC": {
+"name": "Greentown China Holdings Ltd.",
+"sym": "HKEX:3900",
+"type": "stock"
+},
+"GTWT": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GUGG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GWDA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GWU": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GXP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"GXPL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HALE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HBC": {
+"name": "HSBC Holdings Plc",
+"sym": "LSE:HSBA",
+"type": "stock"
+},
+"HBLM": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HCMLF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HCN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HCSC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HCXLF": {
+"name": "Hiscox Ltd",
+"sym": "LSE:HSX",
+"type": "stock"
+},
+"HDBY": {
+"name": "Hudbay Minerals Inc",
+"sym": "TSX:HBM",
+"type": "stock"
+},
+"HDRO": {
+"name": null,
+"sym": "DUS:US448810AD3",
+"type": "bond"
+},
+"HELI": {
+"name": "CHC Group LLC",
+"sym": "OTC:CHHCF",
+"type": "stock"
+},
+"HES": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HFLL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HGKA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HGKGF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HHC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HHDI": {
+"name": "Herc Holdings, Inc.",
+"sym": "NYSE:HRI",
+"type": "stock"
+},
+"HHGP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HILC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HIRC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HKG": {
+"name": "Shimao Group Holdings Limited",
+"sym": "HKEX:813",
+"type": "stock"
+},
+"HKHH": {
+"name": "Heineken NV",
+"sym": "EURONEXT:HEIA",
+"type": "stock"
+},
+"HKMPF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HKMS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HKTGF": {
+"name": "Hikari Tsushin, Inc.",
+"sym": "TSE:9435",
+"type": "stock"
+},
+"HLFU": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HMHN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HNDNF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HNFG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HNWH": {
+"name": "Hanwha Aerospace Co., Ltd.",
+"sym": "KRX:012450",
+"type": "stock"
+},
+"HPHF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HRG": {
+"name": "Lantheus Holdings Inc",
+"sym": "NASDAQ:LNTH",
+"type": "stock"
+},
+"HTAP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HTHF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HUB": {
+"name": "Hubbell Incorporated",
+"sym": "NYSE:HUBB",
+"type": "stock"
+},
+"HURP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HUWHF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HVRP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HWHF": {
+"name": "HANWHA LIFE INSURANCE Co., Ltd.",
+"sym": "KRX:088350",
+"type": "stock"
+},
+"HWMS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HWRG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HWUV": {
+"name": null,
+"sym": null,
+"type": null
+},
+"HXSCF": {
+"name": "SK hynix Inc.",
+"sym": "KRX:000660",
+"type": "stock"
+},
+"HYMLF": {
+"name": null,
+"sym": "DUS:US44891CEN9",
+"type": "bond"
+},
+"HYSNF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"IACAF": {
+"name": null,
+"sym": "DUS:USG49774AC9",
+"type": "bond"
+},
+"IACI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"IACL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"IBDSF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ICHE": {
+"name": "ICL Group Ltd.",
+"sym": "TASE:ICL",
+"type": "stock"
+},
+"ICNI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"IDFT": {
+"name": null,
+"sym": null,
+"type": null
+},
+"IDNG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"IDOR": {
+"name": null,
+"sym": "DUS:US71568QAC1",
+"type": "bond"
+},
+"IESF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"IFCD": {
+"name": null,
+"sym": null,
+"type": null
+},
+"IFCZF": {
+"name": "Intact Financial Corporation",
+"sym": "TSX:IFC",
+"type": "stock"
+},
+"IFFI": {
+"name": null,
+"sym": "DUS:XS335831713",
+"type": "bond"
+},
+"IFHP": {
+"name": "Banco Internacional del Peru SAA Interbank",
+"sym": "BVL:INTERBC1",
+"type": "stock"
+},
+"IFHZF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"IGT": {
+"name": "Brightstar Lottery PLC",
+"sym": "NYSE:BRSL",
+"type": "stock"
+},
+"IHEI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"IHOV": {
+"name": null,
+"sym": null,
+"type": null
+},
+"IIFO": {
+"name": "IIFL Finance Limited",
+"sym": "NSE:IIFL",
+"type": "stock"
+},
+"IILT": {
+"name": null,
+"sym": null,
+"type": null
+},
+"IIVI": {
+"name": "Coherent Corp.",
+"sym": "NYSE:COHR",
+"type": "stock"
+},
+"ILDH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"IMBBF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"IMLR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"INOA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"INOS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"INVT": {
+"name": null,
+"sym": null,
+"type": null
+},
+"IONN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"IPOAF": {
+"name": "Fresnillo PLC",
+"sym": "LSE:FRES",
+"type": "stock"
+},
+"IRLCF": {
+"name": "ICL Group Ltd.",
+"sym": "TASE:ICL",
+"type": "stock"
+},
+"ISDB": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ISNP": {
+"name": "Intesa Sanpaolo S.p.A.",
+"sym": "MILSEDEX:I05808",
+"type": "warrant"
+},
+"ITOCY": {
+"name": "Itochu Corporation",
+"sym": "TSE:8001",
+"type": "stock"
+},
+"IUHI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"IVCS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"IVPO": {
+"name": "Banco de Credito e Inversiones",
+"sym": "BCS:BCI",
+"type": "stock"
+},
+"JABH": {
+"name": "Coty Inc. Class A",
+"sym": "NYSE:COTY",
+"type": "stock"
+},
+"JACG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"JAPA": {
+"name": "Japan Tobacco Inc.",
+"sym": "TSE:2914",
+"type": "stock"
+},
+"JBARF": {
+"name": "Julius Baer Gruppe AG",
+"sym": "BX:JGE",
+"type": "stock"
+},
+"JBSA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"JBSAY": {
+"name": null,
+"sym": "NYSE:JBS",
+"type": "stock"
+},
+"JBT": {
+"name": "JBT Marel Corporation",
+"sym": "NYSE:JBTM",
+"type": "stock"
+},
+"JCOM": {
+"name": "Ziff Davis, Inc.",
+"sym": "NASDAQ:ZD",
+"type": "stock"
+},
+"JDEPF": {
+"name": "JDEP Coffee BV",
+"sym": null,
+"type": null
+},
+"JEC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"JERAC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"JHCI": {
+"name": "Johnson Controls International plc",
+"sym": "NYSE:JCI",
+"type": "stock"
+},
+"JHHS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"JHNA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"JHUV": {
+"name": null,
+"sym": null,
+"type": null
+},
+"JINK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"JMHL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"JMHLF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"JNPR": {
+"name": null,
+"sym": "DUS:JNPC",
+"type": "bond"
+},
+"JOY": {
+"name": null,
+"sym": null,
+"type": null
+},
+"JSLE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"JVSLF": {
+"name": "JSW Steel Limited",
+"sym": "NSE:JSWSTEEL",
+"type": "stock"
+},
+"JWN": {
+"name": null,
+"sym": "DUS:US655664AR1",
+"type": "bond"
+},
+"K": {
+"name": null,
+"sym": null,
+"type": null
+},
+"KALL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"KBCSF": {
+"name": "KBC Group N.V.",
+"sym": "EURONEXT:KBC",
+"type": "stock"
+},
+"KCDMF": {
+"name": "Kimberly-Clark de Mexico SAB de CV Class A",
+"sym": "BMV:KIMBER/A",
+"type": "stock"
+},
+"KEBH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"KEHE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"KHZNF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"KIMR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"KIMT": {
+"name": "Kia Corporation",
+"sym": "KRX:000270",
+"type": "stock"
+},
+"KKPN": {
+"name": "Royal KPN NV",
+"sym": "EURONEXT:KPN",
+"type": "stock"
+},
+"KLAF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"KNVU": {
+"name": "Kenvue, Inc.",
+"sym": "NYSE:KVUE",
+"type": "stock"
+},
+"KOCH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"KPCP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"KPME": {
+"name": null,
+"sym": "DUS:US48305QAD5",
+"type": "bond"
+},
+"KPNG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"KRGC": {
+"name": "Korea Gas Corporation",
+"sym": "KRX:036460",
+"type": "stock"
+},
+"KUASF": {
+"name": "Kuaishou Technology Class B",
+"sym": "HKEX:1024",
+"type": "stock"
+},
+"KUWA": {
+"name": "Burgan Bank",
+"sym": "KSE:BURG",
+"type": "stock"
+},
+"KVLR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"KXHCF": {
+"name": "Kioxia Holdings Corporation",
+"sym": "TSE:285A",
+"type": "stock"
+},
+"KYBO": {
+"name": null,
+"sym": null,
+"type": null
+},
+"KYND": {
+"name": "Kyndryl Holdings Incorporation",
+"sym": "NYSE:KD",
+"type": "stock"
+},
+"KYSEY": {
+"name": "Kyushu Electric Power Company,Incorporated",
+"sym": "TSE:9508",
+"type": "stock"
+},
+"KZKT": {
+"name": null,
+"sym": "FWB:XS335398211",
+"type": "bond"
+},
+"LABL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"LADP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"LAME": {
+"name": null,
+"sym": "EURONEXT:MONAD",
+"type": "bond"
+},
+"LCMH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"LEG": {
+"name": "Leggett & Platt, Incorporated",
+"sym": null,
+"type": null
+},
+"LFGF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"LFL": {
+"name": "LATAM Airlines Group SA",
+"sym": "BCS:LTM",
+"type": "stock"
+},
+"LFOR": {
+"name": "Longfor Group Holdings Ltd.",
+"sym": "HKEX:960",
+"type": "stock"
+},
+"LFUG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"LGCFY": {
+"name": "LG Energy Solution Ltd.",
+"sym": "KRX:373220",
+"type": "stock"
+},
+"LGEI": {
+"name": "LG Electronics Inc.",
+"sym": "KRX:066570",
+"type": "stock"
+},
+"LGEN": {
+"name": "Legal & General Group Plc",
+"sym": "LSE:LGEN",
+"type": "stock"
+},
+"LIBU": {
+"name": null,
+"sym": null,
+"type": null
+},
+"LILKV": {
+"name": null,
+"sym": null,
+"type": null
+},
+"LIMA": {
+"name": null,
+"sym": "DUS:XS286238254",
+"type": "bond"
+},
+"LKREF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"LMCA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"LMHC": {
+"name": null,
+"sym": "DUS:USU52932BT3",
+"type": "bond"
+},
+"LMME": {
+"name": null,
+"sym": null,
+"type": null
+},
+"LMSA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"LNAGF": {
+"name": null,
+"sym": "DUS:US74005PBT0",
+"type": "bond"
+},
+"LNEGY": {
+"name": null,
+"sym": "OSL:AKRBP",
+"type": "stock"
+},
+"LNVGF": {
+"name": "Lenovo Group Limited",
+"sym": "HKEX:80992",
+"type": "stock"
+},
+"LPHI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"LPNT": {
+"name": null,
+"sym": null,
+"type": null
+},
+"LRLCY": {
+"name": "L'Oreal S.A.",
+"sym": "EURONEXT:OR",
+"type": "stock"
+},
+"LSEG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"LSGA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"LSHL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"LTD": {
+"name": "Bath & Body Works, Inc.",
+"sym": "NYSE:BBWI",
+"type": "stock"
+},
+"LUK": {
+"name": "Jefferies Financial Group Inc.",
+"sym": "NYSE:JEF",
+"type": "stock"
+},
+"MAEXF": {
+"name": "Marex Group Limited",
+"sym": null,
+"type": null
+},
+"MAFH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MAHL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MAIM": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MALQ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MALRF": {
+"name": "Mineral Resources Limited",
+"sym": "ASX:MIN",
+"type": "stock"
+},
+"MARUF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MASQ": {
+"name": "Mashreqbank PSC",
+"sym": "DFM:MASQ",
+"type": "stock"
+},
+"MATY": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MAYO": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MAZN": {
+"name": null,
+"sym": "DUS:XS290797713",
+"type": "bond"
+},
+"MBAA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MBRZ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MCFE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MDAS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MDAZ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MDBL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MDC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MDCA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MDGH": {
+"name": null,
+"sym": "FINRA:ANZ4987590",
+"type": "bond"
+},
+"MDIQ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MEJQ": {
+"name": null,
+"sym": "DUS:USJ41838AP8",
+"type": "bond"
+},
+"MERY": {
+"name": null,
+"sym": null,
+"type": null
+},
+"METM": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MEUN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MFIT": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MGES": {
+"name": null,
+"sym": "BCBA:EAC4C",
+"type": "bond"
+},
+"MGLL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MIAMI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MIICF": {
+"name": "Millicom International Cellular SA",
+"sym": "NASDAQ:TIGO",
+"type": "stock"
+},
+"MIINF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MIK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MIT": {
+"name": null,
+"sym": "DUS:US575718AA9",
+"type": "bond"
+},
+"MITEF": {
+"name": "Mitsubishi Estate Company, Limited",
+"sym": "TSE:8802",
+"type": "stock"
+},
+"MITSF": {
+"name": "Mitsui & Co.,Ltd",
+"sym": "TSE:8031",
+"type": "stock"
+},
+"MMAF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MMC": {
+"name": "Marsh & McLennan Companies, Inc.",
+"sym": "NYSE:MRSH",
+"type": "stock"
+},
+"MMCT": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MMUT": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MNJC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MNRMF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MOHP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MPDP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MPEL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MPHQ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MPNGF": {
+"name": "Meituan Class B",
+"sym": "HKEX:3690",
+"type": "stock"
+},
+"MPNT": {
+"name": null,
+"sym": "DUS:USU5649LAB2",
+"type": "bond"
+},
+"MPW": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MQBK": {
+"name": null,
+"sym": "LUXSE:XS1061543093",
+"type": "warrant"
+},
+"MRO": {
+"name": "Marathon Petroleum Corporation",
+"sym": "NYSE:MPC",
+"type": "stock"
+},
+"MRRT": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MRSSF": {
+"name": "MIRAE ASSET SECURITIES CO., LTD.",
+"sym": "KRX:006800",
+"type": "stock"
+},
+"MRVSF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MSBHF": {
+"name": "Mitsubishi Corporation",
+"sym": "TSE:8058",
+"type": "stock"
+},
+"MSKC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MSSK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MSUTF": {
+"name": "Minsur SA",
+"sym": "BVL:MINSURI1",
+"type": "stock"
+},
+"MTCG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MTCZ": {
+"name": "Muangthai Capital Public Co. Ltd.",
+"sym": "SET:MTC",
+"type": "stock"
+},
+"MTNV": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MTRJY": {
+"name": "MTR Corporation Limited",
+"sym": "HKEX:66",
+"type": "stock"
+},
+"MTSFY": {
+"name": "Mitsui Fudosan Co., Ltd.",
+"sym": "TSE:8801",
+"type": "stock"
+},
+"MTU": {
+"name": "Mitsubishi UFJ Financial Group, Inc.",
+"sym": "TSE:8306",
+"type": "stock"
+},
+"MURG": {
+"name": "Munchener Ruckversicherungs-Gesellschaft AG",
+"sym": "XETR:MUV2",
+"type": "stock"
+},
+"MUTH": {
+"name": "Muthoot Finance Ltd",
+"sym": "NSE:MUTHOOTFIN",
+"type": "stock"
+},
+"MUVI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MVAQ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MVCB": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MXCHF": {
+"name": "Orbia Advance Corp. SAB de CV",
+"sym": "BMV:ORBIA",
+"type": "stock"
+},
+"MXPR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MYL": {
+"name": null,
+"sym": "EUROTLX:US62854AAP93",
+"type": "bond"
+},
+"MZDM": {
+"name": null,
+"sym": null,
+"type": null
+},
+"MZTF": {
+"name": "Mizrahi Tefahot Bank Ltd",
+"sym": "TASE:MZTF",
+"type": "stock"
+},
+"NABZ": {
+"name": "National Australia Bank Limited",
+"sym": "ASX:NAB",
+"type": "stock"
+},
+"NATA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NATB": {
+"name": "Nationwide Building Society",
+"sym": "LSE:NBS",
+"type": "stock"
+},
+"NBAR": {
+"name": "The National Bank of Ras Al Khaimah",
+"sym": "ADX:RAKBANK",
+"type": "stock"
+},
+"NBKQ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NCRRP": {
+"name": "NCR Voyix Corporation",
+"sym": "NYSE:VYX",
+"type": "stock"
+},
+"NDVLF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NFEF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NFS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NFYE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NHPV": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NHY": {
+"name": "Equinor ASA",
+"sym": "OSL:EQNR",
+"type": "stock"
+},
+"NKLA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NLSN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NMMA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NMTN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NNSH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NOHE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NORB": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NORD": {
+"name": "Nordea Bank Abp",
+"sym": "OMXHEX:NDA_FI",
+"type": "stock"
+},
+"NPLI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NPSN": {
+"name": "Prosus N.V. Class N",
+"sym": "EURONEXT:PRX",
+"type": "stock"
+},
+"NQCC": {
+"name": null,
+"sym": "DUS:XS301306148",
+"type": "bond"
+},
+"NRDE": {
+"name": "Nordea Bank Abp",
+"sym": "OMXHEX:NDA_FI",
+"type": "stock"
+},
+"NRMF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NRX": {
+"name": null,
+"sym": "DUS:US637432NP6",
+"type": "bond"
+},
+"NS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NSAN": {
+"name": "Nissan Motor Co., Ltd.",
+"sym": "TSE:7201",
+"type": "stock"
+},
+"NSCC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NSRG": {
+"name": null,
+"sym": "DUS:USU74078CD3",
+"type": "bond"
+},
+"NTIOF": {
+"name": "National Bank of Canada",
+"sym": "TSX:NA",
+"type": "stock"
+},
+"NTT": {
+"name": null,
+"sym": "DUS:USJ5S39RAU8",
+"type": "bond"
+},
+"NTXFF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NUACF": {
+"name": "Natura Cosmeticos SA",
+"sym": null,
+"type": null
+},
+"NWDZ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NWHI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NWMA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NWUA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NWWDF": {
+"name": null,
+"sym": "FINRA:NDVLF5047042",
+"type": "bond"
+},
+"NWXX": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NYLI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NYPH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"NYU": {
+"name": null,
+"sym": null,
+"type": null
+},
+"OAK": {
+"name": "Oaktree Specialty Lending Corporation",
+"sym": "NASDAQ:OCSL",
+"type": "stock"
+},
+"OCN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"OCNX": {
+"name": null,
+"sym": null,
+"type": null
+},
+"OCPZ": {
+"name": null,
+"sym": "DUS:XS281016873",
+"type": "bond"
+},
+"ODLFF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"OFC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"OGPR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"OHIO": {
+"name": null,
+"sym": null,
+"type": null
+},
+"OHOG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"OIGH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"OJSB": {
+"name": null,
+"sym": "DUS:XS333541955",
+"type": "bond"
+},
+"OLYM": {
+"name": "Olympus Corp.",
+"sym": "TSE:7733",
+"type": "stock"
+},
+"OMAI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"OMI": {
+"name": "Accendra Health Inc",
+"sym": "NYSE:ACH",
+"type": "stock"
+},
+"OMNI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"OMRS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ONNN": {
+"name": "ON Semiconductor Corporation",
+"sym": "NASDAQ:ON",
+"type": "stock"
+},
+"OPBO": {
+"name": null,
+"sym": null,
+"type": null
+},
+"OPWT": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ORAN": {
+"name": "Orange SA",
+"sym": "EURONEXT:ORA",
+"type": "stock"
+},
+"ORGEF": {
+"name": "Orange SA",
+"sym": "EURONEXT:ORA",
+"type": "stock"
+},
+"ORXC": {
+"name": "ORIX Corporation",
+"sym": "TSE:8591",
+"type": "stock"
+},
+"ORYFF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"OSFL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"OTCV": {
+"name": null,
+"sym": "DUS:USC69798AY9",
+"type": "bond"
+},
+"OTLS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"OTPGF": {
+"name": "OTP Bank Nyrt",
+"sym": "BET:OTP",
+"type": "stock"
+},
+"OUSC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"OVCB": {
+"name": "Oversea-Chinese Banking Corporation Limited",
+"sym": "SGX:O39",
+"type": "stock"
+},
+"OWLO": {
+"name": "Blue Owl Capital Corporation",
+"sym": "NYSE:OBDC",
+"type": "stock"
+},
+"OZTE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PAAP": {
+"name": "Plains All American Pipeline, L.P.",
+"sym": "NASDAQ:PAA",
+"type": "stock"
+},
+"PALF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PANR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PARX": {
+"name": "Parex Resources Inc.",
+"sym": "TSX:PXT",
+"type": "stock"
+},
+"PBBD": {
+"name": "Deutsche Pfandbriefbank AG",
+"sym": "XETR:PBB",
+"type": "stock"
+},
+"PBFH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PCCH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PCEH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PCGIF": {
+"name": "FWD Group Holdings Limited",
+"sym": "HKEX:1828",
+"type": "stock"
+},
+"PCLS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PCRFF": {
+"name": "Panasonic Holdings Corporation",
+"sym": "TSE:6752",
+"type": "stock"
+},
+"PCRFY": {
+"name": "Panasonic Holdings Corporation",
+"sym": "TSE:6752",
+"type": "stock"
+},
+"PCW": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PDET": {
+"name": "PT Indika Energy Tbk",
+"sym": "IDX:INDY",
+"type": "stock"
+},
+"PDG": {
+"name": null,
+"sym": "TSX:ABX",
+"type": "stock"
+},
+"PDRD": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PDRG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PDRU": {
+"name": "Petroleos Del Peru - Petroperu SA Class B",
+"sym": "BVL:PETROBC1",
+"type": "stock"
+},
+"PDVA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PEAK": {
+"name": "Healthpeak Properties, Inc.",
+"sym": null,
+"type": null
+},
+"PEBB": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PEGHF": {
+"name": "Pegasus Hava Tasimaciligi Anonim Sirketi",
+"sym": "BIST:PGSUS",
+"type": "stock"
+},
+"PEGI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PENZ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PEPRP": {
+"name": "GCC SAB de CV",
+"sym": "BMV:GCC",
+"type": "stock"
+},
+"PETFF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PHCR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PHEF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PHOH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PHXXY": {
+"name": "Standard Life plc",
+"sym": "LSE:SDLF",
+"type": "stock"
+},
+"PIAIF": {
+"name": "Ping An Insurance (Group) Company of China, Ltd. Class H",
+"sym": "SSE:601318",
+"type": "stock"
+},
+"PIEH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PIRP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PKI": {
+"name": "Revvity, Inc.",
+"sym": "NYSE:RVTY",
+"type": "stock"
+},
+"PKIH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PLFC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PMGN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PMOI": {
+"name": "Harbour Energy Plc",
+"sym": "LSE:HBR",
+"type": "stock"
+},
+"PNBH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PNM": {
+"name": "TXNM Energy, Inc.",
+"sym": "NYSE:TXNM",
+"type": "stock"
+},
+"PNMA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"POGIF": {
+"name": "Promigas SA ESP",
+"sym": "BVC:PROMIGAS",
+"type": "stock"
+},
+"PRIJ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PRIU": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PROM": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PSD": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PSHQ": {
+"name": "Pershing Square Holdings, Ltd. Public Class USD Accum.Shs",
+"sym": "LSE:PSH",
+"type": "fund"
+},
+"PSKN": {
+"name": "ORLEN Spolka Akcyjna",
+"sym": "GPW:PKN",
+"type": "stock"
+},
+"PSMUF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PSTA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PTBRY": {
+"name": "PT Bank Negara Indonesia (Persero) Tbk Class B",
+"sym": "IDX:BBNI",
+"type": "stock"
+},
+"PUCP": {
+"name": null,
+"sym": "BCBA:PLC4C",
+"type": "bond"
+},
+"PULN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"PXD": {
+"name": null,
+"sym": "DUS:US723787AQ0",
+"type": "bond"
+},
+"PYRL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"QBCR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"QBGP": {
+"name": "QBE Insurance Group Limited",
+"sym": "ASX:QBE",
+"type": "stock"
+},
+"QIKK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"QKRT": {
+"name": null,
+"sym": null,
+"type": null
+},
+"QRCO": {
+"name": null,
+"sym": null,
+"type": null
+},
+"QRTEA": {
+"name": "QVC Group, Inc. Class A",
+"sym": null,
+"type": null
+},
+"QTAR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"QTIR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"QTSS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"QTTZ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"QULN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"QUME": {
+"name": null,
+"sym": null,
+"type": null
+},
+"QXOB": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RABO": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RAUK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RBGPF": {
+"name": null,
+"sym": "DUS:USG7420TAE6",
+"type": "bond"
+},
+"RBLT": {
+"name": "Regal Rexnord Corporation",
+"sym": "NYSE:RRX",
+"type": "stock"
+},
+"RCAG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RCEU": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RDET": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RDFN": {
+"name": "Redfin Corporation",
+"sym": null,
+"type": null
+},
+"RDHO": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RDS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"REDE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RENW": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RGSH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RIDS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RIYD": {
+"name": "Riyad Bank",
+"sym": "TADAWUL:1010",
+"type": "stock"
+},
+"RKUNF": {
+"name": "Rakuten Group, Inc.",
+"sym": "TSE:4755",
+"type": "stock"
+},
+"RLGH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RLGY": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RLNGF": {
+"name": "Reliance Industries Limited",
+"sym": "NSE:RELIANCE",
+"type": "stock"
+},
+"RLUX": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RMIC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RMK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RNECF": {
+"name": "Renesas Electronics Corporation",
+"sym": "TSE:6723",
+"type": "stock"
+},
+"RNPW": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ROTL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RPHC": {
+"name": "Royalty Pharma Plc Class A",
+"sym": "NASDAQ:RPRX",
+"type": "stock"
+},
+"RPSL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RRD": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RSFT": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RSUK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RTCC": {
+"name": "Rithm Capital Corp.",
+"sym": "NYSE:RITM",
+"type": "stock"
+},
+"RTFN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RTRX": {
+"name": "Travere Therapeutics, Inc.",
+"sym": "NASDAQ:TVTX",
+"type": "stock"
+},
+"RUXM": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RWEO": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RWLV": {
+"name": null,
+"sym": null,
+"type": null
+},
+"RYCEF": {
+"name": null,
+"sym": "DUS:RRQD",
+"type": "bond"
+},
+"SAAM": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SABF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SABP": {
+"name": "Saudi Energy Co.",
+"sym": null,
+"type": null
+},
+"SAEO": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SAEUF": {
+"name": "Saturn Oil & Gas Inc.",
+"sym": "TSX:SOIL",
+"type": "stock"
+},
+"SAGL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SATS": {
+"name": "EchoStar Corporation Class A",
+"sym": "NASDAQ:ECHO",
+"type": "stock"
+},
+"SAUD": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SAUDI": {
+"name": "Saudi National Bank",
+"sym": "TADAWUL:1180",
+"type": "stock"
+},
+"SAUF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SAUW": {
+"name": "Saudi Awwal Bank",
+"sym": "TADAWUL:1060",
+"type": "stock"
+},
+"SBBK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SBHY": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SBIN": {
+"name": "Indian Railway Finance Corp. Ltd.",
+"sym": "NSE:IRFC",
+"type": "stock"
+},
+"SBSP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SCBFF": {
+"name": "Standard Chartered PLC",
+"sym": "LSE:STAN",
+"type": "stock"
+},
+"SCCP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SCDK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SCFD": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SCGL": {
+"name": "Societe Generale SA Class A",
+"sym": "EURONEXT:GLE",
+"type": "stock"
+},
+"SDBO": {
+"name": "Saudi Arabian Oil Co.",
+"sym": "TADAWUL:2222",
+"type": "stock"
+},
+"SEAS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SEAV": {
+"name": "Seplat Energy PLC",
+"sym": "LSE:SEPL",
+"type": "stock"
+},
+"SEGD": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SEM": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SERR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SFTBF": {
+"name": "SoftBank Group Corp.",
+"sym": "TSE:9984",
+"type": "stock"
+},
+"SGBAF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SGCF": {
+"name": "Sagicor Financial Co. Ltd. Class A",
+"sym": "TSX:SFC",
+"type": "stock"
+},
+"SGMB": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SGSOF": {
+"name": "Societe Generale SA Class A",
+"sym": "EURONEXT:GLE",
+"type": "stock"
+},
+"SGYC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SHBA": {
+"name": "Svenska Handelsbanken AB Class A",
+"sym": "OMXSTO:SHB_A",
+"type": "stock"
+},
+"SHPD": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SHTF": {
+"name": "Shriram Finance Limited",
+"sym": "NSE:SHRIRAMFIN",
+"type": "stock"
+},
+"SHTG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SICE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SINGY": {
+"name": "Singapore Airlines Ltd.",
+"sym": "SGX:C6L",
+"type": "stock"
+},
+"SISC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SIX": {
+"name": null,
+"sym": "NYSE:FUN",
+"type": "stock"
+},
+"SJMI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SKHSF": {
+"name": "Sekisui House, Ltd.",
+"sym": "TSE:1928",
+"type": "stock"
+},
+"SKKU": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SKOV": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SKREF": {
+"name": "Skeena Resources Limited",
+"sym": "TSX:SKE",
+"type": "stock"
+},
+"SKUKF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SLAAF": {
+"name": "Sitios Latinoamerica SAB de CV",
+"sym": "BMV:LASITE",
+"type": "stock"
+},
+"SLEA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SLFPF": {
+"name": "Aberdeen Group plc",
+"sym": "LSE:ABDN",
+"type": "stock"
+},
+"SMAE": {
+"name": null,
+"sym": "LUXSE:US78486LAA08",
+"type": "bond"
+},
+"SMCBF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SMCC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SMFTF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SMGD": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SMLU": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SMRQ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SMVF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SNE": {
+"name": "Sony Group Corporation",
+"sym": "TSE:6758",
+"type": "stock"
+},
+"SNFL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SNGN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SNGR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SNKK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SNMR": {
+"name": "Snam S.p.A.",
+"sym": "MIL:SRG",
+"type": "stock"
+},
+"SNOL": {
+"name": null,
+"sym": "DUS:USQ82780AH2",
+"type": "bond"
+},
+"SNV": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SNYX": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SOAA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SODX": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SOEG": {
+"name": "Solaris Energy Infrastructure, Inc. Class A",
+"sym": null,
+"type": null
+},
+"SOGY": {
+"name": "Solaris Energy Infrastructure, Inc. Class A",
+"sym": "NYSE:SEI",
+"type": "stock"
+},
+"SOKLF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SOLD": {
+"name": "Solstice Advanced Materials, Inc.",
+"sym": "NASDAQ:SOLS",
+"type": "stock"
+},
+"SOLN": {
+"name": "Solventum Corporation",
+"sym": "NYSE:SOLV",
+"type": "stock"
+},
+"SOLY": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SOUH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SPEK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SPLS": {
+"name": null,
+"sym": "DUS:USU85440AF9",
+"type": "bond"
+},
+"SPR": {
+"name": null,
+"sym": "DUS:US85205TAK6",
+"type": "bond"
+},
+"SQ": {
+"name": "Block, Inc. Class A",
+"sym": "NYSE:XYZ",
+"type": "stock"
+},
+"SRIWS": {
+"name": "NOV Inc.",
+"sym": "NYSE:NOV",
+"type": "stock"
+},
+"SSCM": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SSFA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SSPE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SSRE": {
+"name": null,
+"sym": "DUS:XS279828607",
+"type": "bond"
+},
+"SSUK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SSUMF": {
+"name": "Sumitomo Corporation",
+"sym": "TSE:8053",
+"type": "stock"
+},
+"SSVT": {
+"name": null,
+"sym": "DUS:XS328173182",
+"type": "bond"
+},
+"SSW": {
+"name": null,
+"sym": null,
+"type": null
+},
+"STAJ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"STAN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"STGPF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"STJL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"STNLF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"STOR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"STZM": {
+"name": "Sociedad Transmisora Metropolitana SA Class A",
+"sym": "DUS:USP8725GAB0",
+"type": "bond"
+},
+"SUHJF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SURH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SUTE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SUTN": {
+"name": "Sumitomo Mitsui Trust Group, Inc.",
+"sym": "TSE:8309",
+"type": "stock"
+},
+"SUZBY": {
+"name": null,
+"sym": "DUS:US86964WAF9",
+"type": "bond"
+},
+"SVIE": {
+"name": "Service Properties Trust",
+"sym": "NASDAQ:SVC",
+"type": "stock"
+},
+"SVKEF": {
+"name": "Skandinaviska Enskilda Banken AB Class A",
+"sym": "OMXSTO:SEB_A",
+"type": "stock"
+},
+"SVND": {
+"name": null,
+"sym": "DUS:765A",
+"type": "bond"
+},
+"SVVI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SWDBF": {
+"name": "Swedbank AB Class A",
+"sym": "OMXSTO:SWED_A",
+"type": "stock"
+},
+"SWDP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SWEX": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SWHW": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SWN": {
+"name": null,
+"sym": "NASDAQ:EXE",
+"type": "stock"
+},
+"SWRA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SXES": {
+"name": "StoneX Group Inc.",
+"sym": null,
+"type": null
+},
+"SXL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SXST": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SYBK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"SYMC": {
+"name": "Gen Digital Inc.",
+"sym": "NASDAQ:GEN",
+"type": "stock"
+},
+"SZCR": {
+"name": "SCOR SE",
+"sym": "EURONEXT:SCR",
+"type": "stock"
+},
+"SZJO": {
+"name": null,
+"sym": "DUS:XS119649668",
+"type": "bond"
+},
+"TAEL": {
+"name": null,
+"sym": "DUS:XS175359532",
+"type": "bond"
+},
+"TALD": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TCEH": {
+"name": "Tencent Holdings Ltd",
+"sym": "HKEX:700",
+"type": "stock"
+},
+"TCGQ": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TCK": {
+"name": "Teck Resources Limited Class A",
+"sym": "TSX:TECK.A",
+"type": "stock"
+},
+"TCNRF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TEF": {
+"name": null,
+"sym": "DUS:T4EJ",
+"type": "bond"
+},
+"TEFP": {
+"name": null,
+"sym": "DUS:XS281882716",
+"type": "bond"
+},
+"TEP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TEPCF": {
+"name": "Tohoku Electric Power Company, Incorporated",
+"sym": "TSE:9506",
+"type": "stock"
+},
+"TGNA": {
+"name": null,
+"sym": "DUS:US80555AF2",
+"type": "bond"
+},
+"TGNU": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TGSNF": {
+"name": "TGS ASA",
+"sym": "OSL:TGS",
+"type": "stock"
+},
+"THBI": {
+"name": null,
+"sym": "DUS:XS335725620",
+"type": "bond"
+},
+"TI": {
+"name": null,
+"sym": "DUS:US87927VAR9",
+"type": "bond"
+},
+"TIAA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TIBX": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TIDX": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TIEI": {
+"name": "Times China Holdings Ltd.",
+"sym": "HKEX:1233",
+"type": "stock"
+},
+"TKCH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TKPH": {
+"name": "Takeda Pharmaceutical Co. Ltd.",
+"sym": "TSE:4502",
+"type": "stock"
+},
+"TLGM": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TLOL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TLP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TMCF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TMJC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TNABY": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TOIP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TPGE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TPGG": {
+"name": "TPG Operating Group II LP 6.95 % Notes 2024-15.03.64 Global Gtd",
+"sym": null,
+"type": null
+},
+"TPH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TPLP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TPVA": {
+"name": null,
+"sym": "DUS:XS330429828",
+"type": "bond"
+},
+"TPX": {
+"name": "Somnigroup International Inc.",
+"sym": "NYSE:SGI",
+"type": "stock"
+},
+"TPYS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TRAUF": {
+"name": null,
+"sym": "DUS:USQ9194UBC5",
+"type": "bond"
+},
+"TRKNF": {
+"name": "Turk Telekomunikasyon A.S.",
+"sym": "BIST:TTKOM",
+"type": "stock"
+},
+"TRTF": {
+"name": null,
+"sym": "BMV:FUNO/11",
+"type": "stock"
+},
+"TRUMF": {
+"name": "Terumo Corporation",
+"sym": "TSE:4543",
+"type": "stock"
+},
+"TRW": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TTCH": {
+"name": null,
+"sym": "DUS:US892938AA9",
+"type": "bond"
+},
+"TTM": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TTPT": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TUFN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TUFT": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TUPE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TVBK": {
+"name": "Turkiye Vakiflar Bankasi Turk Anonim Ortakligi",
+"sym": "BIST:VAKBN",
+"type": "stock"
+},
+"TVFV": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TWIX": {
+"name": null,
+"sym": "DUS:USU57346AW5",
+"type": "bond"
+},
+"TXMS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TYBK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TYC": {
+"name": "Johnson Controls International plc",
+"sym": "NYSE:JCI",
+"type": "stock"
+},
+"TYIBF": {
+"name": "Turkiye Is Bankasi Anonim Sirketi Class A",
+"sym": "BIST:ISATR",
+"type": "stock"
+},
+"TYIDY": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TZHUF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"TZLH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"UATS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"UBOI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"UBRT": {
+"name": "Uber Technologies, Inc.",
+"sym": "NYSE:UBER",
+"type": "stock"
+},
+"UDCS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"UEKLY": {
+"name": "Ulker Biskuvi Sanayi A.S.",
+"sym": "BIST:ULKER",
+"type": "stock"
+},
+"UGRP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"UMTK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"UMXS": {
+"name": null,
+"sym": null,
+"type": null
+},
+"UN": {
+"name": null,
+"sym": "DUS:US904764BC0",
+"type": "bond"
+},
+"UNCF": {
+"name": "UniCredit S.p.A.",
+"sym": "MIL:UCG",
+"type": "stock"
+},
+"UNSR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"UNTS": {
+"name": "Unity Software, Inc.",
+"sym": "NYSE:U",
+"type": "stock"
+},
+"UOCH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"UOND": {
+"name": null,
+"sym": null,
+"type": null
+},
+"UOVE": {
+"name": "United Overseas Bank Limited",
+"sym": "SGX:U11",
+"type": "stock"
+},
+"UPBF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"UPLC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"UPMC": {
+"name": null,
+"sym": null,
+"type": null
+},
+"USAA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"USMX": {
+"name": null,
+"sym": null,
+"type": null
+},
+"UTX": {
+"name": null,
+"sym": "NYSE:RTX",
+"type": "stock"
+},
+"UVN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"VAJT": {
+"name": null,
+"sym": null,
+"type": null
+},
+"VALEF": {
+"name": null,
+"sym": "DUS:US91911TAS2",
+"type": "bond"
+},
+"VBGA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"VBLF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"VCMZ": {
+"name": "Volcan Compania Minera S.A.A. Class A",
+"sym": "BVL:VOLCAAC1",
+"type": "stock"
+},
+"VEVG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"VGNM": {
+"name": null,
+"sym": null,
+"type": null
+},
+"VGPP": {
+"name": null,
+"sym": null,
+"type": null
+},
+"VHML": {
+"name": null,
+"sym": null,
+"type": null
+},
+"VIAS": {
+"name": "ViaSat, Inc.",
+"sym": "NASDAQ:VSAT",
+"type": "stock"
+},
+"VIKH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"VLAE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"VLKAF": {
+"name": null,
+"sym": "DUS:USU9273ACK9",
+"type": "bond"
+},
+"VLOUF": {
+"name": "Vallourec SA",
+"sym": "EURONEXT:VK",
+"type": "stock"
+},
+"VMBV": {
+"name": null,
+"sym": "DUS:XS337284841",
+"type": "bond"
+},
+"VMDK": {
+"name": null,
+"sym": null,
+"type": null
+},
+"VMGS": {
+"name": "Versant Media Group, Inc. Class A",
+"sym": "NASDAQ:VSNT",
+"type": "stock"
+},
+"VNGB": {
+"name": null,
+"sym": null,
+"type": null
+},
+"VOLG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"VOTO": {
+"name": null,
+"sym": null,
+"type": null
+},
+"VRAG": {
+"name": null,
+"sym": "BCBA:VSCDC",
+"type": "bond"
+},
+"VTVI": {
+"name": null,
+"sym": null,
+"type": null
+},
+"VYLX": {
+"name": null,
+"sym": "FINRA:VYLX6491977",
+"type": "bond"
+},
+"WARB": {
+"name": null,
+"sym": null,
+"type": null
+},
+"WBK": {
+"name": "Westpac Banking Corporation",
+"sym": "ASX:WBC",
+"type": "stock"
+},
+"WBS": {
+"name": "Webster Financial Corporation",
+"sym": "NYSE:SNUS/PH",
+"type": "stock"
+},
+"WCHA": {
+"name": "West China Cement Ltd.",
+"sym": "HKEX:2233",
+"type": "stock"
+},
+"WCSH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"WDSD": {
+"name": null,
+"sym": "DUS:USQ98229AN9",
+"type": "bond"
+},
+"WESD": {
+"name": null,
+"sym": "DUS:USG95448AA7",
+"type": "bond"
+},
+"WFIH": {
+"name": null,
+"sym": null,
+"type": null
+},
+"WIN": {
+"name": null,
+"sym": null,
+"type": null
+},
+"WJET": {
+"name": null,
+"sym": null,
+"type": null
+},
+"WLKG": {
+"name": null,
+"sym": null,
+"type": null
+},
+"WLTR": {
+"name": null,
+"sym": "DUS:US95041AAG3",
+"type": "bond"
+},
+"WMI": {
+"name": "Waste Management, Inc.",
+"sym": "NYSE:WM",
+"type": "stock"
+},
+"WNDD": {
+"name": null,
+"sym": null,
+"type": null
+},
+"WPPL": {
+"name": null,
+"sym": null,
+"type": null
+},
+"WR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"WRK": {
+"name": null,
+"sym": "DUS:US92940PAD6",
+"type": "bond"
+},
+"WSH": {
+"name": null,
+"sym": "DUS:US970648AL5",
+"type": "bond"
+},
+"WSU": {
+"name": null,
+"sym": null,
+"type": null
+},
+"WTR": {
+"name": "Essential Utilities, Inc.",
+"sym": "NYSE:WTRG",
+"type": "stock"
+},
+"WWYN": {
+"name": "Wiwynn Corporation",
+"sym": "TWSE:6669",
+"type": "stock"
+},
+"WYN": {
+"name": "Travel + Leisure Co.",
+"sym": "NYSE:TNL",
+"type": "stock"
+},
+"X": {
+"name": "United States Steel Corporation",
+"sym": "DUS:USU9118RAC1",
+"type": "bond"
+},
+"XIAO": {
+"name": null,
+"sym": "DUS:USY77108AD3",
+"type": "bond"
+},
+"XNGS": {
+"name": "ENN Energy Holdings Limited",
+"sym": "HKEX:2688",
+"type": "stock"
+},
+"XYLE": {
+"name": "Xylem Inc.",
+"sym": "NYSE:XYL",
+"type": "stock"
+},
+"Y": {
+"name": null,
+"sym": null,
+"type": null
+},
+"YALE": {
+"name": null,
+"sym": null,
+"type": null
+},
+"YAPK": {
+"name": "Yapi ve Kredi Bankasi A.S.",
+"sym": "BIST:YKBNK",
+"type": "stock"
+},
+"YARI": {
+"name": "Yara International ASA",
+"sym": "OSL:YAR",
+"type": "stock"
+},
+"YINB": {
+"name": null,
+"sym": null,
+"type": null
+},
+"YING": {
+"name": null,
+"sym": null,
+"type": null
+},
+"YNDA": {
+"name": null,
+"sym": null,
+"type": null
+},
+"YNDR": {
+"name": null,
+"sym": null,
+"type": null
+},
+"YNDX": {
+"name": "Nebius Group N.V. Class A",
+"sym": "NASDAQ:NBIS",
+"type": "stock"
+},
+"ZAYO": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ZFSVF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ZIGGF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ZINF": {
+"name": null,
+"sym": null,
+"type": null
+},
+"ZLIOF": {
+"name": "Zoomlion Heavy Industry Science & Technology Co. Ltd. Class A",
+"sym": "SZSE:000157",
+"type": "stock"
+},
+"ZLS": {
+"name": "XP Inc. Class A",
+"sym": "NASDAQ:XP",
+"type": "stock"
+},
+"ZRLU": {
+"name": "Zorlu Enerji Elektrik Uretim A.S.",
+"sym": "BIST:ZOREN",
+"type": "stock"
+},
+"ZTHA": {
+"name": null,
+"sym": null,
+"type": null
+}
+}

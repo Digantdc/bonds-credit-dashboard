@@ -1,0 +1,19 @@
+# Raw scanner pulls and daily history snapshots (large; TradingView data, re-derivable via run_all.sh)
+data/raw/
+data/history/
+data/*.parquet
+
+# Local run state / logs
+logs/
+state/**/*.log
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# OS / editor cruft
+.DS_Store
+*.bak*
+
+# Build output, if ever produced here (none today)
+web_public/
