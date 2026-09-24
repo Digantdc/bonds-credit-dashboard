@@ -25,6 +25,10 @@ if [[ -z "$OFFLINE" ]]; then
   # the Peers panel's Performance and Fundamentals faces: the cockpit's equity metrics cut to this universe
   "$PY" "$DIR/pipeline/peer_metrics.py" 2>&1 | tee -a "$LOG" || echo "peer_metrics: skipped (cockpit data not built)" | tee -a "$LOG"
 fi
+# Company pack for the cockpit's Company view (ratings, rating histories, bond curve points, hist copies): reads only
+# the feeds built above; never breaks the bonds run. Placed before the history seed so the copies never race its writes.
+"$PY" "$DIR/pipeline/export_company_pack.py" 2>&1 | tee -a "$LOG"
+[[ ${pipestatus[1]:-1} -eq 0 ]] || echo "company pack: WARN export failed (bonds run unaffected)" | tee -a "$LOG"
 if [[ $HIST -eq 1 ]]; then
   # detached: 300-600 websocket sessions at concurrency 4 take ~5-10 min; never supervised by an agent
   nohup "$PY" "$DIR/pipeline/history.py" --top 150 >> "$DIR/logs/history_$(date +%Y-%m-%d).log" 2>&1 &
