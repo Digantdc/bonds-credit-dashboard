@@ -1,13 +1,13 @@
 {
- "generated": "2026-09-24T14:00:09+00:00",
- "n": 355,
+ "generated": "2026-09-26T04:21:19+00:00",
+ "n": 361,
  "doc": "Families a single signal proposes (or two signals disagree on); not joined. Settle each in data/family_overrides.json as {family: ticker} or {family: null}; a family disappears from this list once it has an override. Sorted by outstanding.",
  "rows": [
   {
    "family": "TWIX",
    "issuer": "Mars, Inc.",
    "country": "United States",
-   "out": 31473861000.0,
+   "out": 31475889000.0,
    "root": null,
    "name_match": {
     "ticker": "6419.T",
@@ -32,10 +32,24 @@
    "reason": "name_rejected"
   },
   {
+   "family": "SICE",
+   "issuer": "Sinopec Group Overseas Development (2018) Ltd.",
+   "country": "China",
+   "out": 6801200000.0,
+   "root": null,
+   "name_match": {
+    "ticker": "0386.HK",
+    "name": "SINOPEC CORP",
+    "market": "Hong Kong",
+    "rejected": "extra_tokens"
+   },
+   "reason": "name_rejected"
+  },
+  {
    "family": "NPLI",
    "issuer": "Nippon Life Insurance Co.",
    "country": "Japan",
-   "out": 6707573000.0,
+   "out": 6710273000.0,
    "root": null,
    "name_match": {
     "ticker": "8174.T",
@@ -49,27 +63,13 @@
    "family": "T/FINANCIN",
    "issuer": "DIRECTV Financing LLC",
    "country": "United States",
-   "out": 6178749000.0,
+   "out": 6165312000.0,
    "root": {
     "ticker": "T",
     "name": "AT&T"
    },
    "name_match": null,
    "reason": "root_only"
-  },
-  {
-   "family": "SICE",
-   "issuer": "Sinopec Group Overseas Development (2018) Ltd.",
-   "country": "China",
-   "out": 6151200000.0,
-   "root": null,
-   "name_match": {
-    "ticker": "0386.HK",
-    "name": "SINOPEC CORP",
-    "market": "Hong Kong",
-    "rejected": "extra_tokens"
-   },
-   "reason": "name_rejected"
   },
   {
    "family": "AIFD",
@@ -170,18 +170,6 @@
    "reason": "name_rejected"
   },
   {
-   "family": "NBN",
-   "issuer": "nbn Co. Ltd.",
-   "country": "Australia",
-   "out": 3850000000.0,
-   "root": {
-    "ticker": "NBN",
-    "name": "Northeast Bank"
-   },
-   "name_match": null,
-   "reason": "root_only"
-  },
-  {
    "family": "ATDD",
    "issuer": "Alliant Holdings Intermediate LLC",
    "country": "United States",
@@ -191,6 +179,58 @@
     "ticker": "LNT",
     "name": "Alliant Energy",
     "market": "United States",
+    "rejected": "extra_tokens"
+   },
+   "reason": "name_rejected"
+  },
+  {
+   "family": "LBTYA",
+   "issuer": "Virgin Media Secured Finance Plc",
+   "country": "United Kingdom",
+   "out": 3266500000.0,
+   "root": {
+    "ticker": "LBTYA",
+    "name": "Liberty Global Ltd. Class A"
+   },
+   "name_match": null,
+   "reason": "root_only"
+  },
+  {
+   "family": "HCSC",
+   "issuer": "Health Care Service Corp.",
+   "country": "United States",
+   "out": 3255904000.0,
+   "root": null,
+   "name_match": {
+    "ticker": "300146.SZ",
+    "name": "By-health Co., Ltd. Class A",
+    "market": "China",
+    "rejected": "extra_tokens"
+   },
+   "reason": "name_rejected"
+  },
+  {
+   "family": "NBN",
+   "issuer": "nbn Co. Ltd.",
+   "country": "Australia",
+   "out": 3200000000.0,
+   "root": {
+    "ticker": "NBN",
+    "name": "Northeast Bank"
+   },
+   "name_match": null,
+   "reason": "root_only"
+  },
+  {
+   "family": "SHTG",
+   "issuer": "Sinopec Group Overseas Development (2017) Ltd.",
+   "country": "China",
+   "out": 2800260000.0,
+   "root": null,
+   "name_match": {
+    "ticker": "0386.HK",
+    "name": "SINOPEC CORP",
+    "market": "Hong Kong",
     "rejected": "extra_tokens"
    },
    "reason": "name_rejected"
@@ -210,6 +250,20 @@
    "reason": "us_name_only"
   },
   {
+   "family": "VHML",
+   "issuer": "Vedanta Resources Finance II Plc",
+   "country": "United Kingdom",
+   "out": 2413931000.0,
+   "root": null,
+   "name_match": {
+    "ticker": "VEDL.NS",
+    "name": "Vedanta",
+    "market": "India",
+    "rejected": "extra_tokens"
+   },
+   "reason": "name_rejected"
+  },
+  {
    "family": "SMLU",
    "issuer": "Sumitomo Life Insurance Co.",
    "country": "Japan",
@@ -227,7 +281,7 @@
    "family": "FPFX",
    "issuer": "Freedom Mortgage Holdings LLC",
    "country": "United States",
-   "out": 2350985000.0,
+   "out": 2351985000.0,
    "root": null,
    "name_match": {
     "ticker": "FRHC",
@@ -236,18 +290,6 @@
     "rejected": "extra_tokens"
    },
    "reason": "name_rejected"
-  },
-  {
-   "family": "LBTYA",
-   "issuer": "Virgin Media Secured Finance Plc",
-   "country": "United Kingdom",
-   "out": 2350000000.0,
-   "root": {
-    "ticker": "LBTYA",
-    "name": "Liberty Global Ltd. Class A"
-   },
-   "name_match": null,
-   "reason": "root_only"
   },
   {
    "family": "NWUA",
@@ -259,20 +301,6 @@
     "ticker": "NWE",
     "name": "NorthWestern Energy Group, Inc.",
     "market": "United States",
-    "rejected": "extra_tokens"
-   },
-   "reason": "name_rejected"
-  },
-  {
-   "family": "VHML",
-   "issuer": "Vedanta Resources Finance II Plc",
-   "country": "United Kingdom",
-   "out": 2063931000.0,
-   "root": null,
-   "name_match": {
-    "ticker": "VEDL.NS",
-    "name": "Vedanta",
-    "market": "India",
     "rejected": "extra_tokens"
    },
    "reason": "name_rejected"
@@ -349,7 +377,7 @@
    "family": "TPYS",
    "issuer": "NEXT Properties (Trust 2401)",
    "country": "Mexico",
-   "out": 1905007000.0,
+   "out": 1907211000.0,
    "root": null,
    "name_match": {
     "ticker": "NXT.L",
@@ -381,20 +409,6 @@
     "ticker": "SWP.PA",
     "name": "Sword Group SE",
     "market": "France",
-    "rejected": "extra_tokens"
-   },
-   "reason": "name_rejected"
-  },
-  {
-   "family": "SHTG",
-   "issuer": "Sinopec Group Overseas Development (2012) Ltd.",
-   "country": "China",
-   "out": 1800260000.0,
-   "root": null,
-   "name_match": {
-    "ticker": "0386.HK",
-    "name": "SINOPEC CORP",
-    "market": "Hong Kong",
     "rejected": "extra_tokens"
    },
    "reason": "name_rejected"
@@ -482,6 +496,20 @@
    "reason": "name_rejected"
   },
   {
+   "family": "SIOLF",
+   "issuer": "Sino-Ocean Group Holdings Ltd.",
+   "country": "China",
+   "out": 1551400980.0,
+   "root": null,
+   "name_match": {
+    "ticker": "XTP.DE",
+    "name": "sino Aktiengesellschaft",
+    "market": "Germany",
+    "rejected": "extra_tokens"
+   },
+   "reason": "name_rejected"
+  },
+  {
    "family": "VOD/FINANCIN",
    "issuer": "VZ Secured Financing BV",
    "country": "Netherlands",
@@ -548,6 +576,20 @@
    "reason": "name_rejected"
   },
   {
+   "family": "SRLT",
+   "issuer": "Studio City Finance Ltd.",
+   "country": "Hong Kong",
+   "out": 1455780000.0,
+   "root": null,
+   "name_match": {
+    "ticker": "MSC",
+    "name": "Studio City International Holdings Ltd. Sponsored ADR Class A",
+    "market": "United States",
+    "rejected": null
+   },
+   "reason": "us_name_only"
+  },
+  {
    "family": "ERTS",
    "issuer": "Electronic Arts, Inc.",
    "country": "United States",
@@ -576,6 +618,18 @@
    "reason": "name_rejected"
   },
   {
+   "family": "GDDY",
+   "issuer": "Go Daddy Operating Co. LLC",
+   "country": "United States",
+   "out": 1400000000.0,
+   "root": {
+    "ticker": "GDDY",
+    "name": "GoDaddy"
+   },
+   "name_match": null,
+   "reason": "root_only"
+  },
+  {
    "family": "OFC",
    "issuer": "COPT Defense Properties LP",
    "country": "United States",
@@ -600,6 +654,20 @@
    },
    "name_match": null,
    "reason": "root_only"
+  },
+  {
+   "family": "NCR",
+   "issuer": "NCR Atleos Escrow Corp.",
+   "country": "United States",
+   "out": 1351000000.0,
+   "root": null,
+   "name_match": {
+    "ticker": "NATL",
+    "name": "NCR Atleos Corporation",
+    "market": "United States",
+    "rejected": "extra_tokens"
+   },
+   "reason": "name_rejected"
   },
   {
    "family": "FE/EDISON",
@@ -641,7 +709,7 @@
    "family": "C/NACIONAL",
    "issuer": "Banco Nacional de M\u00e9xico SA",
    "country": "United States",
-   "out": 1318653000.0,
+   "out": 1321762000.0,
    "root": {
     "ticker": "C",
     "name": "Citigroup"
@@ -653,7 +721,7 @@
    "family": "SOEG",
    "issuer": "Solaris Energy Infrastructure, Inc.",
    "country": "United States",
-   "out": 1300100000.0,
+   "out": 1300325000.0,
    "root": null,
    "name_match": {
     "ticker": "SEI",
@@ -716,6 +784,20 @@
     "rejected": null
    },
    "reason": "us_name_only"
+  },
+  {
+   "family": "LKREF",
+   "issuer": "The Link Finance (Cayman) 2009 Ltd.",
+   "country": "Hong Kong",
+   "out": 1200000000.0,
+   "root": null,
+   "name_match": {
+    "ticker": "127120.KS",
+    "name": "JS Link, Inc.",
+    "market": "Korea",
+    "rejected": "cross_country_single_token"
+   },
+   "reason": "name_rejected"
   },
   {
    "family": "PSHQ",
@@ -803,7 +885,7 @@
    "family": "LIBU",
    "issuer": "Liberty Utilities Co.",
    "country": "Canada",
-   "out": 1150002000.0,
+   "out": 1150202000.0,
    "root": null,
    "name_match": {
     "ticker": "GLIBA",
@@ -953,7 +1035,7 @@
    "family": "ADT/SECURITY",
    "issuer": "Prime Security Services Borrower LLC",
    "country": "United States",
-   "out": 1004289000.0,
+   "out": 1004789000.0,
    "root": {
     "ticker": "ADT",
     "name": "ADT, Inc."
@@ -965,7 +1047,7 @@
    "family": "CG/PERMIAN",
    "issuer": "Permian Resources Operating LLC",
    "country": "United States",
-   "out": 1002068000.0,
+   "out": 1004078000.0,
    "root": {
     "ticker": "CG",
     "name": "Carlyle Group Inc"
@@ -977,20 +1059,6 @@
     "rejected": "extra_tokens"
    },
    "reason": "root_vs_rejected_name"
-  },
-  {
-   "family": "HCSC",
-   "issuer": "Health Care Service Corp.",
-   "country": "United States",
-   "out": 1000175000.0,
-   "root": null,
-   "name_match": {
-    "ticker": "300146.SZ",
-    "name": "By-health Co., Ltd. Class A",
-    "market": "China",
-    "rejected": "extra_tokens"
-   },
-   "reason": "name_rejected"
   },
   {
    "family": "LFGF",
@@ -1033,7 +1101,24 @@
    "reason": "name_rejected"
   },
   {
-   "family": "NFE/FINANCIN",
+   "family": "VLTO",
+   "issuer": "Velocity Commercial Capital LLC",
+   "country": "United States",
+   "out": 1000000000.0,
+   "root": {
+    "ticker": "VLTO",
+    "name": "Veralto"
+   },
+   "name_match": {
+    "ticker": "VEL",
+    "name": "Velocity Financial, Inc.",
+    "market": "United States",
+    "rejected": "extra_tokens"
+   },
+   "reason": "root_vs_rejected_name"
+  },
+  {
+   "family": "NFE",
    "issuer": "NFE Brazil Financing Ltd.",
    "country": "United States",
    "out": 973500001.0,
@@ -1071,6 +1156,18 @@
    "reason": "us_name_only"
   },
   {
+   "family": "NGG/BOSTON",
+   "issuer": "Boston Gas Co.",
+   "country": "United Kingdom",
+   "out": 901360000.0,
+   "root": {
+    "ticker": "NGG",
+    "name": "National Grid plc Sponsored ADR"
+   },
+   "name_match": null,
+   "reason": "root_only"
+  },
+  {
    "family": "BX/CERDIA",
    "issuer": "Cerdia Finanz GmbH",
    "country": "Germany",
@@ -1097,6 +1194,23 @@
    "reason": "name_rejected"
   },
   {
+   "family": "OPTX",
+   "issuer": "Open Text Holdings, Inc.",
+   "country": "Canada",
+   "out": 900739000.0,
+   "root": {
+    "ticker": "OPTX",
+    "name": "Syntec Optics Holdings, Inc. Class A"
+   },
+   "name_match": {
+    "ticker": "OTEX",
+    "name": "Open Text Corporation",
+    "market": "United States",
+    "rejected": null
+   },
+   "reason": "root_vs_name"
+  },
+  {
    "family": "AECA",
    "issuer": "AerCap Funding DAC",
    "country": "Ireland",
@@ -1109,6 +1223,18 @@
     "rejected": "cross_country_single_token"
    },
    "reason": "name_rejected"
+  },
+  {
+   "family": "FE/ILLUMINA",
+   "issuer": "The Cleveland Electric Illuminating Co.",
+   "country": "United States",
+   "out": 900000000.0,
+   "root": {
+    "ticker": "FE",
+    "name": "FirstEnergy"
+   },
+   "name_match": null,
+   "reason": "root_only"
   },
   {
    "family": "AES/ENTERPRI",
@@ -1216,7 +1342,7 @@
    "family": "BBGG",
    "issuer": "Biocon Biologics Global Plc",
    "country": "India",
-   "out": 809493000.0,
+   "out": 809693000.0,
    "root": null,
    "name_match": {
     "ticker": "BIOCON.NS",
@@ -1265,18 +1391,6 @@
    "reason": "name_rejected"
   },
   {
-   "family": "GDDY",
-   "issuer": "Go Daddy Operating Co. LLC",
-   "country": "United States",
-   "out": 800000000.0,
-   "root": {
-    "ticker": "GDDY",
-    "name": "GoDaddy"
-   },
-   "name_match": null,
-   "reason": "root_only"
-  },
-  {
    "family": "NGG/MASSACHU",
    "issuer": "Massachusetts Electric Co.",
    "country": "United Kingdom",
@@ -1298,6 +1412,20 @@
     "ticker": "SGU",
     "name": "Star Group LP",
     "market": "United States",
+    "rejected": "extra_tokens"
+   },
+   "reason": "name_rejected"
+  },
+  {
+   "family": "SWEX",
+   "issuer": "Allied Universal Holdco LLC",
+   "country": "United States",
+   "out": 778545000.0,
+   "root": null,
+   "name_match": {
+    "ticker": "0373.HK",
+    "name": "Allied Group Limited",
+    "market": "Hong Kong",
     "rejected": "extra_tokens"
    },
    "reason": "name_rejected"
@@ -1327,20 +1455,6 @@
     "name": "Senior plc",
     "market": "UK",
     "rejected": "cross_country_single_token"
-   },
-   "reason": "name_rejected"
-  },
-  {
-   "family": "SWEX",
-   "issuer": "Allied Universal Holdco LLC",
-   "country": "United States",
-   "out": 774300000.0,
-   "root": null,
-   "name_match": {
-    "ticker": "0373.HK",
-    "name": "Allied Group Limited",
-    "market": "Hong Kong",
-    "rejected": "extra_tokens"
    },
    "reason": "name_rejected"
   },
@@ -1978,20 +2092,6 @@
    "reason": "root_vs_rejected_name"
   },
   {
-   "family": "LKREF",
-   "issuer": "The Link Finance (Cayman) 2009 Ltd.",
-   "country": "Hong Kong",
-   "out": 600000000.0,
-   "root": null,
-   "name_match": {
-    "ticker": "127120.KS",
-    "name": "JS Link, Inc.",
-    "market": "Korea",
-    "rejected": "cross_country_single_token"
-   },
-   "reason": "name_rejected"
-  },
-  {
    "family": "TEFP",
    "issuer": "Trident Energy Finance Plc",
    "country": "Cayman Islands",
@@ -2046,16 +2146,18 @@
    "reason": "root_only"
   },
   {
-   "family": "FE/ILLUMINA",
-   "issuer": "The Cleveland Electric Illuminating Co.",
-   "country": "United States",
+   "family": "BZYG",
+   "issuer": "Beazley Insurance DAC",
+   "country": "United Kingdom",
    "out": 550000000.0,
-   "root": {
-    "ticker": "FE",
-    "name": "FirstEnergy"
+   "root": null,
+   "name_match": {
+    "ticker": "BEZ.L",
+    "name": "Beazley Plc",
+    "market": "UK",
+    "rejected": "extra_tokens"
    },
-   "name_match": null,
-   "reason": "root_only"
+   "reason": "name_rejected"
   },
   {
    "family": "PKIH",
@@ -2155,6 +2257,20 @@
     "rejected": null
    },
    "reason": "root_vs_name"
+  },
+  {
+   "family": "BKVU",
+   "issuer": "BKV Upstream Midstream LLC",
+   "country": "United States",
+   "out": 500175000.0,
+   "root": null,
+   "name_match": {
+    "ticker": "BKV",
+    "name": "BKV Corporation",
+    "market": "United States",
+    "rejected": "extra_tokens"
+   },
+   "reason": "name_rejected"
   },
   {
    "family": "BAM/AMERICAN",
@@ -2318,23 +2434,6 @@
    "reason": "name_rejected"
   },
   {
-   "family": "VLTO",
-   "issuer": "Velocity Commercial Capital LLC",
-   "country": "United States",
-   "out": 500000000.0,
-   "root": {
-    "ticker": "VLTO",
-    "name": "Veralto"
-   },
-   "name_match": {
-    "ticker": "VEL",
-    "name": "Velocity Financial, Inc.",
-    "market": "United States",
-    "rejected": "extra_tokens"
-   },
-   "reason": "root_vs_rejected_name"
-  },
-  {
    "family": "WMB/NORTHWES",
    "issuer": "Northwest Pipeline LLC",
    "country": "United States",
@@ -2495,18 +2594,6 @@
     "rejected": null
    },
    "reason": "us_name_only"
-  },
-  {
-   "family": "NGG/BOSTON",
-   "issuer": "Boston Gas Co.",
-   "country": "United Kingdom",
-   "out": 401160000.0,
-   "root": {
-    "ticker": "NGG",
-    "name": "National Grid plc Sponsored ADR"
-   },
-   "name_match": null,
-   "reason": "root_only"
   },
   {
    "family": "OI/EUROPEAN",
@@ -2706,7 +2793,7 @@
    "family": "LBCRF",
    "issuer": "Liberty Costa Rica Senior Secured Finance",
    "country": "United States",
-   "out": 370541000.0,
+   "out": 370741000.0,
    "root": null,
    "name_match": {
     "ticker": "GLIBA",
@@ -2729,18 +2816,6 @@
     "rejected": "extra_tokens"
    },
    "reason": "name_rejected"
-  },
-  {
-   "family": "SLB/CAMERON",
-   "issuer": "Cameron International Corp.",
-   "country": "United States",
-   "out": 365299000.0,
-   "root": {
-    "ticker": "SLB",
-    "name": "Schlumberger"
-   },
-   "name_match": null,
-   "reason": "root_only"
   },
   {
    "family": "MGEL",
@@ -2884,32 +2959,21 @@
    "reason": "root_only"
   },
   {
-   "family": "SRLT",
-   "issuer": "Studio City Finance Ltd.",
-   "country": "Hong Kong",
-   "out": 335000000.0,
-   "root": null,
+   "family": "GE/XOMETRY",
+   "issuer": "Xometry, Inc.",
+   "country": "United States",
+   "out": 335799000.0,
+   "root": {
+    "ticker": "GE",
+    "name": "GE Aerospace"
+   },
    "name_match": {
-    "ticker": "MSC",
-    "name": "Studio City International Holdings Ltd. Sponsored ADR Class A",
+    "ticker": "XMTR",
+    "name": "Xometry, Inc. Class A",
     "market": "United States",
     "rejected": null
    },
-   "reason": "us_name_only"
-  },
-  {
-   "family": "WVHS",
-   "issuer": "West Virginia United Health System, Inc.",
-   "country": "United States",
-   "out": 335000000.0,
-   "root": null,
-   "name_match": {
-    "ticker": "1407.T",
-    "name": "West Holdings Corporation",
-    "market": "Japan",
-    "rejected": "extra_tokens"
-   },
-   "reason": "name_rejected"
+   "reason": "root_vs_name"
   },
   {
    "family": "COP/TOSCO",
@@ -3240,37 +3304,6 @@
    "reason": "name_rejected"
   },
   {
-   "family": "BZYG",
-   "issuer": "Beazley Insurance DAC",
-   "country": "United Kingdom",
-   "out": 250000000.0,
-   "root": null,
-   "name_match": {
-    "ticker": "BEZ.L",
-    "name": "Beazley Plc",
-    "market": "UK",
-    "rejected": "extra_tokens"
-   },
-   "reason": "name_rejected"
-  },
-  {
-   "family": "GE/XOMETRY",
-   "issuer": "Xometry, Inc.",
-   "country": "United States",
-   "out": 250000000.0,
-   "root": {
-    "ticker": "GE",
-    "name": "GE Aerospace"
-   },
-   "name_match": {
-    "ticker": "XMTR",
-    "name": "Xometry, Inc. Class A",
-    "market": "United States",
-    "rejected": null
-   },
-   "reason": "root_vs_name"
-  },
-  {
    "family": "HBC/REPUBLIC",
    "issuer": "Republic New York Corp.",
    "country": "United Kingdom",
@@ -3295,6 +3328,20 @@
    },
    "name_match": null,
    "reason": "root_only"
+  },
+  {
+   "family": "CIPK",
+   "issuer": "Capital Impact Partners",
+   "country": "United States",
+   "out": 243456000.0,
+   "root": null,
+   "name_match": {
+    "ticker": "B2I.OL",
+    "name": "B2 Impact ASA",
+    "market": "Norway",
+    "rejected": "extra_tokens"
+   },
+   "reason": "name_rejected"
   },
   {
    "family": "BAC/NATIONSB",
@@ -3350,20 +3397,6 @@
    "reason": "root_only"
   },
   {
-   "family": "CIPK",
-   "issuer": "Capital Impact Partners",
-   "country": "United States",
-   "out": 228456000.0,
-   "root": null,
-   "name_match": {
-    "ticker": "B2I.OL",
-    "name": "B2 Impact ASA",
-    "market": "Norway",
-    "rejected": "extra_tokens"
-   },
-   "reason": "name_rejected"
-  },
-  {
    "family": "RAMPF",
    "issuer": "Polaris Renewable Energy, Inc.",
    "country": "Canada",
@@ -3373,20 +3406,6 @@
     "ticker": "PII",
     "name": "Polaris Inc.",
     "market": "United States",
-    "rejected": "extra_tokens"
-   },
-   "reason": "name_rejected"
-  },
-  {
-   "family": "ADTR",
-   "issuer": "Adani International Container Terminal Pvt Ltd.",
-   "country": "India",
-   "out": 219000000.0,
-   "root": null,
-   "name_match": {
-    "ticker": "ADANIPOWER.NS",
-    "name": "Adani Power",
-    "market": "India",
     "rejected": "extra_tokens"
    },
    "reason": "name_rejected"
@@ -3508,6 +3527,18 @@
    "reason": "us_name_only"
   },
   {
+   "family": "SLB/CAMERON",
+   "issuer": "Cameron International Corp.",
+   "country": "United States",
+   "out": 196268000.0,
+   "root": {
+    "ticker": "SLB",
+    "name": "Schlumberger"
+   },
+   "name_match": null,
+   "reason": "root_only"
+  },
+  {
    "family": "CVE/HUSKY",
    "issuer": "Husky Energy, Inc.",
    "country": "Canada",
@@ -3552,7 +3583,7 @@
    "family": "GS/X",
    "issuer": "GS Finance Corp.",
    "country": "United States",
-   "out": 178033000.0,
+   "out": 178618000.0,
    "root": {
     "ticker": "GS",
     "name": "Goldman Sachs"
@@ -3594,6 +3625,30 @@
    "reason": "name_rejected"
   },
   {
+   "family": "BBVA/SECURITI",
+   "issuer": "BBVA Global Securities BV",
+   "country": "Spain",
+   "out": 173207000.0,
+   "root": {
+    "ticker": "BBVA",
+    "name": "Banco Bilbao Vizcaya Argentaria, S.A. Sponsored ADR"
+   },
+   "name_match": null,
+   "reason": "root_only"
+  },
+  {
+   "family": "ACT",
+   "issuer": "Allergan Funding SCS",
+   "country": "United States",
+   "out": 172878000.0,
+   "root": {
+    "ticker": "ACT",
+    "name": "Enact Holdings Inc"
+   },
+   "name_match": null,
+   "reason": "root_only"
+  },
+  {
    "family": "LWLFF",
    "issuer": "Equinox Gold Corp.",
    "country": "Canada",
@@ -3606,18 +3661,6 @@
     "rejected": null
    },
    "reason": "us_name_only"
-  },
-  {
-   "family": "BBVA/SECURITI",
-   "issuer": "BBVA Global Securities BV",
-   "country": "Spain",
-   "out": 171911000.0,
-   "root": {
-    "ticker": "BBVA",
-    "name": "Banco Bilbao Vizcaya Argentaria, S.A. Sponsored ADR"
-   },
-   "name_match": null,
-   "reason": "root_only"
   },
   {
    "family": "CMCS/COMMUNIC",
@@ -3766,10 +3809,22 @@
    "family": "T/AMERITEC",
    "issuer": "Ameritech Capital Funding Corp.",
    "country": "United States",
-   "out": 130175000.0,
+   "out": 126963000.0,
    "root": {
     "ticker": "T",
     "name": "AT&T"
+   },
+   "name_match": null,
+   "reason": "root_only"
+  },
+  {
+   "family": "FBK/X",
+   "issuer": "FB Financial Corp.",
+   "country": "United States",
+   "out": 125000000.0,
+   "root": {
+    "ticker": "FBK",
+    "name": "FB Financial Corporation"
    },
    "name_match": null,
    "reason": "root_only"
@@ -3872,18 +3927,6 @@
    "root": {
     "ticker": "BMY",
     "name": "Bristol Myers Squibb"
-   },
-   "name_match": null,
-   "reason": "root_only"
-  },
-  {
-   "family": "ACT",
-   "issuer": "Allergan Funding SCS",
-   "country": "United States",
-   "out": 107646000.0,
-   "root": {
-    "ticker": "ACT",
-    "name": "Enact Holdings Inc"
    },
    "name_match": null,
    "reason": "root_only"
@@ -4629,7 +4672,7 @@
    "family": "BRX/REALTY",
    "issuer": "New Plan Realty Trust LLC",
    "country": "United States",
-   "out": 6100000.0,
+   "out": 8322000.0,
    "root": {
     "ticker": "BRX",
     "name": "Brixmor Property Group, Inc."
@@ -4719,6 +4762,18 @@
    "reason": "root_only"
   },
   {
+   "family": "MS/CONFLUEN",
+   "issuer": "Confluent, Inc.",
+   "country": "United States",
+   "out": 979000.0,
+   "root": {
+    "ticker": "MS",
+    "name": "Morgan Stanley"
+   },
+   "name_match": null,
+   "reason": "root_only"
+  },
+  {
    "family": "O/PARTNERS",
    "issuer": "VEREIT Operating Partnership LP",
    "country": "United States",
@@ -4726,6 +4781,32 @@
    "root": {
     "ticker": "O",
     "name": "Realty Income"
+   },
+   "name_match": null,
+   "reason": "root_only"
+  },
+  {
+   "family": "CFTI",
+   "issuer": "Air Transport Services Group, Inc.",
+   "country": "United States",
+   "out": 234000.0,
+   "root": null,
+   "name_match": {
+    "ticker": "AIIR",
+    "name": "AIR Global PLC Class A",
+    "market": "United States",
+    "rejected": "extra_tokens"
+   },
+   "reason": "name_rejected"
+  },
+  {
+   "family": "T/WISCONSI",
+   "issuer": "Wisconsin Bell LLC",
+   "country": "United States",
+   "out": 60000.0,
+   "root": {
+    "ticker": "T",
+    "name": "AT&T"
    },
    "name_match": null,
    "reason": "root_only"

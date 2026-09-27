@@ -42,3 +42,27 @@ with gap ≥ 2, `pct_ig` = % of rated families investment grade, `dist_share` = 
 `widest`/`tightest` = families ≥ $1B debt with the widest / tightest weighted spread, `top` = biggest debt stacks.
 The `total` row per market (sector "All sectors") is the same aggregation re-run over every priced family in
 the market — a re-cut, never a sum or mean of the sector rows; the cockpit pins it under the sortable rows.
+
+## Company pack (2026-09-25) — `web/data/company_bonds.json` + `web/data/bonds_hist/`
+
+Written by `pipeline/export_company_pack.py` (last step of `run_all.sh`, so it refreshes with the
+cockpit copy twice a day). It reads only the already-built bonds `web/data/*.json` and `hist/`, never
+TradingView. Read by the cockpit's Company view (`web/company.js`).
+
+* `company_bonds.json` — `{meta, curve, rows}`. `rows` is keyed by COCKPIT symbol with the same
+  largest-corporate-family mapping as `bonds_by_symbol.json` (1,929 rows). Per row: identity
+  (`fam name industry country ccys kind mkt n mat_min mat_max n_subs subs siblings bench bench_desc
+  main_ccy`), ratings (`snp snp_l moodys moodys_l fitch fitch_l official official_l agency implied
+  implied_l gap n_gs junk_dist split worst best`), weighted credit (`out dv01_usd gs_w gs_10y dts_w
+  px_w px_rates_w px_credit_w dur_w ytw_w`), history (`snp_hist moodys_hist fitch_hist` as
+  `[[date, code]]`, `last_by`, `actions` newest-first, capped at 12, `n_actions down_90 up_90`), the
+  family's priced corporate bonds (`bonds` = `[years, ytw, secured, distressed, price, ccy, sym, desc, gs, dur,
+  out, official, implied]` — positions 0-6 feed the issuer curve and never move; `desc` is the coupon and
+  maturity (`0.8% 15-AUG-2027`), `gs` the g-spread in bp, `out` face in USD, ratings as codes;
+  the 80 largest by face when there are more) and `hist` (1 when a `bonds_hist/<symbol>.json` exists).
+  `curve` carries `treasury`, `curves`, `buckets`, `bucket_mid`, `ccy_gov` and the rating × bucket
+  calibration medians (`calibration`, `calibration_eu`) the issuer-curve "rated peers" line needs.
+  Rating codes are 10 per notch (750 = AAA, 660 = BBB-, 500 = NR).
+* `bonds_hist/<symbol>.json` — copies of `hist/<t>.json` for every ticker that maps to a cockpit
+  symbol (383 today), plus `_us10y.json` and `_index.json {tickers}`. Same shape as the bonds site's
+  own history files: `{t, as_of, bond{sym, desc, price, ytw}, stock{sym, close}}`, 300 daily bars.

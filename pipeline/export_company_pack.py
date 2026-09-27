@@ -16,6 +16,7 @@ Usage: export_company_pack.py [--hist-only]      (--hist-only refreshes the bond
 """
 import datetime as dt
 import json
+import re
 import os
 import shutil
 import sys
@@ -70,6 +71,18 @@ def choose_families(issuers):
         if ck not in best or (i["out"] or 0) > (best[ck]["out"] or 0):
             best[ck] = i
     return best
+
+
+COUPON_MAT = re.compile(r"(\d+(?:\.\d+)?%\s+\d{1,2}-[A-Z]{3}-\d{4})")
+
+
+def short_desc(d):
+    """'Alphabet Inc. 0.8% 15-AUG-2027' -> '0.8% 15-AUG-2027': the issuer is already the page's
+    subject, so only the coupon and maturity are kept; other formats are cut at 40 chars."""
+    if not d:
+        return None
+    m = COUPON_MAT.search(d)
+    return m.group(1) if m else str(d)[:40]
 
 
 def hist_pairs(h):
@@ -129,8 +142,11 @@ def build_rows(best, bonds, actions, hist_names):
         bl = by_fam.get(t, [])
         if len(bl) > MAX_BONDS:
             bl = sorted(bl, key=lambda b: -(b[ix["out"]] or 0))[:MAX_BONDS]
+        # positions 0-6 are read by the issuer-curve chart and must not move; 7+ feed the Bonds list
         r["bonds"] = [[rnd(b[ix["years"]], 2), rnd(b[ix["ytw"]], 3), int(bool(b[ix["secured"]])), int(bool(b[ix["distressed"]])),
-                       rnd(b[ix["price"]], 2), b[ix["ccy"]], b[ix["sym"]]] for b in sorted(bl, key=lambda b: b[ix["years"]])]
+                       rnd(b[ix["price"]], 2), b[ix["ccy"]], b[ix["sym"]],
+                       short_desc(b[ix["desc"]]), rnd(b[ix["gs"]], 1), rnd(b[ix["dur"]], 2), rnd(b[ix["out"]], 0),
+                       b[ix["official"]], b[ix["implied"]]] for b in sorted(bl, key=lambda b: b[ix["years"]])]
         r["hist"] = 1 if esc(t) in hist_names else 0
         rows[ck] = r
     return rows
@@ -195,7 +211,7 @@ def main():
                     "n": len(rows), "n_hist": sum(r["hist"] for r in rows.values()),
                     "note": "One row per cockpit symbol (largest corporate family when several share the stock; same mapping as "
                             "bonds_by_symbol.json). Rating codes: 10 per notch, 750 = AAA, 660 = BBB-, 500 = NR. Spreads bp (1dp), "
-                            "yields % (3dp), prices (2dp), out/dv01 USD. bonds = [years, ytw, secured, distressed, price, ccy, sym] "
+                            "yields % (3dp), prices (2dp), out/dv01 USD. bonds = [years, ytw, secured, distressed, price, ccy, sym, desc (coupon + maturity), gs bp, dur, out USD, official code, implied code] "
                             f"(largest {MAX_BONDS} by face when more). hist = 1 when bonds_hist/<symbol>.json exists. "
                             "Refreshed by the bonds pipeline twice a day."},
            "curve": curve_block(curve), "rows": rows}
