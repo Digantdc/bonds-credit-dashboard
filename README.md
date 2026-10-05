@@ -6,7 +6,7 @@ g-spreads, three-agency ratings, S&P rating actions, distressed debt and a marke
 - Serve: launchd `com.digant.bondsdashboard.web` → http://localhost:8802 (pipeline/serve.py, port 8802)
 - Public: https://markets.digantdc.com/bonds/ — published by `sp500-dashboard/build_public.sh` step 5 + `deploy_public.sh`
   (refreshes on the cockpit's publish schedule, not on this project's daily job)
-- Refresh: `./run_all.sh` (scanner pull + build ≈ 15 s, then a detached websocket history seed);
+- Refresh: `./run_all.sh` (scanner pull + build ≈ 15 s, then the websocket history seed in the foreground, ≈ 10 min);
   launchd `com.digant.bondsdashboard.daily` runs it Tue–Sat 09:30 SGT (previous US session, 4h-delayed prints).
 - Rebuild without fetching: `python3 pipeline/build.py --offline`
 - Refresh rating trails (S&P/Moody's/Fitch from the bond pages): `python3 pipeline/rating_hist.py` (runs inside run_all.sh)
@@ -49,8 +49,8 @@ docs/               UI_SPEC, DATA_NOTES, COVERAGE_GAP, SOURCES_ASSESSMENT, IBKR_
 1. Python 3.13. `python3 -m venv .venv && source .venv/bin/activate`
 2. `pip install -r requirements.txt` (websockets, certifi — everything else is stdlib)
 3. A reachable TradingView session is required for the scanner/websocket pulls (this project has no
-   IBKR dependency). First run must fetch: `./run_all.sh` (scanner pull + build, ≈15s, then a detached
-   websocket history seed for boards + top issuers).
+   IBKR dependency). First run must fetch: `./run_all.sh` (scanner pull + build, ≈15s, then the
+   websocket history seed for boards + top issuers, run in the foreground: launchd kills a detached one).
 4. Subsequent rebuilds without re-fetching: `python3 pipeline/build.py --offline`.
 5. Optional refreshes: `python3 pipeline/rating_hist.py` (rating trails), `python3 pipeline/stock_map.py
    --min-out 2e8` (map more issuer families to stocks), `python3 pipeline/history.py --tickers

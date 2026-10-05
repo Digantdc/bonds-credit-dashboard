@@ -5,9 +5,11 @@ sp500-dashboard/pipeline/tv_ws_history.py). Bond PRICE is an "extended symbol"
 
 Writes web/data/hist/<TICKER>.json = {bond:{sym,desc,price:[[d,px]],ytw:[[d,y]]}, stock:{sym,close:[[d,c]]}}
 and web/data/hist/_index.json. Checkpoint in state/history_checkpoint.json so a re-run on the same day skips
-what is done. Designed to run detached (run_all.sh backgrounds it) - never raises.
+what is done. run_all.sh runs it in the FOREGROUND, last, under a time cap (2026-10-06: launchd killed the
+old detached `nohup … &` copy at job exit, so 09-24..10-03 pulled nothing) - never raises.
 
-CLI: --top N (issuers by outstanding, default 150) --tickers A,B --bars 300 --concurrency 4 --all-boards
+CLI: --top N (issuers by outstanding, default 150) --tickers A,B --bars 300 --concurrency 4 --no-boards
+     --no-on-disk (by default every family that already has a hist file is kept current too)
 """
 import argparse
 import asyncio
@@ -130,6 +132,8 @@ def main():
     ap.add_argument("--bars", type=int, default=300)
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--no-boards", action="store_true", help="skip the home-board names")
+    ap.add_argument("--no-on-disk", action="store_true",
+                    help="skip families that already have a hist file (default: keep them current)")
     args = ap.parse_args()
     t0 = time.time()
     issuers = json.load(open(C.WEBDATA / "issuers.json"))["rows"]
@@ -141,6 +145,12 @@ def main():
             want += [r["t"] for r in b["rows"][:30]]
     want += [i["t"] for i in issuers if i["kind"] == "corporate"][:args.top]
     want += [t.strip().upper() for t in args.tickers.split(",") if t.strip()]
+    if not args.no_on_disk:
+        # Families already on disk stay current, after the boards/top-N (so a capped run does those
+        # first). Without this a family that left the boards kept its last series for good: 242 of
+        # 615 files on 2026-10-06, and the Cockpit ships them (bonds_hist / company_bonds).
+        want += sorted(p.stem.replace("__", "/") for p in C.WEBHIST.glob("*.json")
+                       if not p.stem.startswith("_"))
     want = [t for t in dict.fromkeys(want) if t in imap and imap[t].get("bench")]
     today = dt.date.today().isoformat()
     ck = json.load(open(CKPT)) if CKPT.exists() else {}

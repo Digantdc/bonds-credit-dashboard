@@ -4,7 +4,7 @@ Resume from here in a few thousand tokens. Owner: Digant. Started 2026-09-22.
 
 ## Status
 - v1 built 2026-09-22 (evening SGT): pipeline + web served at localhost:8802 via launchd; daily refresh
-  launchd job Tue–Sat 09:30 SGT; history seed for boards + top-150 issuers runs detached after each build.
+  launchd job Tue–Sat 09:30 SGT; history seed for boards + top-150 issuers runs in the foreground, last (detached until 2026-10-06, when launchd was found killing it).
 - Source: TradingView only (bond scanner FINRA + gov yields + america scan + websocket history + bond pages
   for the stock map). No IBKR (Gateway down), no FINRA site, no agency portals. See docs/DATA_NOTES.md.
 - Public since 2026-09-23 at https://markets.digantdc.com/bonds/ — step 5 of sp500-dashboard/build_public.sh
