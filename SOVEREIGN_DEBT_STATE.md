@@ -127,3 +127,7 @@ Main session: integrate (run_all.sh stage, index.html, app.js anchored lines), b
   sp500-dashboard/deploy_public.sh --strict rc=0 (19 new files; log sp500-dashboard/logs/deploy_sovereign_ship.log). LIVE at
   https://markets.digantdc.com/bonds/#tab=sovereign — all four data files 200, fixture 404 (excluded), no book/odesk private
   files in web_public. The bonds section republishes with every cockpit publish (21:00 gap job), data from the 09:30 bonds job.
+- 2026-10-25 21:05 SGT: owner: "always do version control and update git files, so everything is there on Github" (memory
+  always-commit-and-push). Committed + pushed: bonds-credit-dashboard 6d6bf24 (Sovereign tab, 75 files) + 11cb1d3 (sweep of
+  the 10-13..10-24 sessions' work, 985 files; .gitignore now excludes raw/derived stores and crawl caches); trading-cockpit
+  3e80349 (build_public fixture exclude, plus 3 earlier unpushed commits). Both mains in sync with origin.
