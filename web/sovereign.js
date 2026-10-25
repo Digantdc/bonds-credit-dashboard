@@ -245,6 +245,7 @@ function regTable(id, box, cols, rowsFn, o = {}) {
     if (!box.isConnected) return;
     const all = T.rowsAll(), rows = K.sortRows(K.applyCF(T, all), T.cols, T.sort);
     let html = K.tableHTML(T.cols, rows, { id, sort: T.sort, rowKey: () => "", noBand: true });
+    if (o.foot && rows.length) html = html.replace("</tbody></table>", `</tbody><tfoot>${o.foot(rows, T.cols, K === H)}</tfoot></table>`);   // total row, from the rows shown
     if (o.maxH) html = html.replace(`data-tbl="${id}"`, `data-tbl="${id}" data-fit="1" style="max-height:${o.maxH}px"`);
     box.innerHTML = K.cfBar(id) + html;
     if (o.after) o.after(rows, all);
@@ -516,6 +517,7 @@ const OV_TIP = {
   d_pp: "One-year change in debt / GDP, percentage points (latest actual year vs the year before). Red = debt rising faster than the economy.",
   d_pct: "One-year growth of the debt stock in local currency, % (US-dollar growth on hover is distorted by FX).",
   int_gdp: "Interest paid by general government, % of GDP (IMF 'ie', or primary balance − overall balance where 'ie' is missing).",
+  int_usd: "Interest paid by general government in US dollars, bn (interest % of GDP × GDP in US dollars, latest actual year). The raw bill before any ratio: set it against Debt $ for the average rate the stock carries, and against the total row for each government's share of the whole bill.",
   rev_gdp: "Government revenue, % of GDP (IMF Fiscal Monitor, latest actual year): the tax base the interest bill is paid from, and the denominator of Int % rev. A thin base (20% of GDP) turns the same bill into a much larger share of revenue than a wide one (40%).",
   int_rev: "Interest paid ÷ government revenue, %. Rating agencies read 10–15% and above as strain: that much of every tax dollar goes to creditors before any service is paid for.",
   eff: "Effective interest rate on the stock: interest paid ÷ last year's debt (× (1 + nominal growth), in local terms). What the government pays on average across all its old and new bonds.",
@@ -530,7 +532,7 @@ const OV_TIP = {
 };
 function ovCols(rows) {
   const mx = k => maxOf(rows, k);
-  const mD = mx("debt_gdp"), mU = mx("debt_usd"), mR = mx("int_rev"), mV = Math.max(50, mx("rev_gdp")), mF = Math.max(100 * 0.5, mx("foreign")), mC = Math.max(50, mx("cb"));
+  const mD = mx("debt_gdp"), mU = mx("debt_usd"), mR = mx("int_rev"), mI = mx("int_usd"), mV = Math.max(50, mx("rev_gdp")), mF = Math.max(100 * 0.5, mx("foreign")), mC = Math.max(50, mx("cb"));
   return [
     { k: "name", h: "Country", l: true, g: true, f: nmCell, s: r => r.name, tip: OV_TIP.name },
     { k: "region", h: "Region", l: true, f: r => `<span class="sec">${esc(r.region)}</span>`, s: r => r.region, tip: OV_TIP.region },
@@ -541,6 +543,7 @@ function ovCols(rows) {
     { k: "d_pp", h: "Δ pp", f: r => stress(r.d_pp, 1), tip: OV_TIP.d_pp },
     { k: "d_pct", h: "Δ %", f: r => fin(r.d_pct) ? `<span title="${esc(`local currency ${sg(r.d_pct, 1)}% · in US dollars ${fin(r.d_pct_usd) ? sg(r.d_pct_usd, 1) + "%" : "—"}`)}">${stress(r.d_pct, 1, "%")}</span>` : NA, tip: OV_TIP.d_pct },
     { k: "int_gdp", h: "Int %GDP", gate: "rate", gateLabel: "Cost", gateTip: "What the debt costs now and what new debt costs.", f: r => cell(r.int_gdp, v => `<span title="${esc(`year ${r.int_y} · ${usd(r.int_usd)} · basis: ${basisL(r.c)}`)}">${nf(v, 2)}%</span>${yrTag(r.int_y, r.la)}`), tip: OV_TIP.int_gdp },
+    { k: "int_usd", h: "Int $", f: r => bar(r.int_usd, mI, usd(r.int_usd), "var(--violet)") + (fin(r.int_usd) ? yrTag(r.int_y, r.la) : ""), tip: OV_TIP.int_usd },
     { k: "rev_gdp", h: "Rev %GDP", f: r => bar(r.rev_gdp, mV, pc(r.rev_gdp)) + (fin(r.rev_gdp) ? yrTag(r.rev_y, r.la) : ""), tip: OV_TIP.rev_gdp },
     { k: "int_rev", h: "Int %rev", f: r => bar(r.int_rev, mR, pc(r.int_rev), r.int_rev >= 15 ? "var(--red)" : r.int_rev >= 10 ? "var(--amber)" : null) + (fin(r.int_rev) ? yrTag(r.int_y, r.la) : ""), tip: OV_TIP.int_rev },
     { k: "eff", h: "Eff. rate", f: r => cell(r.eff, yl) + (fin(r.eff) ? yrTag(r.eff_y, r.la) : ""), tip: OV_TIP.eff },
@@ -553,6 +556,50 @@ function ovCols(rows) {
     { k: "s2s10", h: "2s10s", gate: "spr", gateLabel: "Curve", gateTip: "Shape of the government curve and its 1-year move.", f: r => cell(r.s2s10, v => sg(v, 0)), tip: OV_TIP.s2s10 },
     { k: "d10_1y", h: "Δ10Y 1Y", f: r => stress(r.d10_1y, 0), tip: OV_TIP.d10_1y },
   ];
+}
+/* total row: the rows shown solved as one government — sums for dollars, sum ÷ sum for ratios, debt-weighted means for rates and shares */
+const FOOT_F = { debt_gdp: v => pc(v), debt_usd: usd, d_pp: v => stress(v, 1), d_pct: v => stress(v, 1, "%"), int_gdp: v => nf(v, 2) + "%", int_usd: usd, rev_gdp: v => pc(v), int_rev: v => pc(v),
+  eff: yl, y10: yl, wedge: v => stress(v, 0), rmg: v => stress(v, 2), gap: v => stress(v, 2), foreign: v => pc(v), cb: v => pc(v), s2s10: v => sg(v, 0), d10_1y: v => stress(v, 0), score: v => nf(v, 0) };
+function ovTotals(rows) {
+  const t = { N: rows.length };
+  const put = (k, v, n, how) => { if (fin(v)) t[k] = { v, n, how }; };
+  const sum = k => { let s = 0, n = 0; for (const r of rows) if (fin(r[k])) { s += r[k]; n++; } return { s, n }; };
+  const ratio = (num, den, k, how) => { let a = 0, b = 0, n = 0; for (const r of rows) if (fin(r[num]) && fin(r[den])) { a += r[num]; b += r[den]; n++; } if (b) put(k, a / b * 100, n, how); };
+  const wmean = (k, how) => { let a = 0, b = 0, n = 0; for (const r of rows) if (fin(r[k]) && fin(r.debt_usd) && r.debt_usd > 0) { a += r[k] * r.debt_usd; b += r.debt_usd; n++; } if (b) put(k, a / b, n, how); };
+  const du = sum("debt_usd"); put("debt_usd", du.s, du.n, "sum of the debt stocks");
+  ratio("debt_usd", "gdp_usd", "debt_gdp", "total debt ÷ total GDP, in US dollars");
+  const iu = sum("int_usd"); put("int_usd", iu.s, iu.n, "sum of the interest bills");
+  ratio("int_usd", "gdp_usd", "int_gdp", "total interest ÷ total GDP of the governments with interest data");
+  let rv = 0, rvg = 0, rn = 0, ir = 0, irv = 0, irn = 0;                                  // revenue in dollars, then interest ÷ revenue where both exist
+  for (const r of rows) if (fin(r.rev_gdp) && fin(r.gdp_usd)) { const rd = r.rev_gdp * r.gdp_usd / 100; rv += rd; rvg += r.gdp_usd; rn++; if (fin(r.int_usd)) { ir += r.int_usd; irv += rd; irn++; } }
+  if (rvg) put("rev_gdp", rv / rvg * 100, rn, "total revenue ÷ total GDP");
+  if (irv) put("int_rev", ir / irv * 100, irn, "total interest ÷ total revenue of the governments with both");
+  let d1 = 0, g1 = 0, d0 = 0, g0 = 0, dn = 0;                                             // one-year change of the aggregate, in US dollars
+  for (const r of rows) {
+    if (!r.c || !fin(r.la)) continue;
+    const a = at(r.c, "debt_usd_bn", r.la), b = at(r.c, "gdp_usd_bn", r.la), a0 = at(r.c, "debt_usd_bn", r.la - 1), b0 = at(r.c, "gdp_usd_bn", r.la - 1);
+    if (fin(a) && fin(b) && fin(a0) && fin(b0) && a0 > 0 && b0 > 0) { d1 += a; g1 += b; d0 += a0; g0 += b0; dn++; }
+  }
+  if (g1 && g0) put("d_pp", (d1 / g1 - d0 / g0) * 100, dn, "aggregate debt ÷ GDP, latest actual year minus the year before, in US dollars");
+  if (d0) put("d_pct", (d1 / d0 - 1) * 100, dn, "growth of the total debt stock in US dollars (country rows show local currency)");
+  for (const [k, how] of [["eff", "debt-weighted mean effective rate"], ["y10", "debt-weighted mean 10Y yield"], ["wedge", "debt-weighted mean wedge"], ["rmg", "debt-weighted mean r − g"], ["gap", "debt-weighted mean fiscal gap"],
+    ["foreign", "debt-weighted mean foreign share"], ["cb", "debt-weighted mean central-bank share"], ["s2s10", "debt-weighted mean 2s10s"], ["d10_1y", "debt-weighted mean 1-year change in the 10Y"], ["score", "debt-weighted mean carry-stress score"]]) wmean(k, how);
+  return t;
+}
+function ovFoot(rows, cols, fill) {
+  const t = ovTotals(rows), N = t.N, cnt = { Strained: 0, Watch: 0, Comfortable: 0 };
+  rows.forEach(r => { if (r.bucket) cnt[r.bucket]++; });
+  const cellOf = c => {
+    if (c.k === "name") return `<span class="sov-cn"><span class="mk">Σ</span> <span class="nm">Total</span> <span class="mut">${N} shown</span></span>`;
+    if (c.k === "region") return `<span class="sec">${esc(scopeName())}</span>`;
+    if (c.k === "bucket") return ["Strained", "Watch", "Comfortable"].filter(b => cnt[b]).map(b => `<span class="sov-bk ${BK[b][1]}" title="${cnt[b]} ${b}">${cnt[b]}</span>`).join(" ") || NA;
+    const x = t[c.k], f = FOOT_F[c.k];
+    if (!x || !f) return NA;
+    const part = x.n < N ? `${x.n} of ${N} governments have the data` : "";
+    return `<span title="${esc(x.how + (part ? " · " + part : ""))}">${f(x.v)}</span>${part ? `<sup class="sov-yr" title="${esc(part)}">${x.n}/${N}</sup>` : ""}`;
+  };
+  return `<tr class="sov-tot" title="The rows shown, solved as one government: sums for dollars, sum ÷ sum for ratios, debt-weighted means for rates and shares. Header filters and the stress chips change it.">`
+    + cols.map(c => `<td class="${[c.l ? "l" : "", c.gate ? `gate-start gate-${c.gate}` : ""].filter(Boolean).join(" ")}">${cellOf(c)}</td>`).join("") + (fill ? '<td class="fill"></td>' : "") + "</tr>";
 }
 function scopeChips(counts) {
   const rows = M.rows, core = rows.filter(r => r.core).length;
@@ -567,13 +614,14 @@ function pageOverview(body) {
     .map(([v, l]) => `<button class="chip${S.bucket === v ? " on" : ""}" data-sb="${esc(v)}"${BUCKET_TIP[v] ? ` title="${esc(BUCKET_TIP[v])}"` : ""}>${l}</button>`).join("");
   body.innerHTML = verdictHTML(rows)
     + `<div class="ctl sov-ctl">${scopeChips()}<span class="sep"></span><span class="sov-lbl">Stress</span>${bchips}<span class="spacer"></span><span class="mut" id="sov-ovcnt"></span></div>`
-    + how("One row per government, ranked by carry stress; red = adds to strain. ▾ on any header filters, a click sorts, a row opens the country.",
-      `<p><b>Read left to right as a story.</b> STOCK is how much is owed; COST is what it costs today (interest % of GDP, the revenue base it is paid from, interest as a share of that revenue, the effective rate on the whole stock) and what new debt costs (10Y); the <b>wedge</b> is the gap between the two — positive means the bill will rise as old cheap bonds are refinanced. DYNAMICS asks whether debt / GDP grows on its own: <b>r − g</b> above zero means interest outruns growth, and the <b>fiscal gap</b> is how many points of GDP the budget is away from holding debt / GDP flat. HOLDERS shows how much sits with foreigners (fast money sells first) and with the central bank. CURVE is the market's latest verdict.</p>
+    + how("One row per government, ranked by carry stress; red = adds to strain. ▾ on any header filters, a click sorts, a row opens the country. The last row totals the rows shown.",
+      `<p><b>Read left to right as a story.</b> STOCK is how much is owed; COST is what it costs today (interest % of GDP and in dollars, the revenue base it is paid from, interest as a share of that revenue, the effective rate on the whole stock) and what new debt costs (10Y); the <b>wedge</b> is the gap between the two — positive means the bill will rise as old cheap bonds are refinanced. DYNAMICS asks whether debt / GDP grows on its own: <b>r − g</b> above zero means interest outruns growth, and the <b>fiscal gap</b> is how many points of GDP the budget is away from holding debt / GDP flat. HOLDERS shows how much sits with foreigners (fast money sells first) and with the central bank. CURVE is the market's latest verdict.</p>
        <p><b>Worked example:</b> a country with debt at 120% of GDP, an effective rate of 3.5% and nominal growth of 4.0% has r − g = −0.5 pts; to keep debt at 120% it can run a primary deficit of 0.5 × 120 ÷ 1.04 ≈ 0.6% of GDP. If it actually runs a 3.0% primary deficit, the fiscal gap is 2.4 pts: debt / GDP keeps rising unless the budget tightens by about that much.</p>
+       <p><b>Total row:</b> the rows shown, solved as one government. Dollar columns are sums; ratios are sum ÷ sum (all interest ÷ all GDP, not an average of percentages); rates, shares and the score are weighted by each government's debt. A small n/N marks an aggregate only part of the rows feed (interest is not published for Hong Kong, Singapore and Taiwan). The total's Δ columns are in US dollars. Header filters and the stress chips re-total.</p>
        <p>Levels alone mislead: Japan carries over 200% of GDP at well under 1% effective rate, Italy far less at 3%. Δ columns compare the latest actual year with the one before (IMF WEO actuals; forecasts are on the country page).</p>`)
     + '<div id="sov-ovtbl"></div>';
   const box = body.querySelector("#sov-ovtbl");
-  regTable("sov-ov", box, ovCols(rows), () => scopeRows().filter(inB), { sort: { k: "score", dir: -1 },
+  regTable("sov-ov", box, ovCols(rows), () => scopeRows().filter(inB), { sort: { k: "score", dir: -1 }, foot: ovFoot,
     after: (shown, all) => { const c = ROOT?.querySelector("#sov-ovcnt"); if (c) c.textContent = `${shown.length} of ${all.length} shown · data year ${mode(all.map(r => r.la)) ?? "—"}`; } });
 }
 const mode = a => { const m = new Map(); a.filter(fin).forEach(v => m.set(v, (m.get(v) || 0) + 1)); return [...m.entries()].sort((x, y) => y[1] - x[1])[0]?.[0]; };
