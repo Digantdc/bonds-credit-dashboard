@@ -131,3 +131,18 @@ Main session: integrate (run_all.sh stage, index.html, app.js anchored lines), b
   always-commit-and-push). Committed + pushed: bonds-credit-dashboard 6d6bf24 (Sovereign tab, 75 files) + 11cb1d3 (sweep of
   the 10-13..10-24 sessions' work, 985 files; .gitignore now excludes raw/derived stores and crawl caches); trading-cockpit
   3e80349 (build_public fixture exclude, plus 3 earlier unpushed commits). Both mains in sync with origin.
+- 2026-10-25 23:06 SGT: owner asks on the Overview → Rev %GDP column beside Int %rev (commit 5164745) after dropping the local-currency
+  interest change from the verdict card (5588713). Both pushed and deployed (sovereign.js v=4).
+- 2026-10-26 07:40 SGT: two more owner asks on the Overview, built + verified on localhost at 1440×900, no console errors, committed
+  313083f, pushed, deployed with deploy_public.sh --strict (rc 0; live /bonds/ serves sovereign.js v=5, css v=2, no private files):
+  (1) **Int $** — the interest bill in US dollars (int_usd was in the row model but hover-only); COST band now Int %GDP · Int $ · Rev %GDP · Int %rev.
+  (2) **Total row** at the end of the matrix — the rows shown solved as one government (Sum/Sum rule): sums for dollars, sum ÷ sum
+  for ratios (all interest ÷ all GDP), debt-weighted means for rates, shares and the score, Δ columns in US dollars, n/N superscript
+  where only part of the rows have the data (interest: 21/22 core, Taiwan missing; CB share 12/22); the stress cell carries bucket
+  counts. regTable gained a `foot` option (tfoot via a string splice on the kit's HTML, re-totals under header filters and stress
+  chips; sticky first cell + band borders in sovereign.css). Core 22 total: $95.2 tn debt (106.7% of GDP, matches the verdict card),
+  interest $2.32 tn = 2.63% of GDP = 7.9% of revenue, eff 2.63% vs 10Y 4.01% (wedge +139 bp), foreign 22.0%.
+  Side note: the Mac's disk hit 105 MB free mid-session (owner's Downloads 43 GB, model data stores 37 GB); owner approved clearing
+  Claude scratch + user caches only (35 GB free after). The two 2026-09-30 ohlcv.parquet.bak_* copies in the cockpit's data/ (1.5 GB)
+  remain a no-loss deletion candidate; the not-fit ranker's walk-forward matrices (3.2 GB) and the EDGAR submissions zip (1.5 GB) are
+  rebuildable but untouched.
