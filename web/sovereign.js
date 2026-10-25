@@ -155,6 +155,7 @@ function buildModel(Dd) {
       d_pp: fin(yo.debt_gdp_pp) ? yo.debt_gdp_pp : fin(dg.v) && fin(at(c, "debt_gdp", la - 1)) ? dg.v - at(c, "debt_gdp", la - 1) : null,
       d_pct: fin(yo.debt_lcu_pct) ? yo.debt_lcu_pct : fin(yo.debt_usd_pct) ? yo.debt_usd_pct : null, d_pct_usd: yo.debt_usd_pct ?? null,
       int_gdp: ig.v, int_y: ig.y, int_rev: fin(ir.v) ? ir.v : fin(ig.v) && fin(L("revenue_gdp").v) ? ig.v / L("revenue_gdp").v * 100 : null,
+      rev_gdp: L("revenue_gdp").v, rev_y: L("revenue_gdp").y,
       int_pp: fin(yo.interest_gdp_pp) ? yo.interest_gdp_pp : null, int_pct: fin(yo.interest_pct) ? yo.interest_pct : null,
       int_usd: fin(ig.v) && fin(gd.v) ? ig.v * gd.v / 100 : null,
       eff: ef.v, eff_y: ef.y, rmg: rg.v, gap: fg.v, pb: pb.v, g: ng.v, stab: st.v, infl,
@@ -515,6 +516,7 @@ const OV_TIP = {
   d_pp: "One-year change in debt / GDP, percentage points (latest actual year vs the year before). Red = debt rising faster than the economy.",
   d_pct: "One-year growth of the debt stock in local currency, % (US-dollar growth on hover is distorted by FX).",
   int_gdp: "Interest paid by general government, % of GDP (IMF 'ie', or primary balance − overall balance where 'ie' is missing).",
+  rev_gdp: "Government revenue, % of GDP (IMF Fiscal Monitor, latest actual year): the tax base the interest bill is paid from, and the denominator of Int % rev. A thin base (20% of GDP) turns the same bill into a much larger share of revenue than a wide one (40%).",
   int_rev: "Interest paid ÷ government revenue, %. Rating agencies read 10–15% and above as strain: that much of every tax dollar goes to creditors before any service is paid for.",
   eff: "Effective interest rate on the stock: interest paid ÷ last year's debt (× (1 + nominal growth), in local terms). What the government pays on average across all its old and new bonds.",
   y10: "10-year benchmark government yield today (TradingView, Cockpit store) — what new long debt costs.",
@@ -528,7 +530,7 @@ const OV_TIP = {
 };
 function ovCols(rows) {
   const mx = k => maxOf(rows, k);
-  const mD = mx("debt_gdp"), mU = mx("debt_usd"), mR = mx("int_rev"), mF = Math.max(100 * 0.5, mx("foreign")), mC = Math.max(50, mx("cb"));
+  const mD = mx("debt_gdp"), mU = mx("debt_usd"), mR = mx("int_rev"), mV = Math.max(50, mx("rev_gdp")), mF = Math.max(100 * 0.5, mx("foreign")), mC = Math.max(50, mx("cb"));
   return [
     { k: "name", h: "Country", l: true, g: true, f: nmCell, s: r => r.name, tip: OV_TIP.name },
     { k: "region", h: "Region", l: true, f: r => `<span class="sec">${esc(r.region)}</span>`, s: r => r.region, tip: OV_TIP.region },
@@ -539,6 +541,7 @@ function ovCols(rows) {
     { k: "d_pp", h: "Δ pp", f: r => stress(r.d_pp, 1), tip: OV_TIP.d_pp },
     { k: "d_pct", h: "Δ %", f: r => fin(r.d_pct) ? `<span title="${esc(`local currency ${sg(r.d_pct, 1)}% · in US dollars ${fin(r.d_pct_usd) ? sg(r.d_pct_usd, 1) + "%" : "—"}`)}">${stress(r.d_pct, 1, "%")}</span>` : NA, tip: OV_TIP.d_pct },
     { k: "int_gdp", h: "Int %GDP", gate: "rate", gateLabel: "Cost", gateTip: "What the debt costs now and what new debt costs.", f: r => cell(r.int_gdp, v => `<span title="${esc(`year ${r.int_y} · ${usd(r.int_usd)} · basis: ${basisL(r.c)}`)}">${nf(v, 2)}%</span>${yrTag(r.int_y, r.la)}`), tip: OV_TIP.int_gdp },
+    { k: "rev_gdp", h: "Rev %GDP", f: r => bar(r.rev_gdp, mV, pc(r.rev_gdp)) + (fin(r.rev_gdp) ? yrTag(r.rev_y, r.la) : ""), tip: OV_TIP.rev_gdp },
     { k: "int_rev", h: "Int %rev", f: r => bar(r.int_rev, mR, pc(r.int_rev), r.int_rev >= 15 ? "var(--red)" : r.int_rev >= 10 ? "var(--amber)" : null) + (fin(r.int_rev) ? yrTag(r.int_y, r.la) : ""), tip: OV_TIP.int_rev },
     { k: "eff", h: "Eff. rate", f: r => cell(r.eff, yl) + (fin(r.eff) ? yrTag(r.eff_y, r.la) : ""), tip: OV_TIP.eff },
     { k: "y10", h: "10Y", f: r => cell(r.y10, yl), tip: OV_TIP.y10 },
@@ -565,7 +568,7 @@ function pageOverview(body) {
   body.innerHTML = verdictHTML(rows)
     + `<div class="ctl sov-ctl">${scopeChips()}<span class="sep"></span><span class="sov-lbl">Stress</span>${bchips}<span class="spacer"></span><span class="mut" id="sov-ovcnt"></span></div>`
     + how("One row per government, ranked by carry stress; red = adds to strain. ▾ on any header filters, a click sorts, a row opens the country.",
-      `<p><b>Read left to right as a story.</b> STOCK is how much is owed; COST is what it costs today (interest % of GDP and of revenue, the effective rate on the whole stock) and what new debt costs (10Y); the <b>wedge</b> is the gap between the two — positive means the bill will rise as old cheap bonds are refinanced. DYNAMICS asks whether debt / GDP grows on its own: <b>r − g</b> above zero means interest outruns growth, and the <b>fiscal gap</b> is how many points of GDP the budget is away from holding debt / GDP flat. HOLDERS shows how much sits with foreigners (fast money sells first) and with the central bank. CURVE is the market's latest verdict.</p>
+      `<p><b>Read left to right as a story.</b> STOCK is how much is owed; COST is what it costs today (interest % of GDP, the revenue base it is paid from, interest as a share of that revenue, the effective rate on the whole stock) and what new debt costs (10Y); the <b>wedge</b> is the gap between the two — positive means the bill will rise as old cheap bonds are refinanced. DYNAMICS asks whether debt / GDP grows on its own: <b>r − g</b> above zero means interest outruns growth, and the <b>fiscal gap</b> is how many points of GDP the budget is away from holding debt / GDP flat. HOLDERS shows how much sits with foreigners (fast money sells first) and with the central bank. CURVE is the market's latest verdict.</p>
        <p><b>Worked example:</b> a country with debt at 120% of GDP, an effective rate of 3.5% and nominal growth of 4.0% has r − g = −0.5 pts; to keep debt at 120% it can run a primary deficit of 0.5 × 120 ÷ 1.04 ≈ 0.6% of GDP. If it actually runs a 3.0% primary deficit, the fiscal gap is 2.4 pts: debt / GDP keeps rising unless the budget tightens by about that much.</p>
        <p>Levels alone mislead: Japan carries over 200% of GDP at well under 1% effective rate, Italy far less at 3%. Δ columns compare the latest actual year with the one before (IMF WEO actuals; forecasts are on the country page).</p>`)
     + '<div id="sov-ovtbl"></div>';
