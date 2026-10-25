@@ -25,6 +25,16 @@ if "$PY" "$DIR/pipeline/build.py" $OFFLINE 2>&1 | tee -a "$LOG"; then
 else
   echo "build FAIL (last good JSON kept)" | tee -a "$LOG"
 fi
+# Curve tab secondary views (2026-10-23, lane w1-bonds-nation): the weekly Treasury curve history (web/data/curve_hist.json,
+# from the Cockpit's TradingView history store; no network, so it runs --offline too) and the CVW / S3D chart-view copies
+# synced from the Cockpit (sp500-dashboard/pipeline/sync_cvw.sh). Never fatal; existing outputs untouched.
+"$PY" "$DIR/pipeline/curve_hist.py" 2>&1 | tail -1 | tee -a "$LOG" || true
+bash "$SP/pipeline/sync_cvw.sh" --quiet 2>&1 | tee -a "$LOG" || true
+# Sovereign tab (2026-10-25, SOVEREIGN_DEBT_STATE.md): government debt, interest, debt dynamics, holders, who-owns-whom and the
+# 22 sovereign curves -> web/data/sovereign/{debt,holders,bilateral,curves}.json (IMF / US Treasury / NY Fed / Bank of Japan /
+# Eurostat / World Bank / BIS, cached raw pulls; curves from the Cockpit's TradingView history store). Works --offline from the
+# cache. Never fatal; a failing source keeps its last good fields.
+"$PY" "$DIR/pipeline/sovereign/build.py" $OFFLINE 2>&1 | tail -n 2 | tee -a "$LOG" || true
 # Moody's / Fitch / S&P trails from the bond pages: only issuers whose scanner code moved or whose entry is
 # older than 30 days are fetched (a few dozen pages a day), then the feeds are rebuilt from the same raw pull.
 if [[ -z "$OFFLINE" ]]; then
@@ -33,9 +43,21 @@ if [[ -z "$OFFLINE" ]]; then
   # the Peers panel's Performance and Fundamentals faces: the cockpit's equity metrics cut to this universe
   "$PY" "$DIR/pipeline/peer_metrics.py" 2>&1 | tee -a "$LOG" || echo "peer_metrics: skipped (cockpit data not built)" | tee -a "$LOG"
 fi
+# Bond-source promotion (bond-coverage S1): the weekly FIRDS / APAC / IBKR refreshes write data/bond_sources_staged/;
+# bond_promote.py moves a staged file into data/bond_sources/ only when the QA gate (bond_qa.py vs the pack LIVE on the
+# website) finds no unexplained loss; a held file stays staged (report + phone push). Never fatal; capped at 20 min;
+# skipped offline (the gate needs the live pack). Full log: logs/bond_promote.log.
+if [[ -z "$OFFLINE" ]]; then
+  /usr/bin/perl -e 'alarm shift; exec @ARGV' "${PROMOTE_CAP_SECS:-1200}" "$PY" "$DIR/pipeline/bond_promote.py" 2>&1 \
+    | tail -n 15 | tee -a "$LOG" || true
+fi
 # Company pack for the cockpit's Company view (ratings, rating histories, bond curve points, hist copies): reads only
 # the feeds built above; never breaks the bonds run. Runs before the history seed so the daily data never waits on it, and
 # once more after the seed (below) so the cockpit's bonds_hist copies and `hist` flags carry the fresh series.
+# Bond master (bond-coverage B4): every bond of every Cockpit company from data/bond_sources/*.json + the feeds above ->
+# data/bond_master.json, merged by the export below (state/bond_coverage/MERGE_HOLD keeps the merge staged). Never fatal:
+# on failure the export keeps the last master, or none.
+"$PY" "$DIR/pipeline/bond_master.py" 2>&1 | tail -3 | tee -a "$LOG" || true
 "$PY" "$DIR/pipeline/export_company_pack.py" 2>&1 | tee -a "$LOG"
 [[ ${pipestatus[1]:-1} -eq 0 ]] || echo "company pack: WARN export failed (bonds run unaffected)" | tee -a "$LOG"
 if [[ $HIST -eq 1 ]]; then
@@ -57,7 +79,17 @@ if [[ $HIST -eq 1 ]]; then
     echo "history seed: WARN rc=$hrc (142 = hit the cap), last log line: ${hlast:-none}; hist/ keeps its last good files" | tee -a "$LOG"
   fi
   # the pack copies hist/ into the cockpit's bonds_hist/ and sets each row's `hist` flag: re-export now that hist/ is fresh
+  "$PY" "$DIR/pipeline/bond_master.py" 2>&1 | tail -3 | tee -a "$LOG" || true
   "$PY" "$DIR/pipeline/export_company_pack.py" 2>&1 | tee -a "$LOG"
   [[ ${pipestatus[1]:-1} -eq 0 ]] || echo "company pack: WARN post-history export failed (bonds run unaffected)" | tee -a "$LOG"
+fi
+# Publish (2026-10-14): the public /bonds/ section only moved when the cockpit next published (the 21:00 gap job),
+# so markets.digantdc.com/bonds/ ran ~11 h behind this job every day. The cockpit's deploy_public.sh copies bonds/data
+# with everything else (data files only while its .deploy-hold is up) — never fatal for the bonds run.
+PUBLISH_STRICT=0 bash "$DIR/../sp500-dashboard/deploy_public.sh" 2>&1 | grep -E "stage_public|Uploaded|publish:|HELD" | tee -a "$LOG"
+# Collapsed-pull guard (2026-10-24): while build.py serves a fallback raw (state/pull_degraded.json), repeat its WARN near the
+# end of the run so the tail `cockpit brief` grades (last 60 lines of launchd_daily.log) reads AMBER, not GREEN.
+if [[ -s "$DIR/state/pull_degraded.json" ]]; then
+  echo "bonds pull: WARN $("$PY" -c 'import json,sys; print(json.load(open(sys.argv[1]))["warn"])' "$DIR/state/pull_degraded.json")" | tee -a "$LOG"
 fi
 echo "=== $(date '+%F %T') done" | tee -a "$LOG"

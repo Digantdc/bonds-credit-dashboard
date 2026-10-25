@@ -17,3 +17,15 @@ __pycache__/
 
 # Build output, if ever produced here (none today)
 web_public/
+
+# Large raw / derived stores (2026-10-25): re-derivable by the pipelines and covered by the weekly rebuild-kit backup,
+# never by git (GitHub rejects files over 100 MB and these run to hundreds of MB).
+data/sovereign/raw/
+data/firds_work/
+data/bond_sources/
+data/bond_sources_prev/
+data/bond_sources_staged/
+data/bond_master.json
+data/raw_quarantine/
+state/bond_coverage/snapshots/
+state/snapshots/

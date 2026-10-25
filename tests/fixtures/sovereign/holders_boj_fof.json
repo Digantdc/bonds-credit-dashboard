@@ -1,0 +1,257 @@
+{
+"STATUS": 200,
+"MESSAGEID": "M181000I",
+"MESSAGE": "Successfully completed",
+"DATE": "2026-10-25T20:47:33.518+09:00",
+"PARAMETER": {
+"FORMAT": "JSON",
+"LANG": "EN",
+"DB": "FF",
+"STARTDATE": "200501",
+"ENDDATE": "",
+"STARTPOSITION": ""
+},
+"NEXTPOSITION": null,
+"RESULTSET": [
+{
+"SERIES_CODE": "FOF_FFAS700A310",
+"NAME_OF_TIME_SERIES": "Assets/-Treasury discount bills/Total/Stock",
+"UNIT": "100 million yen",
+"FREQUENCY": "QUARTERLY",
+"CATEGORY": "Flow of Funds (2008 SNA)",
+"LAST_UPDATE": 20260917,
+"VALUES": {
+"SURVEY_DATES": [
+202502,
+202503,
+202504,
+202601,
+202602
+],
+"VALUES": [
+1426075,
+1406073,
+1408992,
+1362991,
+1354990
+]
+}
+},
+{
+"SERIES_CODE": "FOF_FFAS700A311",
+"NAME_OF_TIME_SERIES": "Assets/-Central government securities and FILP bonds/Total/Stock",
+"UNIT": "100 million yen",
+"FREQUENCY": "QUARTERLY",
+"CATEGORY": "Flow of Funds (2008 SNA)",
+"LAST_UPDATE": 20260917,
+"VALUES": {
+"SURVEY_DATES": [
+202502,
+202503,
+202504,
+202601,
+202602
+],
+"VALUES": [
+10560318,
+10446793,
+10261778,
+10137559,
+10065235
+]
+}
+},
+{
+"SERIES_CODE": "FOF_FFAS110A310",
+"NAME_OF_TIME_SERIES": "Assets/-Treasury discount bills/Central bank/Stock",
+"UNIT": "100 million yen",
+"FREQUENCY": "QUARTERLY",
+"CATEGORY": "Flow of Funds (2008 SNA)",
+"LAST_UPDATE": 20260917,
+"VALUES": {
+"SURVEY_DATES": [
+202502,
+202503,
+202504,
+202601,
+202602
+],
+"VALUES": [
+17082,
+17082,
+0,
+0,
+0
+]
+}
+},
+{
+"SERIES_CODE": "FOF_FFAS110A311",
+"NAME_OF_TIME_SERIES": "Assets/-Central government securities and FILP bonds/Central bank/Stock",
+"UNIT": "100 million yen",
+"FREQUENCY": "QUARTERLY",
+"CATEGORY": "Flow of Funds (2008 SNA)",
+"LAST_UPDATE": 20260917,
+"VALUES": {
+"SURVEY_DATES": [
+202502,
+202503,
+202504,
+202601,
+202602
+],
+"VALUES": [
+5377707,
+5222235,
+5030062,
+4854280,
+4700401
+]
+}
+},
+{
+"SERIES_CODE": "FOF_FFAS120A310",
+"NAME_OF_TIME_SERIES": "Assets/-Treasury discount bills/Depository corporations/Stock",
+"UNIT": "100 million yen",
+"FREQUENCY": "QUARTERLY",
+"CATEGORY": "Flow of Funds (2008 SNA)",
+"LAST_UPDATE": 20260917,
+"VALUES": {
+"SURVEY_DATES": [
+202502,
+202503,
+202504,
+202601,
+202602
+],
+"VALUES": [
+221840,
+228598,
+215798,
+233133,
+266582
+]
+}
+},
+{
+"SERIES_CODE": "FOF_FFAS120A311",
+"NAME_OF_TIME_SERIES": "Assets/-Central government securities and FILP bonds/Depository corporations/Stock",
+"UNIT": "100 million yen",
+"FREQUENCY": "QUARTERLY",
+"CATEGORY": "Flow of Funds (2008 SNA)",
+"LAST_UPDATE": 20260917,
+"VALUES": {
+"SURVEY_DATES": [
+202502,
+202503,
+202504,
+202601,
+202602
+],
+"VALUES": [
+1277726,
+1298800,
+1326889,
+1351042,
+1432769
+]
+}
+},
+{
+"SERIES_CODE": "FOF_FFAS500A310",
+"NAME_OF_TIME_SERIES": "Assets/-Treasury discount bills/Overseas/Stock",
+"UNIT": "100 million yen",
+"FREQUENCY": "QUARTERLY",
+"CATEGORY": "Flow of Funds (2008 SNA)",
+"LAST_UPDATE": 20260917,
+"VALUES": {
+"SURVEY_DATES": [
+202502,
+202503,
+202504,
+202601,
+202602
+],
+"VALUES": [
+763881,
+748373,
+770069,
+757573,
+699656
+]
+}
+},
+{
+"SERIES_CODE": "FOF_FFAS500A311",
+"NAME_OF_TIME_SERIES": "Assets/-Central government securities and FILP bonds/Overseas/Stock",
+"UNIT": "100 million yen",
+"FREQUENCY": "QUARTERLY",
+"CATEGORY": "Flow of Funds (2008 SNA)",
+"LAST_UPDATE": 20260917,
+"VALUES": {
+"SURVEY_DATES": [
+202502,
+202503,
+202504,
+202601,
+202602
+],
+"VALUES": [
+735603,
+736615,
+757058,
+802439,
+799111
+]
+}
+},
+{
+"SERIES_CODE": "FOF_FFAS130A310",
+"NAME_OF_TIME_SERIES": "Assets/-Treasury discount bills/Insurance and pension funds/Stock",
+"UNIT": "100 million yen",
+"FREQUENCY": "QUARTERLY",
+"CATEGORY": "Flow of Funds (2008 SNA)",
+"LAST_UPDATE": 20260917,
+"VALUES": {
+"SURVEY_DATES": [
+202502,
+202503,
+202504,
+202601,
+202602
+],
+"VALUES": [
+18654,
+18438,
+18206,
+18030,
+17934
+]
+}
+},
+{
+"SERIES_CODE": "FOF_FFAS130A311",
+"NAME_OF_TIME_SERIES": "Assets/-Central government securities and FILP bonds/Insurance and pension funds/Stock",
+"UNIT": "100 million yen",
+"FREQUENCY": "QUARTERLY",
+"CATEGORY": "Flow of Funds (2008 SNA)",
+"LAST_UPDATE": 20260917,
+"VALUES": {
+"SURVEY_DATES": [
+202502,
+202503,
+202504,
+202601,
+202602
+],
+"VALUES": [
+2079816,
+2020062,
+1937937,
+1876833,
+1842701
+]
+}
+}
+]
+}

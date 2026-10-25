@@ -1,0 +1,412 @@
+{
+"page": 1,
+"pages": 1,
+"per_page": 20000,
+"total": 16,
+"source": {
+"id": "6",
+"name": "International Debt Statistics",
+"data": [
+{
+"variable": [
+{
+"concept": "Country",
+"id": "IND",
+"value": "India"
+},
+{
+"concept": "Time",
+"id": "YR2023",
+"value": "2023"
+},
+{
+"concept": "Series",
+"id": "DT.DOD.BLAT.CD",
+"value": "PPG, bilateral (DOD, current US$)"
+},
+{
+"concept": "Counterpart-Area",
+"id": "WLD",
+"value": "World"
+}
+],
+"value": 33478898362.3
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "IND",
+"value": "India"
+},
+{
+"concept": "Time",
+"id": "YR2023",
+"value": "2023"
+},
+{
+"concept": "Series",
+"id": "DT.DOD.BLAT.CD",
+"value": "PPG, bilateral (DOD, current US$)"
+},
+{
+"concept": "Counterpart-Area",
+"id": "087",
+"value": "Russian Federation"
+}
+],
+"value": 4109957000
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "IND",
+"value": "India"
+},
+{
+"concept": "Time",
+"id": "YR2023",
+"value": "2023"
+},
+{
+"concept": "Series",
+"id": "DT.DOD.BLAT.CD",
+"value": "PPG, bilateral (DOD, current US$)"
+},
+{
+"concept": "Counterpart-Area",
+"id": "994",
+"value": "Multiple Lenders"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "IND",
+"value": "India"
+},
+{
+"concept": "Time",
+"id": "YR2023",
+"value": "2023"
+},
+{
+"concept": "Series",
+"id": "DT.DOD.BLAT.CD",
+"value": "PPG, bilateral (DOD, current US$)"
+},
+{
+"concept": "Counterpart-Area",
+"id": "701",
+"value": "Japan"
+}
+],
+"value": 24222457724.6
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "IND",
+"value": "India"
+},
+{
+"concept": "Time",
+"id": "YR2023",
+"value": "2023"
+},
+{
+"concept": "Series",
+"id": "DT.DOD.BLAT.CD",
+"value": "PPG, bilateral (DOD, current US$)"
+},
+{
+"concept": "Counterpart-Area",
+"id": "005",
+"value": "Germany, Fed. Rep. of"
+}
+],
+"value": 3750162876.3
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "IND",
+"value": "India"
+},
+{
+"concept": "Time",
+"id": "YR2023",
+"value": "2023"
+},
+{
+"concept": "Series",
+"id": "DT.DOD.BLAT.CD",
+"value": "PPG, bilateral (DOD, current US$)"
+},
+{
+"concept": "Counterpart-Area",
+"id": "730",
+"value": "China"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "IND",
+"value": "India"
+},
+{
+"concept": "Time",
+"id": "YR2024",
+"value": "2024"
+},
+{
+"concept": "Series",
+"id": "DT.DOD.BLAT.CD",
+"value": "PPG, bilateral (DOD, current US$)"
+},
+{
+"concept": "Counterpart-Area",
+"id": "WLD",
+"value": "World"
+}
+],
+"value": 34272522440.7
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "IND",
+"value": "India"
+},
+{
+"concept": "Time",
+"id": "YR2024",
+"value": "2024"
+},
+{
+"concept": "Series",
+"id": "DT.DOD.BLAT.CD",
+"value": "PPG, bilateral (DOD, current US$)"
+},
+{
+"concept": "Counterpart-Area",
+"id": "087",
+"value": "Russian Federation"
+}
+],
+"value": 4909393000
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "IND",
+"value": "India"
+},
+{
+"concept": "Time",
+"id": "YR2024",
+"value": "2024"
+},
+{
+"concept": "Series",
+"id": "DT.DOD.BLAT.CD",
+"value": "PPG, bilateral (DOD, current US$)"
+},
+{
+"concept": "Counterpart-Area",
+"id": "994",
+"value": "Multiple Lenders"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "IND",
+"value": "India"
+},
+{
+"concept": "Time",
+"id": "YR2024",
+"value": "2024"
+},
+{
+"concept": "Series",
+"id": "DT.DOD.BLAT.CD",
+"value": "PPG, bilateral (DOD, current US$)"
+},
+{
+"concept": "Counterpart-Area",
+"id": "701",
+"value": "Japan"
+}
+],
+"value": 24494421682.2
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "IND",
+"value": "India"
+},
+{
+"concept": "Time",
+"id": "YR2024",
+"value": "2024"
+},
+{
+"concept": "Series",
+"id": "DT.DOD.BLAT.CD",
+"value": "PPG, bilateral (DOD, current US$)"
+},
+{
+"concept": "Counterpart-Area",
+"id": "005",
+"value": "Germany, Fed. Rep. of"
+}
+],
+"value": 3367941190.9
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "IND",
+"value": "India"
+},
+{
+"concept": "Time",
+"id": "YR2024",
+"value": "2024"
+},
+{
+"concept": "Series",
+"id": "DT.DOD.BLAT.CD",
+"value": "PPG, bilateral (DOD, current US$)"
+},
+{
+"concept": "Counterpart-Area",
+"id": "730",
+"value": "China"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "ARG",
+"value": "Argentina"
+},
+{
+"concept": "Time",
+"id": "YR2023",
+"value": "2023"
+},
+{
+"concept": "Series",
+"id": "DT.DOD.BLAT.CD",
+"value": "PPG, bilateral (DOD, current US$)"
+},
+{
+"concept": "Counterpart-Area",
+"id": "730",
+"value": "China"
+}
+],
+"value": 7719154000
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "ARG",
+"value": "Argentina"
+},
+{
+"concept": "Time",
+"id": "YR2024",
+"value": "2024"
+},
+{
+"concept": "Series",
+"id": "DT.DOD.BLAT.CD",
+"value": "PPG, bilateral (DOD, current US$)"
+},
+{
+"concept": "Counterpart-Area",
+"id": "730",
+"value": "China"
+}
+],
+"value": 5238433000
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "PAK",
+"value": "Pakistan"
+},
+{
+"concept": "Time",
+"id": "YR2023",
+"value": "2023"
+},
+{
+"concept": "Series",
+"id": "DT.DOD.BLAT.CD",
+"value": "PPG, bilateral (DOD, current US$)"
+},
+{
+"concept": "Counterpart-Area",
+"id": "730",
+"value": "China"
+}
+],
+"value": 22623944059.6
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "PAK",
+"value": "Pakistan"
+},
+{
+"concept": "Time",
+"id": "YR2024",
+"value": "2024"
+},
+{
+"concept": "Series",
+"id": "DT.DOD.BLAT.CD",
+"value": "PPG, bilateral (DOD, current US$)"
+},
+{
+"concept": "Counterpart-Area",
+"id": "730",
+"value": "China"
+}
+],
+"value": 22384919561.7
+}
+]
+}
+}

@@ -1,0 +1,102 @@
+/* sovereign.css — Bonds & Credit ▸ Sovereign (web/sovereign.js, lane SOV_C 2026-10-25).
+   Site tokens only (styles.css: --panel --panel2 --line --line2 --text --muted --dim --accent --blue --green --red --amber
+   --orange --violet), so light / dark / every skin follow without a line here. Reference lines use --orange, never --muted
+   beside the accent (owner rule 2026-10-07). */
+.sov .sov-pages{margin:0 0 10px}
+.sov .sov-pages .pill{margin-left:6px}
+.sov .sov-miss{font-size:11px;color:var(--amber)}
+.sov .sov-ctl{margin:0 0 6px}
+.sov .sov-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--dim);font-weight:600}
+.sov .sov-ctl .chip .dim,.sov .sov-pages .chip .dim{margin-left:3px;font-family:var(--mono);font-size:10.5px}
+.sov .sov-sel{max-width:280px}
+.sov .sov-step{padding:2px 9px;font-size:13px;line-height:1.2}
+.sov .sov-hd{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;color:var(--text);margin-left:6px}
+.sov .sov-hd b{font-size:13.5px}
+
+/* verdict: lead sentence, then three ranked lines of name chips */
+.sov .sov-verdict{padding:9px 13px}
+.sov .sov-verdict h1{font-size:13.5px;font-weight:500;margin:2px 0 6px}
+.sov .sov-verdict h1 b{font-weight:650}
+.sov .sov-asof{font-family:var(--mono);font-size:10.5px;margin-left:auto}
+.sov .sov-vl{display:grid;gap:4px;margin:0 0 6px}
+.sov .sov-vl>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sov .sov-vk{min-width:228px;font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.35px;cursor:help}
+.sov .sov-vchip{padding:2px 9px;font-size:11.5px;color:var(--text)}
+.sov .sov-vchip b{margin-left:3px;font-size:11px}
+
+/* stress buckets: tinted text pills, never whole cells */
+.sov-bk{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.3px;padding:1px 8px;border-radius:999px;white-space:nowrap;cursor:help}
+.sov-bk.ok{background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green)}
+.sov-bk.watch{background:color-mix(in srgb,var(--amber) 16%,transparent);color:var(--amber)}
+.sov-bk.str{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.sov .vrow .sov-bk{font-size:11px;padding:2px 10px}
+
+/* number on a thin inline bar */
+.sov-b{position:relative;display:inline-block;min-width:66px;text-align:right;padding:0 2px;line-height:17px}
+.sov-b i{position:absolute;left:0;top:2px;bottom:2px;border-radius:2px;background:var(--blue);opacity:.2}
+.sov-b em{position:relative;font-style:normal}
+.sov-sc{display:inline-flex;align-items:center;gap:4px;cursor:help}
+.sov-sc .sov-b{min-width:38px}
+.sov-sc small{font-size:9.5px;color:var(--dim);font-family:var(--mono)}
+.sov .wrap[data-tbl^="sov-"] tbody tr{cursor:pointer}
+.sov .wrap[data-tbl^="sov-"] td .nm{max-width:22ch}
+.sov-cn{white-space:nowrap}
+.sov-cus{font-size:9.5px;color:var(--amber);border:1px solid color-mix(in srgb,var(--amber) 45%,transparent);border-radius:3px;padding:0 4px;margin-left:3px;cursor:help}
+.sov-sus{color:var(--amber);margin-left:2px;font-size:10px;cursor:help}
+.sov-r{display:inline-block;min-width:44px;padding:1px 5px;border-radius:3px;font-family:var(--mono);font-size:11.5px;cursor:help}
+.sov-r.thin{opacity:.45}
+
+/* one-line explanation + folded "How to read" */
+.sov-explain{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0 0 7px}
+.sov-explain .note{color:var(--muted);font-size:11.5px;line-height:1.5;margin:0}
+.sov-how summary{cursor:pointer;color:var(--accent);font-size:11px;list-style:none;white-space:nowrap}
+.sov-how summary::-webkit-details-marker{display:none}
+.sov-how summary::before{content:"▸ "}
+.sov-how[open] summary::before{content:"▾ "}
+.sov-explain .sov-how[open]{flex-basis:100%}
+.sov-howb{color:var(--muted);font-size:11.5px;line-height:1.55;max-width:130ch;border-left:2px solid var(--line2);padding:2px 0 2px 10px;margin:4px 0 2px}
+.sov-howb p{margin:0 0 6px}
+.sov-howb b{color:var(--text)}
+
+/* cards + charts */
+.sov .sov-card h3 .sov-h3r{margin-left:auto;display:inline-flex;gap:4px}
+.sov .sov-card h3 .sov-h3r .chip{font-size:11px;padding:2px 9px}
+.sov .sov-box{min-height:40px}
+.sov .sov-kpis{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+.sov .sov-kpis .kpi .v{font-size:16px}
+.sov .sov-sub{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:600;margin:8px 0 4px}
+.sov-svg .sov-lab{fill:var(--text);font-size:10.5px;font-family:var(--sans)}
+.sov-svg .sov-val{fill:var(--text);font-size:10px;font-family:var(--mono)}
+.sov-svg .sov-val.neg{fill:var(--red)} .sov-svg .sov-val.pos{fill:var(--green)}
+.sov-svg .sov-plab{fill:var(--text);font-size:9.5px;font-family:var(--mono);font-weight:600;pointer-events:none}
+.sov-svg .sov-dlab{fill:var(--muted);font-size:9.5px;font-family:var(--mono);font-weight:600}
+.sov-svg .sov-dlab.neg{fill:var(--red)} .sov-svg .sov-dlab.pos{fill:var(--green)}
+.sov-svg .sov-ref{stroke:var(--orange);stroke-width:1;stroke-dasharray:4 3}
+.sov-svg .sov-reflab{fill:var(--orange);font-size:9.5px;font-family:var(--mono)}
+.sov-svg .sov-rowhit{fill:transparent}
+.sov-svg .sov-hit{cursor:pointer}
+.sov-svg g.sov-hit:hover .sov-rowhit{fill:var(--hover)}
+.sov-svg path.sov-hit:hover{opacity:.8!important}
+
+/* stacked single bar (US holder split, holder mix without history) */
+.sov-split{display:flex;height:22px;border-radius:5px;overflow:hidden;border:1px solid var(--line);margin:4px 0 6px}
+.sov-split i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10.5px;color:#fff;white-space:nowrap;overflow:hidden;opacity:.88;cursor:help;min-width:2px}
+
+/* r − g box */
+.sov-rgs{font-size:12.5px;line-height:1.6;margin:4px 0 6px;max-width:120ch}
+.sov-dyn{max-height:none;margin:6px 0 4px}
+.sov-dyn td{font-family:var(--mono);font-size:11.5px;padding:3px 8px}
+.sov-dyn td.l{font-family:var(--sans)}
+.sov-dyn th.fc,.sov-dyn td.fc{color:var(--muted);background:color-mix(in srgb,var(--panel2) 60%,transparent)}
+
+/* sources, folded behind + */
+.sov-src{margin:4px 0 8px;font-size:11.5px;color:var(--muted)}
+.sov-src summary{cursor:pointer;color:var(--muted);list-style:none}
+.sov-src summary::-webkit-details-marker{display:none}
+.sov-src ul{margin:6px 0;padding-left:18px;line-height:1.55}
+.sov-src li ul{margin:2px 0 6px}
+.sov-nb{border:1px dashed var(--line2);border-radius:7px;text-align:center}
+@media (max-width:760px){.sov .sov-vk{min-width:0;width:100%}.sov .sov-asof{margin-left:0}}
+.sov-yr{font-size:8.5px;color:var(--amber);margin-left:1px;cursor:help;font-family:var(--mono)}
+.sov-r small{font-size:8.5px;color:var(--dim);margin-left:3px}
+.sov .sov-basis{margin:4px 0 0;font-size:10.5px}

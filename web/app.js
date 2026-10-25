@@ -150,6 +150,7 @@ const DATA = "data/";
 const TABS = [
   { id: "home", label: "Home" }, { id: "issuer", label: "Issuer" }, { id: "ratings", label: "Ratings" },
   { id: "universe", label: "Universe" }, { id: "bonds", label: "Bonds" }, { id: "curve", label: "Curve" },
+  ...(window.Sovereign?.live?.() ? [{ id: "sovereign", label: "Sovereign" }] : []),
   { id: "about", label: "About" },
 ];
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -447,7 +448,8 @@ function route() {
 function renderNav() {
   $("#nav").innerHTML = TABS.map(t => `<button data-tab="${t.id}" class="${ROUTE.tab === t.id ? "on" : ""}">${t.label}${t.id === "issuer" && lastIssuer ? `<span class="nb">${esc(lastIssuer)}</span>` : ""}</button>`).join("");
 }
-const RENDER = { home: renderHome, issuer: renderIssuer, ratings: renderRatings, universe: renderUniverse, bonds: renderBonds, curve: renderCurve, about: renderAbout };
+const RENDER = { home: renderHome, issuer: renderIssuer, ratings: renderRatings, universe: renderUniverse, bonds: renderBonds, curve: renderCurve, sovereign: renderSovereign, about: renderAbout };
+function renderSovereign() { if (!window.Sovereign?.mount?.(main, ROUTE, { tableHTML, TBL, cfBar, applyCF, sortRows })) main.innerHTML = '<div class="empty pad">Sovereign tab not available.</div>'; }   // web/sovereign.js (localhost-first ship switch)
 function render() {
   const key = ROUTE.tab + "/" + (ROUTE.t || "");
   if (key !== prevKey) window.scrollTo(0, 0);
@@ -1640,7 +1642,9 @@ function calTableHTML(cal, buckets0, setName) {
 function renderCalTable() {
   const c = D.curve, box = $("#calbox"); if (!c || !box) return;
   const eu = CF.cal === "eu" && !!c.calibration_eu;
-  box.innerHTML = calTableHTML(eu ? c.calibration_eu : c.calibration, c.buckets, eu ? "European exchange-listed unsecured bonds (spread over their own currency's government curve)" : "unsecured FINRA bonds");
+  const calHTML = calTableHTML(eu ? c.calibration_eu : c.calibration, c.buckets, eu ? "European exchange-listed unsecured bonds (spread over their own currency's government curve)" : "unsecured FINRA bonds");
+  /* secondary views (Curves · Heat map · 3D, web/bond_views.js, 2026-10-23): it mounts the table above as the primary or returns false */
+  if (!window.BondViews?.cal?.(box, { html: calHTML, cal: eu ? c.calibration_eu : c.calibration, buckets: c.buckets, eu, spLabel, codes: CODES })) box.innerHTML = calHTML;
   const n = $("#calnote");
   if (n) n.textContent = eu
     ? "European exchange-listed bonds: outstanding-weighted medians of g-spreads over each bond's own currency government curve (Bunds, gilts, Swiss Confederation …), by official notch and maturity bucket, calibrated within the European set; European implied ratings are read from this table. Hover a cell for the interquartile range."
@@ -1680,12 +1684,14 @@ function renderCurve() {
       <div id="calbox"></div></section>`;
   FCTX = { state: CF, apply: renderCalTable };
   renderCalTable();
-  scatterChart($("#tsybox"), {
+  const tsyDraw = box => scatterChart(box, {
     points: pts.map(p => ({ x: p.i, y: p.y, label: p.l, p, color: PAL.blue, r: 4 })),
     lines: [{ name: "Treasury curve", pts: pts.map(p => [p.i, p.y]), color: PAL.blue, width: 1.6 }],
     xTicks: pts.map(p => ({ v: p.i, label: p.l })), xDomain: [-0.5, pts.length - 0.5], yFmt: v => num(v, 2) + "%", height: 260, xLabel: "tenor",
     tipOf: q => `<b>${esc(q.p.desc || q.p.k)}</b>` + tipRow("yield", f.yld(q.p.y)) + tipRow("1D", signed(q.p.chg, 1, " bp")),
   });
+  /* secondary views (web/bond_views.js, 2026-10-23): Treasury curve through time + government curves; false = draw the primary only */
+  if (!window.BondViews?.curveTab?.({ tsy: $("#tsybox"), tsyDraw, curve: c, rows: CURVE_ROWS, bench: main.querySelector("table.bench") })) tsyDraw($("#tsybox"));
 }
 
 /* ================================================================ ABOUT */

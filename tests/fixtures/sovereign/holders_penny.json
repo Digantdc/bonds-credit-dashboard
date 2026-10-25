@@ -1,0 +1,82 @@
+{
+"data": [
+{
+"record_date": "2025-08-25",
+"tot_pub_debt_out_amt": "37254222904720.97",
+"intragov_hold_amt": "7395478523758.11",
+"debt_held_public_amt": "29858744380962.86"
+},
+{
+"record_date": "2025-08-26",
+"tot_pub_debt_out_amt": "37204886498253.39",
+"intragov_hold_amt": "7299101761212.05",
+"debt_held_public_amt": "29905784737041.34"
+},
+{
+"record_date": "2025-08-27",
+"tot_pub_debt_out_amt": "37283968901443.54",
+"intragov_hold_amt": "7379779979565.20",
+"debt_held_public_amt": "29904188921878.34"
+},
+{
+"record_date": "2025-08-28",
+"tot_pub_debt_out_amt": "37310153970210.76",
+"intragov_hold_amt": "7378639186133.68",
+"debt_held_public_amt": "29931514784077.08"
+},
+{
+"record_date": "2025-08-29",
+"tot_pub_debt_out_amt": "37274265917907.03",
+"intragov_hold_amt": "7305734610439.47",
+"debt_held_public_amt": "29968531307467.56"
+},
+{
+"record_date": "2025-09-02",
+"tot_pub_debt_out_amt": "37413538427516.19",
+"intragov_hold_amt": "7307648440429.74",
+"debt_held_public_amt": "30105889987086.45"
+},
+{
+"record_date": "2026-08-25",
+"tot_pub_debt_out_amt": "40098864155027.57",
+"intragov_hold_amt": "7791078790177.26",
+"debt_held_public_amt": "32307785364850.31"
+},
+{
+"record_date": "2026-08-26",
+"tot_pub_debt_out_amt": "40069751423220.72",
+"intragov_hold_amt": "7763981583744.35",
+"debt_held_public_amt": "32305769839476.37"
+},
+{
+"record_date": "2026-08-27",
+"tot_pub_debt_out_amt": "40077529831942.94",
+"intragov_hold_amt": "7763727020041.31",
+"debt_held_public_amt": "32313802811901.63"
+},
+{
+"record_date": "2026-08-28",
+"tot_pub_debt_out_amt": "40104097482666.58",
+"intragov_hold_amt": "7763408894264.75",
+"debt_held_public_amt": "32340688588401.83"
+},
+{
+"record_date": "2026-08-31",
+"tot_pub_debt_out_amt": "40175641071634.14",
+"intragov_hold_amt": "7760652224458.92",
+"debt_held_public_amt": "32414988847175.22"
+},
+{
+"record_date": "2026-09-01",
+"tot_pub_debt_out_amt": "40112464593206.30",
+"intragov_hold_amt": "7691935141009.19",
+"debt_held_public_amt": "32420529452197.11"
+},
+{
+"record_date": "2026-09-02",
+"tot_pub_debt_out_amt": "40117045127072.57",
+"intragov_hold_amt": "7696018006644.39",
+"debt_held_public_amt": "32421027120428.18"
+}
+]
+}

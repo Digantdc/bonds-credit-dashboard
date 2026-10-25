@@ -1,0 +1,1092 @@
+{
+"page": 1,
+"pages": 1,
+"per_page": 20000,
+"total": 54,
+"source": {
+"id": "20",
+"name": "Quarterly Public Sector Debt",
+"data": [
+{
+"variable": [
+{
+"concept": "Country",
+"id": "CHN",
+"value": "China"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DLD1.CR.CG.CD",
+"value": "Gross PSD, Central Gov.-D1, All maturities, Debt securities + loans, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q2",
+"value": "2026Q2"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "CHN",
+"value": "China"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DLD1.CR.CG.CD",
+"value": "Gross PSD, Central Gov.-D1, All maturities, Debt securities + loans, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q1",
+"value": "2026Q1"
+}
+],
+"value": 6131698205710.8
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "CHN",
+"value": "China"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DLD1.CR.CG.CD",
+"value": "Gross PSD, Central Gov.-D1, All maturities, Debt securities + loans, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2025Q2",
+"value": "2025Q2"
+}
+],
+"value": 5299670630268.5
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "CHN",
+"value": "China"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECD.CR.CG.CD",
+"value": "Gross PSD, Central Gov., All maturities, All instruments, Domestic creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q2",
+"value": "2026Q2"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "CHN",
+"value": "China"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECD.CR.CG.CD",
+"value": "Gross PSD, Central Gov., All maturities, All instruments, Domestic creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q1",
+"value": "2026Q1"
+}
+],
+"value": 5784339843562.2
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "CHN",
+"value": "China"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECD.CR.CG.CD",
+"value": "Gross PSD, Central Gov., All maturities, All instruments, Domestic creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2025Q2",
+"value": "2025Q2"
+}
+],
+"value": 4950329369731.46
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "CHN",
+"value": "China"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECX.CR.CG.CD",
+"value": "Gross PSD, Central Gov., All maturities, All instruments, External creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q2",
+"value": "2026Q2"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "CHN",
+"value": "China"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECX.CR.CG.CD",
+"value": "Gross PSD, Central Gov., All maturities, All instruments, External creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q1",
+"value": "2026Q1"
+}
+],
+"value": 347358362148.6
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "CHN",
+"value": "China"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECX.CR.CG.CD",
+"value": "Gross PSD, Central Gov., All maturities, All instruments, External creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2025Q2",
+"value": "2025Q2"
+}
+],
+"value": 349341260537.039
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "CHN",
+"value": "China"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DLD1.CR.GG.CD",
+"value": "Gross PSD, General Gov.-D1, All maturities, Debt securities + loans, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q2",
+"value": "2026Q2"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "CHN",
+"value": "China"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DLD1.CR.GG.CD",
+"value": "Gross PSD, General Gov.-D1, All maturities, Debt securities + loans, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q1",
+"value": "2026Q1"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "CHN",
+"value": "China"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DLD1.CR.GG.CD",
+"value": "Gross PSD, General Gov.-D1, All maturities, Debt securities + loans, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2025Q2",
+"value": "2025Q2"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "CHN",
+"value": "China"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECD.CR.GG.CD",
+"value": "Gross PSD, General Gov., All maturities, All instruments, Domestic creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q2",
+"value": "2026Q2"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "CHN",
+"value": "China"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECD.CR.GG.CD",
+"value": "Gross PSD, General Gov., All maturities, All instruments, Domestic creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q1",
+"value": "2026Q1"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "CHN",
+"value": "China"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECD.CR.GG.CD",
+"value": "Gross PSD, General Gov., All maturities, All instruments, Domestic creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2025Q2",
+"value": "2025Q2"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "CHN",
+"value": "China"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECX.CR.GG.CD",
+"value": "Gross PSD, General Gov., All maturities, All instruments, External creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q2",
+"value": "2026Q2"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "CHN",
+"value": "China"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECX.CR.GG.CD",
+"value": "Gross PSD, General Gov., All maturities, All instruments, External creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q1",
+"value": "2026Q1"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "CHN",
+"value": "China"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECX.CR.GG.CD",
+"value": "Gross PSD, General Gov., All maturities, All instruments, External creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2025Q2",
+"value": "2025Q2"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "KOR",
+"value": "Korea, Rep."
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DLD1.CR.CG.CD",
+"value": "Gross PSD, Central Gov.-D1, All maturities, Debt securities + loans, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q2",
+"value": "2026Q2"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "KOR",
+"value": "Korea, Rep."
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DLD1.CR.CG.CD",
+"value": "Gross PSD, Central Gov.-D1, All maturities, Debt securities + loans, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q1",
+"value": "2026Q1"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "KOR",
+"value": "Korea, Rep."
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DLD1.CR.CG.CD",
+"value": "Gross PSD, Central Gov.-D1, All maturities, Debt securities + loans, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2025Q2",
+"value": "2025Q2"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "KOR",
+"value": "Korea, Rep."
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECD.CR.CG.CD",
+"value": "Gross PSD, Central Gov., All maturities, All instruments, Domestic creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q2",
+"value": "2026Q2"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "KOR",
+"value": "Korea, Rep."
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECD.CR.CG.CD",
+"value": "Gross PSD, Central Gov., All maturities, All instruments, Domestic creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q1",
+"value": "2026Q1"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "KOR",
+"value": "Korea, Rep."
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECD.CR.CG.CD",
+"value": "Gross PSD, Central Gov., All maturities, All instruments, Domestic creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2025Q2",
+"value": "2025Q2"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "KOR",
+"value": "Korea, Rep."
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECX.CR.CG.CD",
+"value": "Gross PSD, Central Gov., All maturities, All instruments, External creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q2",
+"value": "2026Q2"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "KOR",
+"value": "Korea, Rep."
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECX.CR.CG.CD",
+"value": "Gross PSD, Central Gov., All maturities, All instruments, External creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q1",
+"value": "2026Q1"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "KOR",
+"value": "Korea, Rep."
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECX.CR.CG.CD",
+"value": "Gross PSD, Central Gov., All maturities, All instruments, External creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2025Q2",
+"value": "2025Q2"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "KOR",
+"value": "Korea, Rep."
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DLD1.CR.GG.CD",
+"value": "Gross PSD, General Gov.-D1, All maturities, Debt securities + loans, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q2",
+"value": "2026Q2"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "KOR",
+"value": "Korea, Rep."
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DLD1.CR.GG.CD",
+"value": "Gross PSD, General Gov.-D1, All maturities, Debt securities + loans, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q1",
+"value": "2026Q1"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "KOR",
+"value": "Korea, Rep."
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DLD1.CR.GG.CD",
+"value": "Gross PSD, General Gov.-D1, All maturities, Debt securities + loans, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2025Q2",
+"value": "2025Q2"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "KOR",
+"value": "Korea, Rep."
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECD.CR.GG.CD",
+"value": "Gross PSD, General Gov., All maturities, All instruments, Domestic creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q2",
+"value": "2026Q2"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "KOR",
+"value": "Korea, Rep."
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECD.CR.GG.CD",
+"value": "Gross PSD, General Gov., All maturities, All instruments, Domestic creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q1",
+"value": "2026Q1"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "KOR",
+"value": "Korea, Rep."
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECD.CR.GG.CD",
+"value": "Gross PSD, General Gov., All maturities, All instruments, Domestic creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2025Q2",
+"value": "2025Q2"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "KOR",
+"value": "Korea, Rep."
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECX.CR.GG.CD",
+"value": "Gross PSD, General Gov., All maturities, All instruments, External creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q2",
+"value": "2026Q2"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "KOR",
+"value": "Korea, Rep."
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECX.CR.GG.CD",
+"value": "Gross PSD, General Gov., All maturities, All instruments, External creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q1",
+"value": "2026Q1"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "KOR",
+"value": "Korea, Rep."
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECX.CR.GG.CD",
+"value": "Gross PSD, General Gov., All maturities, All instruments, External creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2025Q2",
+"value": "2025Q2"
+}
+],
+"value": null
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "GBR",
+"value": "United Kingdom"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DLD1.CR.CG.CD",
+"value": "Gross PSD, Central Gov.-D1, All maturities, Debt securities + loans, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q2",
+"value": "2026Q2"
+}
+],
+"value": 3897366360050
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "GBR",
+"value": "United Kingdom"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DLD1.CR.CG.CD",
+"value": "Gross PSD, Central Gov.-D1, All maturities, Debt securities + loans, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q1",
+"value": "2026Q1"
+}
+],
+"value": 3768838274250
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "GBR",
+"value": "United Kingdom"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DLD1.CR.CG.CD",
+"value": "Gross PSD, Central Gov.-D1, All maturities, Debt securities + loans, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2025Q2",
+"value": "2025Q2"
+}
+],
+"value": 3792850629750
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "GBR",
+"value": "United Kingdom"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECD.CR.CG.CD",
+"value": "Gross PSD, Central Gov., All maturities, All instruments, Domestic creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q2",
+"value": "2026Q2"
+}
+],
+"value": 4867078503050
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "GBR",
+"value": "United Kingdom"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECD.CR.CG.CD",
+"value": "Gross PSD, Central Gov., All maturities, All instruments, Domestic creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q1",
+"value": "2026Q1"
+}
+],
+"value": 4747697107650
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "GBR",
+"value": "United Kingdom"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECD.CR.CG.CD",
+"value": "Gross PSD, Central Gov., All maturities, All instruments, Domestic creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2025Q2",
+"value": "2025Q2"
+}
+],
+"value": 4848970817250
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "GBR",
+"value": "United Kingdom"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECX.CR.CG.CD",
+"value": "Gross PSD, Central Gov., All maturities, All instruments, External creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q2",
+"value": "2026Q2"
+}
+],
+"value": 1145683409700
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "GBR",
+"value": "United Kingdom"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECX.CR.CG.CD",
+"value": "Gross PSD, Central Gov., All maturities, All instruments, External creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q1",
+"value": "2026Q1"
+}
+],
+"value": 1100768098500
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "GBR",
+"value": "United Kingdom"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECX.CR.CG.CD",
+"value": "Gross PSD, Central Gov., All maturities, All instruments, External creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2025Q2",
+"value": "2025Q2"
+}
+],
+"value": 1086006710250
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "GBR",
+"value": "United Kingdom"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DLD1.CR.GG.CD",
+"value": "Gross PSD, General Gov.-D1, All maturities, Debt securities + loans, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q2",
+"value": "2026Q2"
+}
+],
+"value": 3922111450850
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "GBR",
+"value": "United Kingdom"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DLD1.CR.GG.CD",
+"value": "Gross PSD, General Gov.-D1, All maturities, Debt securities + loans, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q1",
+"value": "2026Q1"
+}
+],
+"value": 3795206237550
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "GBR",
+"value": "United Kingdom"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DLD1.CR.GG.CD",
+"value": "Gross PSD, General Gov.-D1, All maturities, Debt securities + loans, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2025Q2",
+"value": "2025Q2"
+}
+],
+"value": 3820929792750
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "GBR",
+"value": "United Kingdom"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECD.CR.GG.CD",
+"value": "Gross PSD, General Gov., All maturities, All instruments, Domestic creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q2",
+"value": "2026Q2"
+}
+],
+"value": 4985607699750
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "GBR",
+"value": "United Kingdom"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECD.CR.GG.CD",
+"value": "Gross PSD, General Gov., All maturities, All instruments, Domestic creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q1",
+"value": "2026Q1"
+}
+],
+"value": 4869671045400
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "GBR",
+"value": "United Kingdom"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECD.CR.GG.CD",
+"value": "Gross PSD, General Gov., All maturities, All instruments, Domestic creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2025Q2",
+"value": "2025Q2"
+}
+],
+"value": 4994218687500
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "GBR",
+"value": "United Kingdom"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECX.CR.GG.CD",
+"value": "Gross PSD, General Gov., All maturities, All instruments, External creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q2",
+"value": "2026Q2"
+}
+],
+"value": 1154838405050
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "GBR",
+"value": "United Kingdom"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECX.CR.GG.CD",
+"value": "Gross PSD, General Gov., All maturities, All instruments, External creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2026Q1",
+"value": "2026Q1"
+}
+],
+"value": 1110267058950
+},
+{
+"variable": [
+{
+"concept": "Country",
+"id": "GBR",
+"value": "United Kingdom"
+},
+{
+"concept": "Series",
+"id": "DP.DOD.DECX.CR.GG.CD",
+"value": "Gross PSD, General Gov., All maturities, All instruments, External creditors, Nominal Value, US$"
+},
+{
+"concept": "Time",
+"id": "YR2025Q2",
+"value": "2025Q2"
+}
+],
+"value": 1096602853500
+}
+]
+}
+}

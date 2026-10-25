@@ -3,6 +3,16 @@
 Resume from here in a few thousand tokens. Owner: Digant. Started 2026-09-22.
 
 ## Status
+- **2026-10-25 Sovereign tab (government debt by country) under construction** — own state file `SOVEREIGN_DEBT_STATE.md`;
+  pipeline/sovereign/*, web/sovereign.js, run_all.sh stage after sync_cvw; localhost-only until the owner says "publish sovereign".
+- **2026-10-24 INCIDENT, OPEN: TradingView caps anonymous `bond/scan` at 10 rows per request** (any range; offset >= 10
+  returns empty; ticker lookups and `global/scan` bonds also return 10; equity + gov-yield scanners are fine). The 10-23 and
+  10-24 runs published 60 bonds / 31 issuers. Guard now in `build.fetch` (`pull_shortfall` / `last_good_raw`,
+  `state/pull_degraded.json`, tests/test_pull_guard.py): a pull < 80% of totalCount or of the last good raw is not saved; the
+  build uses the last good raw (`finra_2026-10-21.json`, as_of 10-21) and run_status `warn`, the brief (AMBER) and
+  daily_data_check flag it until a full pull clears the flag. The bad raws are in data/raw_quarantine/ along with the 10-22/10-23
+  partial history rows (62 issuer + 120 bond lines). Local rebuilt offline 10-24 15:53. **Next: the owner picks a new FINRA source**
+  (logged-in TV session / IBKR for top issuers / FINRA TRACE); until then the site serves the 10-21 tape, labelled stale.
 - v1 built 2026-09-22 (evening SGT): pipeline + web served at localhost:8802 via launchd; daily refresh
   launchd job Tue–Sat 09:30 SGT; history seed for boards + top-150 issuers runs in the foreground, last (detached until 2026-10-06, when launchd was found killing it).
 - Source: TradingView only (bond scanner FINRA + gov yields + america scan + websocket history + bond pages
@@ -10,6 +20,14 @@ Resume from here in a few thousand tokens. Owner: Digant. Started 2026-09-22.
 - Public since 2026-09-23 at https://markets.digantdc.com/bonds/ — step 5 of sp500-dashboard/build_public.sh
   rsyncs web/ into web_public/bonds (noindex, cockpit nav link 💵). Refreshes when the cockpit publishes
   (weekday 21:00 gap job or a manual sp500-dashboard/deploy_public.sh); the bonds daily job is localhost-only.
+- 2026-10-14 US issuers on the European venues: eu_bonds.match_rows had no US pass, so a US company whose bonds TV
+  lists only off-FINRA (CoreWeave's two converts sit on FWB alone; Apple/Alphabet/Verizon EUR bonds) never joined —
+  CRWV's Company-view Bonds tab was empty. Now a 3rd pass (US-domiciled issuers only, after EU + EXT so no join moves):
+  issuer_map.json exact issuer→stock link, else match_strict vs the US market. +89 cockpit symbols, 269 grew, 0 lost.
+  export_company_pack lists price-only bonds (no YTW) too; the 80-bond cap keeps curve points first.
+  TRAP: TV's FINRA list is a rolling ~2-session window (17.9k→14.3k→14.7k→12.6k by midday 10-14) and build.py names the
+  raw by trade date, so a midday re-run OVERWRITES the fuller 09:30 raw and drops companies. Re-run only with --offline,
+  or restore rows from the previous raw (done 10-14: 2,089 rows last traded 10-09 put back from finra_2026-10-12.json).
 
 ## Key numbers (2026-09-22 session, after the European extension)
 28,305 bonds (24,025 US + 4,280 European) · 3,546 families (3,081 US, 427 EU, 38 mixed) · live build ≈ 35 s.
