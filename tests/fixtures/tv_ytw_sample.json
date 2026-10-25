@@ -1,0 +1,456 @@
+{
+"note": "50 random TradingView corporate bonds (as_of 2026-10-16) with a yield to worst equal to the yield to maturity (not called), fixed coupon, price >= 40, >= 3 months left; frozen for tests/test_bonds_tab_fix.py (solver accuracy vs TradingView).",
+"as_of": "2026-10-16",
+"rows": [
+{
+"sym": "FINRA:RDS.GL",
+"price": 94.299,
+"coupon": 5.5,
+"maturity": "2040-03-25",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 6.124
+},
+{
+"sym": "FINRA:GLPI5862409",
+"price": 92.352,
+"coupon": 6.25,
+"maturity": "2054-09-15",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 6.864
+},
+{
+"sym": "MUN:USG6382RMQ8",
+"price": 95.843,
+"coupon": 4.412,
+"maturity": "2030-11-06",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 5.566
+},
+{
+"sym": "FINRA:WFC5888194",
+"price": 92.8,
+"coupon": 5.0,
+"maturity": "2034-09-11",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 6.158
+},
+{
+"sym": "DUS:XS268912746",
+"price": 98.48,
+"coupon": 4.15,
+"maturity": "2031-09-19",
+"freq": "annual",
+"ccy": "EUR",
+"ytw": 4.502
+},
+{
+"sym": "FINRA:BSMC4578372",
+"price": 96.639,
+"coupon": 3.912,
+"maturity": "2028-07-01",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 5.998
+},
+{
+"sym": "FINRA:DE5827563",
+"price": 97.081,
+"coupon": 5.05,
+"maturity": "2034-06-12",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 5.521
+},
+{
+"sym": "FINRA:MMM.GP",
+"price": 99.081,
+"coupon": 5.7,
+"maturity": "2037-03-15",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 5.815
+},
+{
+"sym": "FINRA:PBHR5410508",
+"price": 81.692,
+"coupon": 4.875,
+"maturity": "2052-08-01",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 6.319
+},
+{
+"sym": "FINRA:FDX5170485",
+"price": 88.106,
+"coupon": 2.4,
+"maturity": "2031-05-15",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 5.364
+},
+{
+"sym": "FINRA:ES6102095",
+"price": 98.878,
+"coupon": 4.4,
+"maturity": "2028-07-01",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 5.088
+},
+{
+"sym": "FINRA:VZ6231140",
+"price": 87.706,
+"coupon": 6.0,
+"maturity": "2065-11-30",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 6.909
+},
+{
+"sym": "FINRA:AIG4808295",
+"price": 97.268,
+"coupon": 4.25,
+"maturity": "2029-03-15",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 5.471
+},
+{
+"sym": "FINRA:GSGR6347709",
+"price": 92.984,
+"coupon": 4.8,
+"maturity": "2031-03-17",
+"freq": "annual",
+"ccy": "USD",
+"ytw": 6.675
+},
+{
+"sym": "FINRA:C6300801",
+"price": 96.549,
+"coupon": 4.0,
+"maturity": "2029-02-13",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 5.585
+},
+{
+"sym": "FINRA:ABBV4693583",
+"price": 84.348,
+"coupon": 4.875,
+"maturity": "2048-11-14",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 6.181
+},
+{
+"sym": "FINRA:WFC6192026",
+"price": 82.622,
+"coupon": 5.25,
+"maturity": "2045-10-02",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 6.902
+},
+{
+"sym": "FINRA:PEG.JC",
+"price": 95.255,
+"coupon": 5.5,
+"maturity": "2040-03-01",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 6.017
+},
+{
+"sym": "FINRA:FE4509022",
+"price": 80.545,
+"coupon": 4.85,
+"maturity": "2047-07-15",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 6.577
+},
+{
+"sym": "FINRA:LNT5766308",
+"price": 97.313,
+"coupon": 5.375,
+"maturity": "2034-03-30",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 5.822
+},
+{
+"sym": "FINRA:SWN5241640",
+"price": 98.896,
+"coupon": 5.375,
+"maturity": "2030-03-15",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 5.735
+},
+{
+"sym": "SWB:XS2740254177",
+"price": 99.721,
+"coupon": 5.0,
+"maturity": "2029-01-17",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 5.121
+},
+{
+"sym": "FINRA:ETR4841420",
+"price": 69.062,
+"coupon": 3.85,
+"maturity": "2049-06-01",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 6.468
+},
+{
+"sym": "FINRA:PG5922340",
+"price": 98.369,
+"coupon": 4.15,
+"maturity": "2029-10-24",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 4.738
+},
+{
+"sym": "FINRA:GE4114943",
+"price": 95.497,
+"coupon": 4.125,
+"maturity": "2030-04-15",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 5.556
+},
+{
+"sym": "FINRA:BAC6061771",
+"price": 89.5,
+"coupon": 5.85,
+"maturity": "2045-04-28",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 6.854
+},
+{
+"sym": "FINRA:BAC6372982",
+"price": 90.821,
+"coupon": 5.5,
+"maturity": "2038-04-23",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 6.649
+},
+{
+"sym": "FINRA:IEP5906695",
+"price": 95.732,
+"coupon": 9.75,
+"maturity": "2029-01-15",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 11.926
+},
+{
+"sym": "FINRA:SWX4609989",
+"price": 98.157,
+"coupon": 3.7,
+"maturity": "2028-04-01",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 5.02
+},
+{
+"sym": "FINRA:EIX6028773",
+"price": 90.54,
+"coupon": 6.2,
+"maturity": "2055-09-15",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 6.959
+},
+{
+"sym": "FINRA:DTE4845248",
+"price": 95.127,
+"coupon": 3.4,
+"maturity": "2029-06-15",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 5.383
+},
+{
+"sym": "FINRA:M3930952",
+"price": 69.367,
+"coupon": 4.3,
+"maturity": "2043-02-15",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 7.602
+},
+{
+"sym": "FINRA:BAM4974650",
+"price": 96.464,
+"coupon": 4.35,
+"maturity": "2030-04-15",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 5.472
+},
+{
+"sym": "FINRA:CSPE6209038",
+"price": 92.429,
+"coupon": 4.975,
+"maturity": "2035-09-01",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 6.086
+},
+{
+"sym": "FINRA:JPM5954889",
+"price": 92.6,
+"coupon": 5.0,
+"maturity": "2034-12-13",
+"freq": "annual",
+"ccy": "USD",
+"ytw": 6.176
+},
+{
+"sym": "FWB:XS311186086",
+"price": 97.54,
+"coupon": 4.125,
+"maturity": "2031-07-15",
+"freq": "annual",
+"ccy": "EUR",
+"ytw": 4.708
+},
+{
+"sym": "LUXSE:XS1872032799",
+"price": 96.135,
+"coupon": 1.375,
+"maturity": "2028-08-30",
+"freq": "annual",
+"ccy": "EUR",
+"ytw": 3.543
+},
+{
+"sym": "FINRA:GSGR5883385",
+"price": 96.47,
+"coupon": 5.25,
+"maturity": "2031-08-28",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 6.095
+},
+{
+"sym": "FINRA:AEP4828035",
+"price": 72.617,
+"coupon": 4.15,
+"maturity": "2049-05-01",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 6.473
+},
+{
+"sym": "FWB:XS197949023",
+"price": 94.862,
+"coupon": 1.5,
+"maturity": "2029-04-10",
+"freq": "annual",
+"ccy": "EUR",
+"ytw": 3.7
+},
+{
+"sym": "FINRA:PFE5588591",
+"price": 89.496,
+"coupon": 5.11,
+"maturity": "2043-05-19",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 6.123
+},
+{
+"sym": "LUXSE:XS2251626896",
+"price": 80.44,
+"coupon": 0.375,
+"maturity": "2032-11-05",
+"freq": "annual",
+"ccy": "EUR",
+"ytw": 4.084
+},
+{
+"sym": "FINRA:TMCF5013166",
+"price": 99.065,
+"coupon": 5.125,
+"maturity": "2030-08-01",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 5.401
+},
+{
+"sym": "FWB:XS302521069",
+"price": 96.615,
+"coupon": 4.0,
+"maturity": "2032-03-13",
+"freq": "annual",
+"ccy": "EUR",
+"ytw": 4.719
+},
+{
+"sym": "FINRA:GS6433239",
+"price": 98.05,
+"coupon": 5.0,
+"maturity": "2029-12-28",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 5.666
+},
+{
+"sym": "FINRA:ETN4071733",
+"price": 81.041,
+"coupon": 4.15,
+"maturity": "2042-11-02",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 6.003
+},
+{
+"sym": "FWB:US86959NAS8",
+"price": 99.175,
+"coupon": 4.375,
+"maturity": "2028-05-23",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 4.919
+},
+{
+"sym": "FINRA:CS5464634",
+"price": 100.225,
+"coupon": 5.0,
+"maturity": "2027-07-09",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 4.707
+},
+{
+"sym": "FINRA:PSD.GM",
+"price": 102.101,
+"coupon": 7.02,
+"maturity": "2027-12-01",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 5.081
+},
+{
+"sym": "FINRA:BKU4998209",
+"price": 96.598,
+"coupon": 5.125,
+"maturity": "2030-06-11",
+"freq": "semi-annual",
+"ccy": "USD",
+"ytw": 6.173
+}
+]
+}

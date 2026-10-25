@@ -12,6 +12,10 @@ tag_cockpit/join_families at build time) and, when several families share a stoc
 family by outstanding. The rule is replicated here verbatim rather than imported: it is inline in
 export_cockpit(), and importing build.py would pull the scanner modules in. The result is cross-checked
 against by_symbol.json on every run.
+Bonds tab fix (2026-10-19): after the bond-master merge every bond tuple carries slot 15 (convertible 0/1, from
+bond_master.merge_into_pack) and slots 16-17 (OUR estimated yield to maturity and its spread over the currency's
+government curve, pipeline/bond_yield.py) for priced fixed-rate bullets TradingView gives no yield; slot 1 stays
+TradingView's own. TradingView's coupon frequency comes from the newest raw pull in data/raw (a file read).
 Usage: export_company_pack.py [--hist-only]      (--hist-only refreshes the bonds_hist copies only)
 """
 import datetime as dt
@@ -24,6 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import config as C          # noqa: E402
+import bond_yield as Y      # noqa: E402
 
 COCKPIT_DIR = C.ROOT.parent / "sp500-dashboard"
 OUT_DIR = COCKPIT_DIR / "web" / "data"
@@ -41,6 +46,14 @@ CCY_GOV = {
 }
 BUCKET_MID = {"1-3y": 2, "3-7y": 5, "7-15y": 11, "15-30y": 22.5}   # mirrors web/app.js BUCKET_MID
 MAX_BONDS, MAX_ACTIONS, MAX_SUBS = 80, 12, 8
+# bond-coverage B4 (2026-10-14): data/bond_master.json (pipeline/bond_master.py) adds every bond the TradingView family
+# lacks. While state/bond_coverage/MERGE_HOLD exists the live pack stays TradingView-only and the merged pack is written
+# to MERGE_STAGE for review; delete the hold file to publish the merge with the next export.
+BOND_MASTER = C.ROOT / "data" / "bond_master.json"
+MERGE_HOLD = C.ROOT / "state" / "bond_coverage" / "MERGE_HOLD"
+MERGE_STAGE = C.ROOT / "state" / "bond_coverage" / "company_bonds.merged.json"
+RAW_DIR = C.ROOT / "data" / "raw"          # TradingView raw pulls (coupon_frequency per symbol / ISIN)
+_MASTER = {}                               # the bond master merge_bond_master() loaded (add_estimates reuses it)
 
 
 def rnd(x, d):
@@ -108,7 +121,9 @@ def build_rows(best, bonds, actions, hist_names):
         face_by_ccy.setdefault(fam, {})
         ccy = b[ix["ccy"]] or "USD"
         face_by_ccy[fam][ccy] = face_by_ccy[fam].get(ccy, 0) + (b[ix["out"]] or 0)
-        if b[ix["kind"]] == "corporate" and b[ix["years"]] is not None and b[ix["ytw"]] is not None:
+        # 2026-10-14: price-only bonds too (no yield-to-worst: CoreWeave's FWB converts), so the Bonds list is never empty
+        # while the family has bonds; the issuer-curve chart skips rows without a yield (company_charts.js filters b[1])
+        if b[ix["kind"]] == "corporate" and b[ix["years"]] is not None and (b[ix["ytw"]] is not None or b[ix["price"]] is not None):
             by_fam.setdefault(fam, []).append(b)
     acts_by_fam = {}
     for a in actions["rows"]:
@@ -141,7 +156,7 @@ def build_rows(best, bonds, actions, hist_names):
                          "notches": a.get("notches"), "dir": a.get("dir")} for a in acts]
         bl = by_fam.get(t, [])
         if len(bl) > MAX_BONDS:
-            bl = sorted(bl, key=lambda b: -(b[ix["out"]] or 0))[:MAX_BONDS]
+            bl = sorted(bl, key=lambda b: (b[ix["ytw"]] is None, -(b[ix["out"]] or 0)))[:MAX_BONDS]   # curve points first
         # positions 0-6 are read by the issuer-curve chart and must not move; 7+ feed the Bonds list
         r["bonds"] = [[rnd(b[ix["years"]], 2), rnd(b[ix["ytw"]], 3), int(bool(b[ix["secured"]])), int(bool(b[ix["distressed"]])),
                        rnd(b[ix["price"]], 2), b[ix["ccy"]], b[ix["sym"]],
@@ -150,6 +165,96 @@ def build_rows(best, bonds, actions, hist_names):
         r["hist"] = 1 if esc(t) in hist_names else 0
         rows[ck] = r
     return rows
+
+
+def merge_bond_master(rows, bonds, as_of):
+    """Every bond of the company (bond-coverage B4): master bonds the TradingView family lacks are appended to
+    rows[ck]["bonds"] (slots 0-12 unchanged, 13 = source code, 14 = priced 0/1), rows gain n_all / n_priced / sources,
+    and companies with master bonds but no family get a minimal row (tv = 0). Returns (rows, info); info None = no
+    master (rows untouched, the pack is exactly the TradingView-only one)."""
+    if not BOND_MASTER.exists():
+        return rows, None
+    try:
+        import bond_master as BM
+        _MASTER["doc"] = BM.load_master(BOND_MASTER)
+        return BM.merge_into_pack(rows, bonds, as_of, _MASTER["doc"], MAX_BONDS)
+    except Exception as e:  # noqa: BLE001
+        print(f"company pack: WARN bond master merge skipped ({e})")
+        return rows, None
+
+
+def add_estimates(rows, bonds, cblock, as_of, master, freqs=None):
+    """Slots 16 / 17 on every merged tuple (slots 0-15): 16 = our estimated yield to maturity (%, 3dp) when slot 1 is
+    null and bond_yield.why_not() passes, 17 = slot 16 minus the bond-currency government curve at slot 0 years (bp,
+    1dp). Rows gain n_est. Returns counts."""
+    import bond_master as BM
+    settle = Y.settle_date(as_of)
+    ix = {c: k for k, c in enumerate(bonds.get("cols", []))}
+    g = lambda b, k: b[ix[k]] if (b is not None and k in ix) else None   # noqa: E731
+    tv_by_sym = {g(b, "sym"): b for b in bonds.get("rows", [])}
+    comps = (master or {}).get("companies") or {}
+    gidx = {}
+    for ck, c in comps.items():
+        for key, mb in (c.get("bonds") or {}).items():
+            for x in BM.bond_ids(mb, key):
+                gidx.setdefault(x, mb)
+    freqs = freqs if freqs is not None else Y.tv_freqs(RAW_DIR, as_of)
+    govs, st, why = {}, {"est": 0, "spread": 0, "candidates": 0, "rows": 0}, {}
+    for ck, r in rows.items():
+        loc = {}
+        for key, mb in ((comps.get(ck) or {}).get("bonds") or {}).items():
+            for x in BM.bond_ids(mb, key):
+                loc.setdefault(x, mb)
+        n_est = 0
+        for s in r.get("bonds") or []:
+            if len(s) != 16:
+                continue
+            est = spread = None
+            if s[1] is None and s[4] is not None and s[0] is not None:     # years null = perpetual / no maturity
+                st["candidates"] += 1
+                tb = tv_by_sym.get(s[6]) if s[13] == "tv" else None
+                mb = loc.get(str(s[6])) or gidx.get(str(s[6])) or (
+                    (loc.get(str(g(tb, "isin"))) or gidx.get(str(g(tb, "isin")))) if tb and g(tb, "isin") else None)
+                mb = mb or {}
+                px = g(tb, "price") if tb and g(tb, "price") is not None else ((mb.get("price") or {}).get("px") or s[4])
+                # a TradingView tuple prices TradingView's own terms (slot 0 years come from them too); else the master's
+                cpn = g(tb, "coupon") if g(tb, "coupon") is not None else mb.get("coupon")
+                mat = g(tb, "maturity") or mb.get("maturity")
+                flags = mb.get("flags") or ()
+                f = freqs.get(s[6]) or next((freqs[i] for i in [mb.get("isin"), g(tb, "isin"), *(mb.get("alt") or ())]
+                                             if i and i in freqs), None)
+                fr = Y.freq_of(f, s[5])
+                reason = Y.why_not(px, cpn, mat, settle, conv=bool(s[15]), cfi=Y.cfi_of(mb.get("cfi"), mb.get("type")),
+                                   typ=mb.get("type"), flags=flags, perp="perp" in flags or "perpetual" in flags,
+                                   desc=" ".join(str(x) for x in (g(tb, "desc"), mb.get("desc_src"), mb.get("desc"), s[7]) if x))
+                if reason is None and fr is None:
+                    reason = "no_schedule"
+                if reason is None:
+                    y = Y.ytm(px, cpn, mat, settle, fr)
+                    if y is None:
+                        reason = "no_root"
+                    else:
+                        if s[5] not in govs:
+                            govs[s[5]] = Y.gov_points(cblock, s[5])
+                        gy = Y.curve_at(govs[s[5]], s[0]) if len(govs[s[5]]) > 1 and s[0] is not None else None
+                        sp = (y - gy) * 100 if gy is not None else None
+                        if sp is not None and sp < Y.MIN_SPREAD_BP:
+                            reason = "below_gov_curve"          # not a plain bullet (see bond_yield.MIN_SPREAD_BP)
+                        elif sp is None and y < 0:
+                            reason = "negative"
+                        else:
+                            est, spread = round(y, 3), (round(sp, 1) if sp is not None else None)
+                why[reason or "estimated"] = why.get(reason or "estimated", 0) + 1
+            s.extend([est, spread])
+            if est is not None:
+                n_est += 1
+                st["est"] += 1
+                st["spread"] += spread is not None
+        r["n_est"] = n_est
+        st["rows"] += n_est > 0
+    return {"settle": settle.isoformat(), "tuples_estimated": st["est"], "with_spread": st["spread"],
+            "rows_with_estimate": st["rows"], "candidates_no_tv_yield": st["candidates"], "outcome": why,
+            "freqs_from_tv": len(freqs)}
 
 
 def write_json(path, doc):
@@ -207,16 +312,43 @@ def main():
             print(f"company pack: WARN mapping differs from by_symbol.json (+{len(d1)} / -{len(d2)}): {sorted(d1)[:5]} {sorted(d2)[:5]}")
     except Exception as e:  # noqa: BLE001
         print(f"company pack: by_symbol.json cross-check skipped ({e})")
+    staged = None
+    cblock = curve_block(curve)
+    merged, info = merge_bond_master(rows, bonds, as_of)
+    if info is not None:
+        info["estimate"] = add_estimates(merged, bonds, cblock, as_of, _MASTER.get("doc"))
+    if info is not None and MERGE_HOLD.exists():
+        staged = (merged, info)          # held: the live pack stays TradingView-only, the merged one goes to staging
+    elif info is not None:
+        rows = merged
     doc = {"meta": {"as_of": as_of, "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                     "n": len(rows), "n_hist": sum(r["hist"] for r in rows.values()),
                     "note": "One row per cockpit symbol (largest corporate family when several share the stock; same mapping as "
                             "bonds_by_symbol.json). Rating codes: 10 per notch, 750 = AAA, 660 = BBB-, 500 = NR. Spreads bp (1dp), "
-                            "yields % (3dp), prices (2dp), out/dv01 USD. bonds = [years, ytw, secured, distressed, price, ccy, sym, desc (coupon + maturity), gs bp, dur, out USD, official code, implied code] "
-                            f"(largest {MAX_BONDS} by face when more). hist = 1 when bonds_hist/<symbol>.json exists. "
-                            "Refreshed by the bonds pipeline twice a day."},
-           "curve": curve_block(curve), "rows": rows}
+                            "yields % (3dp), prices (2dp), out/dv01 USD. bonds = [years, ytw, secured, distressed, price, ccy, sym, desc (coupon + maturity), gs bp, dur, out USD, official code, implied code, "
+                            "source, priced 0/1, convertible 0/1, est_ytm %, est_spread bp] "
+                            f"(largest {MAX_BONDS} by face when more). Slot 1 (ytw) is the price source's own yield (TradingView's yield to worst; for IBKR-priced lines the yield ibkr_bonds.py derives from IBKR's bid); slot 16 is never filled when slot 1 is. "
+                            "Slot 15 = 1 when any line of the note is convertible / exchangeable (CFI DC, 'conv' flags, register type, wording). "
+                            "Slot 16 = OUR estimated yield to maturity (%), only when slot 1 is null and the bond is a fixed-rate dated bullet, not convertible, not floating, "
+                            "not a pass-through, clean price >= 40: bullet cash flows at TradingView's coupon frequency (else the currency convention), settlement = as_of + 2 "
+                            "business days, accrued interest added to the clean price, calls ignored. Slot 17 = slot 16 minus the government curve of the bond's currency "
+                            "(curve.ccy_gov, linear between tenors, flat beyond) at slot 0 years, bp; null when that currency has no curve. "
+                            "One note listed under several ISINs (144A / Reg S / exchange twins) is one tuple. Row: n_all / n_priced = every known live bond / priced ones, "
+                            "n_conv = convertibles among them, n_est = tuples with slot 16, face_all = USD face over all bonds (register-error faces > USD 20bn skipped), "
+                            "mat_min_all / mat_max_all = maturity range over all bonds (n, mat_min, mat_max, out are the TradingView family's). "
+                            "hist = 1 when bonds_hist/<symbol>.json exists. Refreshed by the bonds pipeline twice a day."},
+           "curve": cblock, "rows": rows}
+    if info is not None and staged is None:
+        doc["meta"]["bond_master"] = info
     size = write_json(OUT_DIR / "company_bonds.json", doc)
     print(f"company pack: {len(rows)} rows, {doc['meta']['n_hist']} with history, {size / 1e6:.2f} MB -> {OUT_DIR / 'company_bonds.json'}")
+    if staged:
+        sdoc = dict(doc, rows=staged[0], meta=dict(doc["meta"], n=len(staged[0]), bond_master=dict(staged[1], held=True)))
+        ssize = write_json(MERGE_STAGE, sdoc)
+        print(f"company pack: bond master HELD ({MERGE_HOLD.name} exists) - merged pack {len(staged[0])} rows, "
+              f"{ssize / 1e6:.2f} MB -> {MERGE_STAGE}")
+    elif info is not None:
+        print(f"company pack: bond master merged - {info['bonds_added']} bonds added, {info['new_rows']} new rows")
     return 0
 
 

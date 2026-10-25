@@ -1,0 +1,2819 @@
+{
+ "as_of": "2026-10-14",
+ "runtime_min": 0.7,
+ "hosts": {
+  "gleif": {
+   "requests": 0,
+   "errors": 0,
+   "http_429": 0,
+   "slowest_s": 0.0,
+   "gap_s": 1.1,
+   "http_codes": {}
+  },
+  "esma": {
+   "requests": 0,
+   "errors": 0,
+   "http_429": 0,
+   "slowest_s": 0.0,
+   "gap_s": 1.0,
+   "http_codes": {}
+  },
+  "figi": {
+   "requests": 15,
+   "errors": 0,
+   "http_429": 0,
+   "slowest_s": 1.0,
+   "gap_s": 2.6,
+   "http_codes": {}
+  },
+  "tv": {
+   "requests": 0,
+   "errors": 0,
+   "http_429": 0,
+   "slowest_s": 0.0,
+   "gap_s": 1.0,
+   "http_codes": {}
+  }
+ },
+ "caps": {
+  "CHILD_CAP": 120,
+  "ISIN_PAGES": 10,
+  "CLASSIFY_CAP": 3000,
+  "FIGI_SAMPLE": 30
+ },
+ "rows": [
+  {
+   "sym": "CRWV",
+   "region": "United States",
+   "eq_isin": "US21873S1087",
+   "lei": "984500511DP2B6186053",
+   "lei_method": "firds_isin",
+   "lei_name": "COREWEAVE, INC.",
+   "cockpit_n": 2,
+   "cockpit_key": "CRWV",
+   "g_recall_known": "0/14",
+   "f_bench_live": 14,
+   "cusip_unclassified": 0,
+   "cusip_sample_figi": {},
+   "kids_total": 4,
+   "kids_reported": {
+    "ultimate-children": 4,
+    "direct-children": 0
+   },
+   "kids_isin_queried": 4,
+   "g_own": 0,
+   "g_own_total": 0,
+   "g_kids": 0,
+   "g_total": 0,
+   "g_truncated_isins": 0,
+   "g_class": {},
+   "g_classified_by": {},
+   "g_debt": 0,
+   "g_debt_live": 0,
+   "g_debt_prefix": {},
+   "f_bond": 14,
+   "f_bond_live": 14,
+   "f_own_live": 14,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "US": 12,
+    "XS": 2
+   },
+   "f_top_issuers": {
+    "(parent)": 14
+   },
+   "union_live": 14,
+   "union_in_tv": 2,
+   "g_only_live": 0,
+   "f_only_live": 14,
+   "top_kids_by_isins": [
+    [
+     0,
+     "CoreWeave Compute Acquisition Co. VIII, LLC"
+    ],
+    [
+     0,
+     "CoreWeave Compute Acquisition Co. VII, LLC"
+    ],
+    [
+     0,
+     "COREWEAVE FINANCING DDTL V-V, LLC"
+    ],
+    [
+     0,
+     "COREWEAVE FINANCING DDTL V, LLC"
+    ]
+   ]
+  },
+  {
+   "sym": "F",
+   "region": "United States",
+   "eq_isin": "US3453708600",
+   "lei": "20S05OYHG0MQM4VUIC57",
+   "lei_method": "gleif_isin",
+   "lei_name": "FORD MOTOR COMPANY",
+   "cockpit_n": 117,
+   "cockpit_key": "F",
+   "g_recall_known": "91/151",
+   "f_bench_live": 75,
+   "cusip_unclassified": 1907,
+   "cusip_sample_figi": {
+    "not in OpenFIGI": 20
+   },
+   "kids_total": 33,
+   "kids_reported": {
+    "ultimate-children": 33,
+    "direct-children": 5
+   },
+   "kids_isin_queried": 33,
+   "g_own": 33,
+   "g_own_total": 33,
+   "g_kids": 2005,
+   "g_total": 2038,
+   "g_truncated_isins": 1399,
+   "g_class": {
+    "equity": 1,
+    "bond": 117,
+    "equity?": 8,
+    "bond?": 1907,
+    "unknown": 5
+   },
+   "g_classified_by": {
+    "firds": 94,
+    "tv": 64,
+    "figi": 6,
+    "cusip_heur": 1915
+   },
+   "g_debt": 2024,
+   "g_debt_live": 91,
+   "g_debt_prefix": {
+    "US": 2024
+   },
+   "f_bond": 543,
+   "f_bond_live": 133,
+   "f_own_live": 17,
+   "f_struct_live": 0,
+   "f_abs_live": 5,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "US": 111,
+    "XS": 22
+   },
+   "f_top_issuers": {
+    "FORD MOTOR CREDIT COMPANY LLC": 112,
+    "(parent)": 17,
+    "GLOBALDRIVE AUTO RECEIVABLES UK 2023-A PLC": 2,
+    "Globaldrive Auto Receivables 2023-A B.V.": 2
+   },
+   "union_live": 151,
+   "union_in_tv": 96,
+   "g_only_live": 18,
+   "f_only_live": 60,
+   "top_kids_by_isins": [
+    [
+     2000,
+     "FORD MOTOR CREDIT COMPANY LLC"
+    ],
+    [
+     4,
+     "FORD CREDIT ITALIA S.P.A."
+    ],
+    [
+     1,
+     "FORD MOTOR COMPANY (BELGIUM)"
+    ],
+    [
+     0,
+     "\u798f\u7279\u6c7d\u8f66\uff08\u4e2d\u56fd\uff09\u6709\u9650\u516c\u53f8"
+    ]
+   ]
+  },
+  {
+   "sym": "ORCL",
+   "region": "United States",
+   "eq_isin": "US68389X1054",
+   "lei": "1Z4GXXU7ZHVWFCD8TV52",
+   "lei_method": "gleif_isin",
+   "lei_name": "ORACLE CORPORATION",
+   "cockpit_n": 55,
+   "cockpit_key": "ORCL",
+   "g_recall_known": "57/57",
+   "f_bench_live": 56,
+   "cusip_unclassified": 1,
+   "cusip_sample_figi": {
+    "not in OpenFIGI": 1
+   },
+   "kids_total": 28,
+   "kids_reported": {
+    "ultimate-children": 28,
+    "direct-children": 4
+   },
+   "kids_isin_queried": 28,
+   "g_own": 60,
+   "g_own_total": 60,
+   "g_kids": 7,
+   "g_total": 67,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "bond": 57,
+    "equity?": 5,
+    "equity": 4,
+    "bond?": 1
+   },
+   "g_classified_by": {
+    "firds": 60,
+    "tv": 55,
+    "cusip_heur": 6,
+    "figi": 1
+   },
+   "g_debt": 58,
+   "g_debt_live": 57,
+   "g_debt_prefix": {
+    "US": 58
+   },
+   "f_bond": 86,
+   "f_bond_live": 57,
+   "f_own_live": 57,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "US": 57
+   },
+   "f_top_issuers": {
+    "(parent)": 57
+   },
+   "union_live": 57,
+   "union_in_tv": 55,
+   "g_only_live": 0,
+   "f_only_live": 0,
+   "top_kids_by_isins": [
+    [
+     3,
+     "Tekelec Global, Inc."
+    ],
+    [
+     1,
+     "Textura Corporation"
+    ],
+    [
+     1,
+     "Opower, Inc."
+    ],
+    [
+     1,
+     "NetSuite Inc."
+    ]
+   ]
+  },
+  {
+   "sym": "AAPL",
+   "region": "United States",
+   "eq_isin": "US0378331005",
+   "lei": "HWUPKR0MPOU8FGXBT394",
+   "lei_method": "gleif_isin",
+   "lei_name": "Apple Inc.",
+   "cockpit_n": 49,
+   "cockpit_key": "AAPL",
+   "g_recall_known": "44/52",
+   "f_bench_live": 52,
+   "cusip_unclassified": 903,
+   "cusip_sample_figi": {
+    "not in OpenFIGI": 39
+   },
+   "kids_total": 20,
+   "kids_reported": {
+    "ultimate-children": 20,
+    "direct-children": 8
+   },
+   "kids_isin_queried": 20,
+   "g_own": 949,
+   "g_own_total": 949,
+   "g_kids": 0,
+   "g_total": 949,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "bond?": 903,
+    "bond": 44,
+    "equity": 1,
+    "equity?": 1
+   },
+   "g_classified_by": {
+    "cusip_heur": 904,
+    "firds": 45,
+    "tv": 43
+   },
+   "g_debt": 947,
+   "g_debt_live": 44,
+   "g_debt_prefix": {
+    "US": 946,
+    "CH": 1
+   },
+   "f_bond": 118,
+   "f_bond_live": 52,
+   "f_own_live": 52,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "US": 43,
+    "XS": 8,
+    "CH": 1
+   },
+   "f_top_issuers": {
+    "(parent)": 52
+   },
+   "union_live": 52,
+   "union_in_tv": 49,
+   "g_only_live": 0,
+   "f_only_live": 8,
+   "top_kids_by_isins": [
+    [
+     0,
+     "\uc560\ud50c\ucf54\ub9ac\uc544 \uc720\ud55c\ud68c\uc0ac"
+    ],
+    [
+     0,
+     "\u860b\u679c\u96fb\u8166\u8cbf\u6613\uff08\u4e0a\u6d77\uff09\u6709\u9650\u516c\u53f8"
+    ],
+    [
+     0,
+     "BRAEBURN CAPITAL, INC."
+    ],
+    [
+     0,
+     "Apple Technology Services India Private Limited"
+    ]
+   ]
+  },
+  {
+   "sym": "CCL",
+   "region": "United States",
+   "eq_isin": "BMG2004J1036",
+   "lei": "F1OF2ZSX47CR0BCWA982",
+   "lei_method": "firds_isin",
+   "lei_name": "CARNIVAL CORPORATION LTD.",
+   "cockpit_n": 11,
+   "cockpit_key": "CCL",
+   "g_recall_known": "26/32",
+   "f_bench_live": 31,
+   "cusip_unclassified": 105,
+   "cusip_sample_figi": {
+    "not in OpenFIGI": 36
+   },
+   "kids_total": 2,
+   "kids_reported": {
+    "ultimate-children": 2,
+    "direct-children": 1
+   },
+   "kids_isin_queried": 2,
+   "g_own": 136,
+   "g_own_total": 136,
+   "g_kids": 4,
+   "g_total": 140,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "bond?": 105,
+    "bond": 33,
+    "equity?": 1,
+    "unknown": 1
+   },
+   "g_classified_by": {
+    "cusip_heur": 106,
+    "firds": 32,
+    "tv": 8,
+    "figi": 1
+   },
+   "g_debt": 138,
+   "g_debt_live": 26,
+   "g_debt_prefix": {
+    "US": 138
+   },
+   "f_bond": 51,
+   "f_bond_live": 32,
+   "f_own_live": 27,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "US": 27,
+    "XS": 5
+   },
+   "f_top_issuers": {
+    "(parent)": 27,
+    "CARNIVAL UK LTD.": 5
+   },
+   "union_live": 32,
+   "union_in_tv": 11,
+   "g_only_live": 0,
+   "f_only_live": 6,
+   "top_kids_by_isins": [
+    [
+     3,
+     "CARNIVAL UK LTD."
+    ],
+    [
+     1,
+     "\"COSTA CROCIERE S.P.A.\""
+    ]
+   ]
+  },
+  {
+   "sym": "CHTR",
+   "region": "United States",
+   "eq_isin": "US16119P1084",
+   "lei": "0J0XRGZE3PBRFEZ7MV65",
+   "lei_method": "gleif_isin",
+   "lei_name": "CHARTER COMMUNICATIONS, INC.",
+   "cockpit_n": 31,
+   "cockpit_key": "CHTR",
+   "g_recall_known": "1/45",
+   "f_bench_live": 44,
+   "cusip_unclassified": 0,
+   "cusip_sample_figi": {},
+   "kids_total": 2,
+   "kids_reported": {
+    "ultimate-children": 2,
+    "direct-children": 1
+   },
+   "kids_isin_queried": 2,
+   "g_own": 4,
+   "g_own_total": 4,
+   "g_kids": 2,
+   "g_total": 6,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "equity": 1,
+    "equity?": 1,
+    "bond": 4
+   },
+   "g_classified_by": {
+    "firds": 3,
+    "cusip_heur": 1,
+    "figi": 2
+   },
+   "g_debt": 4,
+   "g_debt_live": 2,
+   "g_debt_prefix": {
+    "US": 4
+   },
+   "f_bond": 70,
+   "f_bond_live": 45,
+   "f_own_live": 0,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "US": 43,
+    "XS": 2
+   },
+   "f_top_issuers": {
+    "CHARTER COMMUNICATIONS OPERATING, LLC": 36,
+    "TIME WARNER CABLE, LLC": 9
+   },
+   "union_live": 46,
+   "union_in_tv": 32,
+   "g_only_live": 1,
+   "f_only_live": 44,
+   "top_kids_by_isins": [
+    [
+     2,
+     "CHARTER COMMUNICATIONS OPERATING, LLC"
+    ],
+    [
+     0,
+     "TIME WARNER CABLE, LLC"
+    ]
+   ]
+  },
+  {
+   "sym": "GOOG",
+   "region": "United States",
+   "eq_isin": "US02079K1079",
+   "lei": "5493006MHB84DD0ZWV18",
+   "lei_method": "gleif_isin",
+   "lei_name": "ALPHABET INC.",
+   "cockpit_n": 71,
+   "cockpit_key": "GOOG",
+   "g_recall_known": "47/80",
+   "f_bench_live": 77,
+   "cusip_unclassified": 1800,
+   "cusip_sample_figi": {
+    "not in OpenFIGI": 39
+   },
+   "kids_total": 50,
+   "kids_reported": {
+    "ultimate-children": 50,
+    "direct-children": 33
+   },
+   "kids_isin_queried": 50,
+   "g_own": 952,
+   "g_own_total": 952,
+   "g_kids": 900,
+   "g_total": 1852,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "bond?": 1800,
+    "bond": 47,
+    "equity": 2,
+    "equity?": 3
+   },
+   "g_classified_by": {
+    "cusip_heur": 1803,
+    "firds": 49,
+    "tv": 45
+   },
+   "g_debt": 1847,
+   "g_debt_live": 47,
+   "g_debt_prefix": {
+    "US": 1836,
+    "AU": 6,
+    "CH": 5
+   },
+   "f_bond": 84,
+   "f_bond_live": 78,
+   "f_own_live": 78,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "US": 34,
+    "XS": 29,
+    "AU": 6,
+    "CH": 5,
+    "CA": 4
+   },
+   "f_top_issuers": {
+    "(parent)": 78
+   },
+   "union_live": 80,
+   "union_in_tv": 71,
+   "g_only_live": 2,
+   "f_only_live": 33,
+   "top_kids_by_isins": [
+    [
+     900,
+     "GOOGLE LLC"
+    ],
+    [
+     0,
+     "WIZ, INC."
+    ],
+    [
+     0,
+     "WIZ CLOUD LIMITED"
+    ],
+    [
+     0,
+     "WAYMO IT SERVICES INDIA PRIVATE LIMITED"
+    ]
+   ]
+  },
+  {
+   "sym": "BRK-B",
+   "region": "United States",
+   "eq_isin": "US0846707026",
+   "lei": "5493000C01ZX7D35SD85",
+   "lei_method": "gleif_isin",
+   "lei_name": "BERKSHIRE HATHAWAY INC.",
+   "cockpit_n": 31,
+   "cockpit_key": "BRK-A",
+   "g_recall_known": "129/193",
+   "f_bench_live": 139,
+   "cusip_unclassified": 1985,
+   "cusip_sample_figi": {
+    "not in OpenFIGI": 38
+   },
+   "kids_total": 128,
+   "kids_reported": {
+    "ultimate-children": 128,
+    "direct-children": 26
+   },
+   "kids_isin_queried": 120,
+   "g_own": 991,
+   "g_own_total": 991,
+   "g_kids": 1437,
+   "g_total": 2428,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "bond?": 1985,
+    "bond": 133,
+    "equity?": 38,
+    "equity": 3,
+    "abs": 1,
+    "unknown": 268
+   },
+   "g_classified_by": {
+    "cusip_heur": 2023,
+    "firds": 136,
+    "tv": 104,
+    "figi": 1
+   },
+   "g_debt": 2118,
+   "g_debt_live": 132,
+   "g_debt_prefix": {
+    "US": 2118
+   },
+   "f_bond": 249,
+   "f_bond_live": 153,
+   "f_own_live": 46,
+   "f_struct_live": 0,
+   "f_abs_live": 1,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "US": 104,
+    "XS": 49
+   },
+   "f_top_issuers": {
+    "(parent)": 46,
+    "BERKSHIRE HATHAWAY ENERGY COMPANY": 33,
+    "PacifiCorp": 32,
+    "MIDAMERICAN ENERGY COMPANY": 17
+   },
+   "union_live": 196,
+   "union_in_tv": 123,
+   "g_only_live": 43,
+   "f_only_live": 64,
+   "top_kids_by_isins": [
+    [
+     927,
+     "BERKSHIRE HATHAWAY ENERGY COMPANY"
+    ],
+    [
+     267,
+     "Hawthorn Life Designated Activity Company"
+    ],
+    [
+     82,
+     "VANDERBILT MORTGAGE AND FINANCE, INC."
+    ],
+    [
+     73,
+     "MIDAMERICAN ENERGY COMPANY"
+    ]
+   ]
+  },
+  {
+   "sym": "SIE.DE",
+   "region": "Germany",
+   "eq_isin": "DE0007236101",
+   "lei": "W38RGI023J3WT1HWRP32",
+   "lei_method": "gleif_isin",
+   "lei_name": "Siemens Aktiengesellschaft",
+   "cockpit_n": 34,
+   "cockpit_key": "SIE.DE",
+   "g_recall_known": "18/46",
+   "f_bench_live": 46,
+   "cusip_unclassified": 0,
+   "cusip_sample_figi": {},
+   "kids_total": 572,
+   "kids_reported": {
+    "ultimate-children": 572,
+    "direct-children": 459
+   },
+   "kids_isin_queried": 120,
+   "g_own": 4,
+   "g_own_total": 4,
+   "g_kids": 20,
+   "g_total": 24,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "equity": 2,
+    "unknown": 2,
+    "equity?": 2,
+    "bond": 18
+   },
+   "g_classified_by": {
+    "firds": 20,
+    "cusip_heur": 2,
+    "tv": 10
+   },
+   "g_debt": 18,
+   "g_debt_live": 18,
+   "g_debt_prefix": {
+    "US": 16,
+    "DE": 2
+   },
+   "f_bond": 114,
+   "f_bond_live": 46,
+   "f_own_live": 0,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "XS": 28,
+    "US": 16,
+    "DE": 2
+   },
+   "f_top_issuers": {
+    "SIEMENS FINANCIERINGSMAATSCHAPPIJ N.V.": 46
+   },
+   "union_live": 46,
+   "union_in_tv": 37,
+   "g_only_live": 0,
+   "f_only_live": 28,
+   "top_kids_by_isins": [
+    [
+     18,
+     "SIEMENS FINANCIERINGSMAATSCHAPPIJ N.V."
+    ],
+    [
+     2,
+     "EMETER CORPORATION"
+    ],
+    [
+     0,
+     "Vertice Investment Limited"
+    ],
+    [
+     0,
+     "Varian Medical Systems International (India) Private Limited"
+    ]
+   ]
+  },
+  {
+   "sym": "BMW.DE",
+   "region": "Germany",
+   "eq_isin": "DE0005190003",
+   "lei": "YEH5ZCD6E441RHVHD759",
+   "lei_method": "gleif_isin",
+   "lei_name": "Bayerische Motoren Werke Aktiengesellschaft",
+   "cockpit_n": 19,
+   "cockpit_key": "BMW.DE",
+   "g_recall_known": "2/50",
+   "f_bench_live": 47,
+   "cusip_unclassified": 0,
+   "cusip_sample_figi": {},
+   "kids_total": 65,
+   "kids_reported": {
+    "ultimate-children": 65,
+    "direct-children": 60
+   },
+   "kids_isin_queried": 65,
+   "g_own": 4,
+   "g_own_total": 4,
+   "g_kids": 12,
+   "g_total": 16,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "equity": 3,
+    "unknown": 11,
+    "bond": 2
+   },
+   "g_classified_by": {
+    "firds": 5,
+    "tv": 1
+   },
+   "g_debt": 2,
+   "g_debt_live": 2,
+   "g_debt_prefix": {
+    "US": 2
+   },
+   "f_bond": 212,
+   "f_bond_live": 50,
+   "f_own_live": 0,
+   "f_struct_live": 0,
+   "f_abs_live": 23,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "XS": 38,
+    "CA": 9,
+    "US": 2,
+    "CH": 1
+   },
+   "f_top_issuers": {
+    "BMW Finance N.V.": 37,
+    "BMW CANADA INC.": 9,
+    "BAVARIAN SKY UK 7 PLC": 2,
+    "BAVARIAN SKY S.A.": 2
+   },
+   "union_live": 50,
+   "union_in_tv": 31,
+   "g_only_live": 0,
+   "f_only_live": 48,
+   "top_kids_by_isins": [
+    [
+     12,
+     "BMW Finance N.V."
+    ],
+    [
+     0,
+     "\ube44\uc5e0\ub354\ube14\uc720\ud30c\uc774\ub0b8\uc15c\uc11c\ube44\uc2a4\ucf54\ub9ac\uc544 (\uc8fc)"
+    ],
+    [
+     0,
+     "\ube44\uc5e0\ub354\ube14\uc720\ucf54\ub9ac\uc544 (\uc8fc)"
+    ],
+    [
+     0,
+     "\u5b9d\u9a6c\uff08\u4e2d\u56fd\uff09\u6c7d\u8f66\u8d38\u6613\u6709\u9650\u516c\u53f8"
+    ]
+   ]
+  },
+  {
+   "sym": "OR.PA",
+   "region": "France",
+   "eq_isin": "FR0000120321",
+   "lei": "529900JI1GG6F7RKVI53",
+   "lei_method": "gleif_isin",
+   "lei_name": "L'OREAL",
+   "cockpit_n": null,
+   "cockpit_key": null,
+   "g_recall_known": "18/18",
+   "f_bench_live": 18,
+   "cusip_unclassified": 0,
+   "cusip_sample_figi": {},
+   "kids_total": 60,
+   "kids_reported": {
+    "ultimate-children": 60,
+    "direct-children": 59
+   },
+   "kids_isin_queried": 60,
+   "g_own": 32,
+   "g_own_total": 32,
+   "g_kids": 2,
+   "g_total": 34,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "bond": 18,
+    "unknown": 13,
+    "equity": 3
+   },
+   "g_classified_by": {
+    "firds": 21,
+    "tv": 16
+   },
+   "g_debt": 18,
+   "g_debt_live": 18,
+   "g_debt_prefix": {
+    "FR": 14,
+    "US": 2,
+    "CH": 2
+   },
+   "f_bond": 26,
+   "f_bond_live": 18,
+   "f_own_live": 18,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "FR": 14,
+    "US": 2,
+    "CH": 2
+   },
+   "f_top_issuers": {
+    "(parent)": 18
+   },
+   "union_live": 18,
+   "union_in_tv": 16,
+   "g_only_live": 0,
+   "f_only_live": 0,
+   "top_kids_by_isins": [
+    [
+     1,
+     "L'Or\u00e9al Belgilux"
+    ],
+    [
+     1,
+     "L'OREAL ITALIA S.P.A."
+    ],
+    [
+     0,
+     "\uc5d8\uc624\ucf00\uc774\uff08\uc720\uff09"
+    ],
+    [
+     0,
+     "\u682a\u5f0f\u4f1a\u793e\u30b3\u30b9\u30e1\u30ed\u30fc\u30eb"
+    ]
+   ]
+  },
+  {
+   "sym": "HSBA.L",
+   "region": "UK",
+   "eq_isin": "GB0005405286",
+   "lei": "MLU0ZO3ML4LN2LL2TL39",
+   "lei_method": "gleif_isin",
+   "lei_name": "HSBC HOLDINGS PLC",
+   "cockpit_n": 131,
+   "cockpit_key": "HSBA.L",
+   "g_recall_known": "144/245",
+   "f_bench_live": 34,
+   "cusip_unclassified": 5287,
+   "cusip_sample_figi": {
+    "not in OpenFIGI": 32
+   },
+   "kids_total": 463,
+   "kids_reported": {
+    "ultimate-children": 463,
+    "direct-children": 57
+   },
+   "kids_isin_queried": 120,
+   "g_own": 118,
+   "g_own_total": 118,
+   "g_kids": 5722,
+   "g_total": 5840,
+   "g_truncated_isins": 3771,
+   "g_class": {
+    "bond": 137,
+    "otherdebt": 3,
+    "bond?": 5287,
+    "equity": 3,
+    "unknown": 307,
+    "equity?": 103
+   },
+   "g_classified_by": {
+    "firds": 140,
+    "tv": 81,
+    "figi": 3,
+    "cusip_heur": 5390
+   },
+   "g_debt": 5424,
+   "g_debt_live": 134,
+   "g_debt_prefix": {
+    "US": 5412,
+    "AU": 10,
+    "CH": 2
+   },
+   "f_bond": 10288,
+   "f_bond_live": 200,
+   "f_own_live": 2,
+   "f_struct_live": 3516,
+   "f_abs_live": 7,
+   "f_complete": false,
+   "f_bond_prefix": {
+    "US": 166,
+    "XS": 19,
+    "FR": 5,
+    "AU": 4,
+    "MX": 2,
+    "CA": 1
+   },
+   "f_top_issuers": {
+    "HSBC BANK USA, NATIONAL ASSOCIATION": 138,
+    "HSBC USA INC.": 28,
+    "HONGKONG AND SHANGHAI BANKING CORPORATION LIMITED -THE-": 10,
+    "HSBC BANK PLC": 5
+   },
+   "union_live": 300,
+   "union_in_tv": 91,
+   "g_only_live": 100,
+   "f_only_live": 139,
+   "top_kids_by_isins": [
+    [
+     2000,
+     "HSBC FINANCE CORPORATION"
+    ],
+    [
+     2000,
+     "HSBC BANK USA, NATIONAL ASSOCIATION"
+    ],
+    [
+     1698,
+     "HSBC BANK PLC"
+    ],
+    [
+     19,
+     "HONGKONG AND SHANGHAI BANKING CORPORATION LIMITED -THE-"
+    ]
+   ]
+  },
+  {
+   "sym": "BATS.L",
+   "region": "UK",
+   "eq_isin": "GB0002875804",
+   "lei": "213800FKA5MF17RJKT63",
+   "lei_method": "gleif_isin",
+   "lei_name": "BRITISH AMERICAN TOBACCO P.L.C.",
+   "cockpit_n": 26,
+   "cockpit_key": "BTI",
+   "g_recall_known": "46/65",
+   "f_bench_live": 65,
+   "cusip_unclassified": 1904,
+   "cusip_sample_figi": {
+    "not in OpenFIGI": 39
+   },
+   "kids_total": 119,
+   "kids_reported": {
+    "ultimate-children": 119,
+    "direct-children": 101
+   },
+   "kids_isin_queried": 119,
+   "g_own": 2,
+   "g_own_total": 2,
+   "g_kids": 1955,
+   "g_total": 1957,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "equity": 3,
+    "bond?": 1904,
+    "bond": 46,
+    "unknown": 4
+   },
+   "g_classified_by": {
+    "firds": 49,
+    "cusip_heur": 1904,
+    "tv": 36
+   },
+   "g_debt": 1950,
+   "g_debt_live": 46,
+   "g_debt_prefix": {
+    "US": 1950
+   },
+   "f_bond": 135,
+   "f_bond_live": 65,
+   "f_own_live": 4,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "US": 48,
+    "XS": 17
+   },
+   "f_top_issuers": {
+    "B.A.T CAPITAL CORPORATION": 33,
+    "B.A.T. INTERNATIONAL FINANCE P.L.C.": 13,
+    "Reynolds American Inc.": 11,
+    "(parent)": 4
+   },
+   "union_live": 65,
+   "union_in_tv": 53,
+   "g_only_live": 0,
+   "f_only_live": 19,
+   "top_kids_by_isins": [
+    [
+     984,
+     "B.A.T CAPITAL CORPORATION"
+    ],
+    [
+     903,
+     "B.A.T. INTERNATIONAL FINANCE P.L.C."
+    ],
+    [
+     64,
+     "Reynolds American Inc."
+    ],
+    [
+     1,
+     "ROTHMANS OF PALL MALL LIMITED"
+    ]
+   ]
+  },
+  {
+   "sym": "NESN.SW",
+   "region": "Switzerland",
+   "eq_isin": "CH0038863350",
+   "lei": "KY37LUS27QQX7BB93L28",
+   "lei_method": "gleif_isin",
+   "lei_name": "NESTL\u00c9 S.A.",
+   "cockpit_n": null,
+   "cockpit_key": null,
+   "g_recall_known": "75/86",
+   "f_bench_live": 86,
+   "cusip_unclassified": 1805,
+   "cusip_sample_figi": {
+    "not in OpenFIGI": 35
+   },
+   "kids_total": 97,
+   "kids_reported": {
+    "ultimate-children": 97,
+    "direct-children": 52
+   },
+   "kids_isin_queried": 97,
+   "g_own": 7,
+   "g_own_total": 7,
+   "g_kids": 1890,
+   "g_total": 1897,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "equity": 4,
+    "equity?": 2,
+    "unknown": 11,
+    "bond?": 1805,
+    "bond": 75
+   },
+   "g_classified_by": {
+    "firds": 78,
+    "cusip_heur": 1807,
+    "figi": 1,
+    "tv": 35
+   },
+   "g_debt": 1880,
+   "g_debt_live": 75,
+   "g_debt_prefix": {
+    "US": 1859,
+    "CH": 17,
+    "AU": 4
+   },
+   "f_bond": 137,
+   "f_bond_live": 86,
+   "f_own_live": 6,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "US": 54,
+    "CH": 17,
+    "XS": 9,
+    "AU": 4,
+    "HU": 1,
+    "CA": 1
+   },
+   "f_top_issuers": {
+    "NESTLE HOLDINGS, INC.": 48,
+    "NESTLE CAPITAL CORPORATION": 22,
+    "NESTL\u00c9 CAPITAL MARKETS SA": 9,
+    "(parent)": 6
+   },
+   "union_live": 86,
+   "union_in_tv": 41,
+   "g_only_live": 0,
+   "f_only_live": 11,
+   "top_kids_by_isins": [
+    [
+     923,
+     "NESTLE CAPITAL CORPORATION"
+    ],
+    [
+     900,
+     "Nestle Australia Ltd"
+    ],
+    [
+     46,
+     "NESTLE HOLDINGS, INC."
+    ],
+    [
+     15,
+     "NESTL\u00c9 CAPITAL MARKETS SA"
+    ]
+   ]
+  },
+  {
+   "sym": "VOLV-B.ST",
+   "region": null,
+   "eq_isin": "SE0000115446",
+   "lei": "549300HGV012CNC8JD22",
+   "lei_method": "gleif_isin",
+   "lei_name": "Aktiebolaget Volvo",
+   "cockpit_n": null,
+   "cockpit_key": null,
+   "g_recall_known": "2/44",
+   "f_bench_live": 40,
+   "cusip_unclassified": 0,
+   "cusip_sample_figi": {},
+   "kids_total": 14,
+   "kids_reported": {
+    "ultimate-children": 14,
+    "direct-children": 7
+   },
+   "kids_isin_queried": 14,
+   "g_own": 3,
+   "g_own_total": 3,
+   "g_kids": 3,
+   "g_total": 6,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "equity": 3,
+    "unknown": 1,
+    "bond": 2
+   },
+   "g_classified_by": {
+    "firds": 5
+   },
+   "g_debt": 2,
+   "g_debt_live": 2,
+   "g_debt_prefix": {
+    "CH": 2
+   },
+   "f_bond": 204,
+   "f_bond_live": 44,
+   "f_own_live": 0,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "XS": 42,
+    "CH": 2
+   },
+   "f_top_issuers": {
+    "Volvo Treasury Aktiebolag": 44
+   },
+   "union_live": 44,
+   "union_in_tv": 34,
+   "g_only_live": 0,
+   "f_only_live": 42,
+   "top_kids_by_isins": [
+    [
+     3,
+     "Volvo Treasury Aktiebolag"
+    ],
+    [
+     0,
+     "Volvo Lastvagnar Aktiebolag"
+    ],
+    [
+     0,
+     "Volvo Group Venture Capital AB"
+    ],
+    [
+     0,
+     "Volvo Group Insurance F\u00f6rs\u00e4kringsaktiebolag"
+    ]
+   ]
+  },
+  {
+   "sym": "SAN.MC",
+   "region": "Spain",
+   "eq_isin": "ES0113900J37",
+   "lei": "5493006QMFDDMYWIAM13",
+   "lei_method": "gleif_isin",
+   "lei_name": "BANCO SANTANDER S.A.",
+   "cockpit_n": 61,
+   "cockpit_key": "SAN",
+   "g_recall_known": "143/6002",
+   "f_bench_live": 381,
+   "cusip_unclassified": 5047,
+   "cusip_sample_figi": {
+    "not in OpenFIGI": 38
+   },
+   "kids_total": 214,
+   "kids_reported": {
+    "ultimate-children": 214,
+    "direct-children": 79
+   },
+   "kids_isin_queried": 120,
+   "g_own": 2000,
+   "g_own_total": 6169,
+   "g_kids": 3465,
+   "g_total": 5465,
+   "g_truncated_isins": 6674,
+   "g_class": {
+    "bond?": 5047,
+    "bond": 138,
+    "unknown": 54,
+    "equity?": 14,
+    "otherdebt": 22,
+    "equity": 1,
+    "struct": 168,
+    "abs": 21
+   },
+   "g_classified_by": {
+    "cusip_heur": 5061,
+    "firds": 342,
+    "tv": 80
+   },
+   "g_debt": 5185,
+   "g_debt_live": 135,
+   "g_debt_prefix": {
+    "US": 5114,
+    "ES": 40,
+    "CH": 10,
+    "NO": 8,
+    "PT": 7,
+    "FR": 3
+   },
+   "f_bond": 8693,
+   "f_bond_live": 6008,
+   "f_own_live": 433,
+   "f_struct_live": 527,
+   "f_abs_live": 171,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "XS": 5786,
+    "US": 92,
+    "ES": 67,
+    "CH": 21,
+    "PT": 15,
+    "AU": 10
+   },
+   "f_top_issuers": {
+    "SANTANDER INTERNATIONAL PRODUCTS PUBLIC LIMITED COMPANY": 5287,
+    "(parent)": 433,
+    "SANTANDER UK PLC": 87,
+    "SANTANDER UK GROUP HOLDINGS PLC": 31
+   },
+   "union_live": 6011,
+   "union_in_tv": 161,
+   "g_only_live": 3,
+   "f_only_live": 5875,
+   "top_kids_by_isins": [
+    [
+     2000,
+     "BANCO SANTANDER CHILE"
+    ],
+    [
+     927,
+     "SANTANDER UK PLC"
+    ],
+    [
+     177,
+     "SANTANDER INTERNATIONAL PRODUCTS PUBLIC LIMITED COMPANY"
+    ],
+    [
+     100,
+     "BANCO SANTANDER (BRASIL) S.A."
+    ]
+   ]
+  },
+  {
+   "sym": "7203.T",
+   "region": "Japan",
+   "eq_isin": "JP3633400001",
+   "lei": "5493006W3QUS5LMH6R84",
+   "lei_method": "gleif_isin",
+   "lei_name": "\u30c8\u30e8\u30bf\u81ea\u52d5\u8eca\u682a\u5f0f\u4f1a\u793e",
+   "cockpit_n": 61,
+   "cockpit_key": "TM",
+   "g_recall_known": "21/99",
+   "f_bench_live": 78,
+   "cusip_unclassified": 1772,
+   "cusip_sample_figi": {
+    "not in OpenFIGI": 23
+   },
+   "kids_total": 42,
+   "kids_reported": {
+    "ultimate-children": 42,
+    "direct-children": 11
+   },
+   "kids_isin_queried": 42,
+   "g_own": 22,
+   "g_own_total": 22,
+   "g_kids": 1790,
+   "g_total": 1812,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "bond": 37,
+    "equity": 2,
+    "bond?": 1772,
+    "abs": 1
+   },
+   "g_classified_by": {
+    "firds": 24,
+    "tv": 9,
+    "figi": 16,
+    "cusip_heur": 1772
+   },
+   "g_debt": 1809,
+   "g_debt_live": 21,
+   "g_debt_prefix": {
+    "US": 1784,
+    "JP": 11,
+    "CH": 7,
+    "PL": 4,
+    "PH": 2,
+    "IT": 1
+   },
+   "f_bond": 434,
+   "f_bond_live": 99,
+   "f_own_live": 16,
+   "f_struct_live": 0,
+   "f_abs_live": 3,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "XS": 65,
+    "JP": 10,
+    "AU": 9,
+    "US": 8,
+    "CH": 7
+   },
+   "f_top_issuers": {
+    "Toyota Motor Finance (Netherlands) B.V.": 41,
+    "TOYOTA FINANCE AUSTRALIA LIMITED": 37,
+    "(parent)": 16,
+    "\u30c8\u30e8\u30bf\u30d5\u30a1\u30a4\u30ca\u30f3\u30b9\u682a\u5f0f\u4f1a\u793e": 4
+   },
+   "union_live": 99,
+   "union_in_tv": 37,
+   "g_only_live": 0,
+   "f_only_live": 78,
+   "top_kids_by_isins": [
+    [
+     900,
+     "TOYOTA CREDIT DE PUERTO RICO CORP."
+    ],
+    [
+     871,
+     "TOYOTA FINANCE AUSTRALIA LIMITED"
+    ],
+    [
+     7,
+     "Toyota Motor Finance (Netherlands) B.V."
+    ],
+    [
+     4,
+     "TOYOTA LEASING POLSKA SP\u00d3\u0141KA Z OGRANICZON\u0104 ODPOWIEDZIALNO\u015aCI\u0104"
+    ]
+   ]
+  },
+  {
+   "sym": "6501.T",
+   "region": "Japan",
+   "eq_isin": "JP3788600009",
+   "lei": "549300T6IPOCDWLKC615",
+   "lei_method": "firds_isin",
+   "lei_name": "\u682a\u5f0f\u4f1a\u793e \u65e5\u7acb\u88fd\u4f5c\u6240",
+   "cockpit_n": null,
+   "cockpit_key": null,
+   "g_recall_known": "0/1",
+   "f_bench_live": 1,
+   "cusip_unclassified": 0,
+   "cusip_sample_figi": {},
+   "kids_total": 123,
+   "kids_reported": {
+    "ultimate-children": 123,
+    "direct-children": 35
+   },
+   "kids_isin_queried": 120,
+   "g_own": 1,
+   "g_own_total": 1,
+   "g_kids": 5,
+   "g_total": 6,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "equity": 2,
+    "unknown": 2,
+    "equity?": 2
+   },
+   "g_classified_by": {
+    "firds": 2,
+    "cusip_heur": 2
+   },
+   "g_debt": 0,
+   "g_debt_live": 0,
+   "g_debt_prefix": {},
+   "f_bond": 8,
+   "f_bond_live": 1,
+   "f_own_live": 1,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "JP": 1
+   },
+   "f_top_issuers": {
+    "(parent)": 1
+   },
+   "union_live": 1,
+   "union_in_tv": 0,
+   "g_only_live": 0,
+   "f_only_live": 1,
+   "top_kids_by_isins": [
+    [
+     1,
+     "Hitachi Energy Sweden AB"
+    ],
+    [
+     1,
+     "HITACHI RAIL STS USA, INC."
+    ],
+    [
+     1,
+     "HITACHI RAIL STS S.P.A."
+    ],
+    [
+     1,
+     "HITACHI ENERGY DRY TRANSFORMERS SWITZERLAND SA"
+    ]
+   ]
+  },
+  {
+   "sym": "9983.T",
+   "region": "Japan",
+   "eq_isin": "JP3802300008",
+   "lei": "353800ZCXKHDPY0N5218",
+   "lei_method": "firds_isin",
+   "lei_name": "\u682a\u5f0f\u4f1a\u793e\u30d5\u30a1\u30fc\u30b9\u30c8\u30ea\u30c6\u30a4\u30ea\u30f3\u30b0",
+   "cockpit_n": null,
+   "cockpit_key": null,
+   "g_recall_known": "0/2",
+   "f_bench_live": 2,
+   "cusip_unclassified": 0,
+   "cusip_sample_figi": {},
+   "kids_total": 7,
+   "kids_reported": {
+    "ultimate-children": 7,
+    "direct-children": 6
+   },
+   "kids_isin_queried": 7,
+   "g_own": 0,
+   "g_own_total": 0,
+   "g_kids": 0,
+   "g_total": 0,
+   "g_truncated_isins": 0,
+   "g_class": {},
+   "g_classified_by": {},
+   "g_debt": 0,
+   "g_debt_live": 0,
+   "g_debt_prefix": {},
+   "f_bond": 8,
+   "f_bond_live": 2,
+   "f_own_live": 2,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "JP": 2
+   },
+   "f_top_issuers": {
+    "(parent)": 2
+   },
+   "union_live": 2,
+   "union_in_tv": 0,
+   "g_only_live": 0,
+   "f_only_live": 2,
+   "top_kids_by_isins": [
+    [
+     0,
+     "\uc5d0\ud504\uc54c\uc5d8\ucf54\ub9ac\uc544 \uc8fc\uc2dd\ud68c\uc0ac"
+    ],
+    [
+     0,
+     "\u682a\u5f0f\u4f1a\u793e\u30ea\u30f3\u30af\u30fb\u30bb\u30aa\u30ea\u30fc\u30fb\u30b8\u30e3\u30d1\u30f3"
+    ],
+    [
+     0,
+     "\u682a\u5f0f\u4f1a\u793e\u30e6\u30cb\u30af\u30ed"
+    ],
+    [
+     0,
+     "\u682a\u5f0f\u4f1a\u793e\u30b8\u30fc\u30e6\u30fc"
+    ]
+   ]
+  },
+  {
+   "sym": "601857.SS",
+   "region": "China",
+   "eq_isin": "CNE1000007Q1",
+   "lei": "529900RPY4YG47TRSV05",
+   "lei_method": "gleif_name",
+   "lei_name": "PetroChina Company Limited",
+   "cockpit_n": null,
+   "cockpit_key": null,
+   "g_recall_known": "0/0",
+   "f_bench_live": 0,
+   "cusip_unclassified": 0,
+   "cusip_sample_figi": {},
+   "kids_total": 5,
+   "kids_reported": {
+    "ultimate-children": 5,
+    "direct-children": 3
+   },
+   "kids_isin_queried": 5,
+   "g_own": 1,
+   "g_own_total": 1,
+   "g_kids": 0,
+   "g_total": 1,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "equity": 1
+   },
+   "g_classified_by": {
+    "figi": 1
+   },
+   "g_debt": 0,
+   "g_debt_live": 0,
+   "g_debt_prefix": {},
+   "f_bond": 13,
+   "f_bond_live": 0,
+   "f_own_live": 0,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {},
+   "f_top_issuers": {},
+   "union_live": 0,
+   "union_in_tv": 0,
+   "g_only_live": 0,
+   "f_only_live": 0,
+   "top_kids_by_isins": [
+    [
+     0,
+     "PetroChina International (Netherlands) Company B.V."
+    ],
+    [
+     0,
+     "PetroChina International (Canada) Trading Ltd."
+    ],
+    [
+     0,
+     "PETROINEOS TRADING LIMITED"
+    ],
+    [
+     0,
+     "PETROCHINA INTERNATIONAL (LONDON) CO., LIMITED"
+    ]
+   ]
+  },
+  {
+   "sym": "600519.SS",
+   "region": "China",
+   "eq_isin": "CNE0000018R8",
+   "lei": null,
+   "lei_method": null,
+   "lei_name": null,
+   "cockpit_n": null,
+   "cockpit_key": null
+  },
+  {
+   "sym": "300750.SZ",
+   "region": "China",
+   "eq_isin": "CNE100003662",
+   "lei": "300300KINDY1K0E9I032",
+   "lei_method": "firds_isin",
+   "lei_name": "\u5b81\u5fb7\u65f6\u4ee3\u65b0\u80fd\u6e90\u79d1\u6280\u80a1\u4efd\u6709\u9650\u516c\u53f8",
+   "cockpit_n": null,
+   "cockpit_key": null,
+   "g_recall_known": "0/0",
+   "f_bench_live": 0,
+   "cusip_unclassified": 0,
+   "cusip_sample_figi": {},
+   "kids_total": 0,
+   "kids_reported": {
+    "ultimate-children": 0,
+    "direct-children": 0
+   },
+   "kids_isin_queried": 0,
+   "g_own": 0,
+   "g_own_total": 0,
+   "g_kids": 0,
+   "g_total": 0,
+   "g_truncated_isins": 0,
+   "g_class": {},
+   "g_classified_by": {},
+   "g_debt": 0,
+   "g_debt_live": 0,
+   "g_debt_prefix": {},
+   "f_bond": 0,
+   "f_bond_live": 0,
+   "f_own_live": 0,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {},
+   "f_top_issuers": {},
+   "union_live": 0,
+   "union_in_tv": 0,
+   "g_only_live": 0,
+   "f_only_live": 0,
+   "top_kids_by_isins": []
+  },
+  {
+   "sym": "1398.HK",
+   "region": "Hong Kong",
+   "eq_isin": "CNE1000003G1",
+   "lei": "5493002ERZU2K9PZDL40",
+   "lei_method": "firds_isin",
+   "lei_name": "\u4e2d\u56fd\u5de5\u5546\u94f6\u884c\u80a1\u4efd\u6709\u9650\u516c\u53f8",
+   "cockpit_n": 10,
+   "cockpit_key": "601398.SS",
+   "g_recall_known": "40/176",
+   "f_bench_live": 31,
+   "cusip_unclassified": 2971,
+   "cusip_sample_figi": {
+    "not in OpenFIGI": 39
+   },
+   "kids_total": 28,
+   "kids_reported": {
+    "ultimate-children": 28,
+    "direct-children": 21
+   },
+   "kids_isin_queried": 28,
+   "g_own": 1287,
+   "g_own_total": 1287,
+   "g_kids": 1749,
+   "g_total": 3036,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "bond?": 2971,
+    "otherdebt": 1,
+    "bond": 57,
+    "unknown": 5,
+    "equity": 1,
+    "struct": 1
+   },
+   "g_classified_by": {
+    "cusip_heur": 2971,
+    "firds": 60,
+    "tv": 1
+   },
+   "g_debt": 3028,
+   "g_debt_live": 40,
+   "g_debt_prefix": {
+    "US": 3028
+   },
+   "f_bond": 676,
+   "f_bond_live": 176,
+   "f_own_live": 28,
+   "f_struct_live": 3,
+   "f_abs_live": 92,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "XS": 125,
+    "US": 40,
+    "CN": 9,
+    "HK": 1,
+    "TH": 1
+   },
+   "f_top_issuers": {
+    "ICBC STANDARD BANK PLC": 145,
+    "(parent)": 28,
+    "INDUSTRIAL AND COMMERCIAL BANK OF CHINA (ASIA) LIMITED": 1,
+    "\u4e2d\u56fd\u5de5\u5546\u94f6\u884c\uff08\u6fb3\u95e8\uff09\u80a1\u4efd\u6709\u9650\u516c\u53f8": 1
+   },
+   "union_live": 176,
+   "union_in_tv": 11,
+   "g_only_live": 0,
+   "f_only_live": 136,
+   "top_kids_by_isins": [
+    [
+     1704,
+     "ICBC STANDARD BANK PLC"
+    ],
+    [
+     38,
+     "Industrial and Commercial Bank of China USA, National Association"
+    ],
+    [
+     6,
+     "ICBC TURKEY BANK ANON\u0130M \u015e\u0130RKET\u0130"
+    ],
+    [
+     1,
+     "INDUSTRIAL AND COMMERCIAL BANK OF CHINA (ASIA) LIMITED"
+    ]
+   ]
+  },
+  {
+   "sym": "0005.HK",
+   "region": "Hong Kong",
+   "eq_isin": "GB0005405286",
+   "lei": "MLU0ZO3ML4LN2LL2TL39",
+   "lei_method": "gleif_isin",
+   "lei_name": "HSBC HOLDINGS PLC",
+   "cockpit_n": 131,
+   "cockpit_key": "HSBA.L",
+   "g_recall_known": "144/245",
+   "f_bench_live": 34,
+   "cusip_unclassified": 5287,
+   "cusip_sample_figi": {
+    "not in OpenFIGI": 32
+   },
+   "kids_total": 463,
+   "kids_reported": {
+    "ultimate-children": 463,
+    "direct-children": 57
+   },
+   "kids_isin_queried": 120,
+   "g_own": 118,
+   "g_own_total": 118,
+   "g_kids": 5722,
+   "g_total": 5840,
+   "g_truncated_isins": 3771,
+   "g_class": {
+    "bond": 137,
+    "otherdebt": 3,
+    "bond?": 5287,
+    "equity": 3,
+    "unknown": 307,
+    "equity?": 103
+   },
+   "g_classified_by": {
+    "firds": 140,
+    "tv": 81,
+    "figi": 3,
+    "cusip_heur": 5390
+   },
+   "g_debt": 5424,
+   "g_debt_live": 134,
+   "g_debt_prefix": {
+    "US": 5412,
+    "AU": 10,
+    "CH": 2
+   },
+   "f_bond": 10288,
+   "f_bond_live": 200,
+   "f_own_live": 2,
+   "f_struct_live": 3516,
+   "f_abs_live": 7,
+   "f_complete": false,
+   "f_bond_prefix": {
+    "US": 166,
+    "XS": 19,
+    "FR": 5,
+    "AU": 4,
+    "MX": 2,
+    "CA": 1
+   },
+   "f_top_issuers": {
+    "HSBC BANK USA, NATIONAL ASSOCIATION": 138,
+    "HSBC USA INC.": 28,
+    "HONGKONG AND SHANGHAI BANKING CORPORATION LIMITED -THE-": 10,
+    "HSBC BANK PLC": 5
+   },
+   "union_live": 300,
+   "union_in_tv": 91,
+   "g_only_live": 100,
+   "f_only_live": 139,
+   "top_kids_by_isins": [
+    [
+     2000,
+     "HSBC FINANCE CORPORATION"
+    ],
+    [
+     2000,
+     "HSBC BANK USA, NATIONAL ASSOCIATION"
+    ],
+    [
+     1698,
+     "HSBC BANK PLC"
+    ],
+    [
+     19,
+     "HONGKONG AND SHANGHAI BANKING CORPORATION LIMITED -THE-"
+    ]
+   ]
+  },
+  {
+   "sym": "HDFCBANK.NS",
+   "region": "India",
+   "eq_isin": "INE040A01034",
+   "lei": "335800ZQ6I4E2JXENC50",
+   "lei_method": "gleif_name",
+   "lei_name": "HDFC BANK LIMITED",
+   "cockpit_n": null,
+   "cockpit_key": null,
+   "g_recall_known": "2/24",
+   "f_bench_live": 12,
+   "cusip_unclassified": 0,
+   "cusip_sample_figi": {},
+   "kids_total": 5,
+   "kids_reported": {
+    "ultimate-children": 5,
+    "direct-children": 4
+   },
+   "kids_isin_queried": 5,
+   "g_own": 5,
+   "g_own_total": 5,
+   "g_kids": 0,
+   "g_total": 5,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "bond": 2,
+    "equity": 2,
+    "equity?": 1
+   },
+   "g_classified_by": {
+    "firds": 4,
+    "cusip_heur": 1
+   },
+   "g_debt": 2,
+   "g_debt_live": 2,
+   "g_debt_prefix": {
+    "US": 2
+   },
+   "f_bond": 173,
+   "f_bond_live": 24,
+   "f_own_live": 13,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "IN": 16,
+    "US": 5,
+    "XS": 3
+   },
+   "f_top_issuers": {
+    "(parent)": 13,
+    "HDB FINANCIAL SERVICES LIMITED": 10,
+    "HDFC ERGO GENERAL INSURANCE COMPANY LIMITED": 1
+   },
+   "union_live": 24,
+   "union_in_tv": 4,
+   "g_only_live": 0,
+   "f_only_live": 22,
+   "top_kids_by_isins": [
+    [
+     0,
+     "HDFC SECURITIES LIMITED"
+    ],
+    [
+     0,
+     "HDFC ERGO GENERAL INSURANCE COMPANY LIMITED"
+    ],
+    [
+     0,
+     "HDFC ASSET MANAGEMENT COMPANY LIMITED"
+    ],
+    [
+     0,
+     "HDFC AMC INTERNATIONAL (IFSC) LIMITED"
+    ]
+   ]
+  },
+  {
+   "sym": "LT.NS",
+   "region": "India",
+   "eq_isin": "INE018A01030",
+   "lei": "3358003FR3JIC5FRXA90",
+   "lei_method": "gleif_name",
+   "lei_name": "LARSEN & TOUBRO LIMITED",
+   "cockpit_n": null,
+   "cockpit_key": null,
+   "g_recall_known": "0/10",
+   "f_bench_live": 0,
+   "cusip_unclassified": 0,
+   "cusip_sample_figi": {},
+   "kids_total": 20,
+   "kids_reported": {
+    "ultimate-children": 20,
+    "direct-children": 15
+   },
+   "kids_isin_queried": 20,
+   "g_own": 4,
+   "g_own_total": 4,
+   "g_kids": 1,
+   "g_total": 5,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "equity": 2,
+    "equity?": 3
+   },
+   "g_classified_by": {
+    "figi": 1,
+    "cusip_heur": 3,
+    "firds": 1
+   },
+   "g_debt": 0,
+   "g_debt_live": 0,
+   "g_debt_prefix": {},
+   "f_bond": 61,
+   "f_bond_live": 10,
+   "f_own_live": 0,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "IN": 10
+   },
+   "f_top_issuers": {
+    "L&T METRO RAIL (HYDERABAD) LIMITED": 5,
+    "L&T FINANCE LIMITED": 5
+   },
+   "union_live": 10,
+   "union_in_tv": 0,
+   "g_only_live": 0,
+   "f_only_live": 10,
+   "top_kids_by_isins": [
+    [
+     1,
+     "LTM LIMITED"
+    ],
+    [
+     0,
+     "Syncordis SA"
+    ],
+    [
+     0,
+     "NABHA POWER LIMITED"
+    ],
+    [
+     0,
+     "Larsen Toubro Arabia"
+    ]
+   ]
+  },
+  {
+   "sym": "2330.TW",
+   "region": "Taiwan",
+   "eq_isin": "TW0002330008",
+   "lei": "549300KB6NK5SBD14S87",
+   "lei_method": "firds_isin",
+   "lei_name": "\u53f0\u7063\u7a4d\u9ad4\u96fb\u8def\u88fd\u9020\u80a1\u4efd\u6709\u9650\u516c\u53f8",
+   "cockpit_n": 7,
+   "cockpit_key": "TSM",
+   "g_recall_known": "0/0",
+   "f_bench_live": 0,
+   "cusip_unclassified": 0,
+   "cusip_sample_figi": {},
+   "kids_total": 2,
+   "kids_reported": {
+    "ultimate-children": 2,
+    "direct-children": 2
+   },
+   "kids_isin_queried": 2,
+   "g_own": 2,
+   "g_own_total": 2,
+   "g_kids": 0,
+   "g_total": 2,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "equity": 1,
+    "equity?": 1
+   },
+   "g_classified_by": {
+    "firds": 1,
+    "cusip_heur": 1
+   },
+   "g_debt": 0,
+   "g_debt_live": 0,
+   "g_debt_prefix": {},
+   "f_bond": 16,
+   "f_bond_live": 0,
+   "f_own_live": 0,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {},
+   "f_top_issuers": {},
+   "union_live": 0,
+   "union_in_tv": 0,
+   "g_only_live": 0,
+   "f_only_live": 0,
+   "top_kids_by_isins": [
+    [
+     0,
+     "TSMC Partners, Ltd."
+    ],
+    [
+     0,
+     "Japan Advanced Semiconductor Manufacturing\u682a\u5f0f\u4f1a\u793e"
+    ]
+   ]
+  },
+  {
+   "sym": "005930.KS",
+   "region": "Korea",
+   "eq_isin": "KR7005930003",
+   "lei": "9884007ER46L6N7EI764",
+   "lei_method": "firds_isin",
+   "lei_name": "\uc0bc\uc131\uc804\uc790(\uc8fc)",
+   "cockpit_n": null,
+   "cockpit_key": null,
+   "g_recall_known": "2/2",
+   "f_bench_live": 0,
+   "cusip_unclassified": 0,
+   "cusip_sample_figi": {},
+   "kids_total": 22,
+   "kids_reported": {
+    "ultimate-children": 22,
+    "direct-children": 6
+   },
+   "kids_isin_queried": 22,
+   "g_own": 15,
+   "g_own_total": 15,
+   "g_kids": 1,
+   "g_total": 16,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "equity?": 9,
+    "bond": 4,
+    "equity": 3
+   },
+   "g_classified_by": {
+    "cusip_heur": 9,
+    "firds": 5,
+    "figi": 3
+   },
+   "g_debt": 4,
+   "g_debt_live": 2,
+   "g_debt_prefix": {
+    "US": 4
+   },
+   "f_bond": 3,
+   "f_bond_live": 2,
+   "f_own_live": 2,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "US": 2
+   },
+   "f_top_issuers": {
+    "(parent)": 2
+   },
+   "union_live": 2,
+   "union_in_tv": 0,
+   "g_only_live": 0,
+   "f_only_live": 0,
+   "top_kids_by_isins": [
+    [
+     1,
+     "HARMAN INTERNATIONAL INDUSTRIES, INCORPORATED"
+    ],
+    [
+     0,
+     "\uc0bc\uc131\ub514\uc2a4\ud50c\ub808\uc774(\uc8fc)"
+    ],
+    [
+     0,
+     "\u54c8\u66fc\uff08\u4e2d\u56fd\uff09\u79d1\u6280\u6709\u9650\u516c\u53f8"
+    ],
+    [
+     0,
+     "\u54c8\u66fc\uff08\u4e2d\u56fd\uff09\u6295\u8d44\u6709\u9650\u516c\u53f8"
+    ]
+   ]
+  },
+  {
+   "sym": "005380.KS",
+   "region": "Korea",
+   "eq_isin": "KR7005380001",
+   "lei": "9884004RQX8PRBXQ8S60",
+   "lei_method": "gleif_name",
+   "lei_name": "\ud604\ub300\uc790\ub3d9\ucc28 (\uc8fc)",
+   "cockpit_n": null,
+   "cockpit_key": null,
+   "g_recall_known": "101/188",
+   "f_bench_live": 155,
+   "cusip_unclassified": 3903,
+   "cusip_sample_figi": {
+    "not in OpenFIGI": 39
+   },
+   "kids_total": 15,
+   "kids_reported": {
+    "ultimate-children": 15,
+    "direct-children": 9
+   },
+   "kids_isin_queried": 15,
+   "g_own": 1,
+   "g_own_total": 1,
+   "g_kids": 4000,
+   "g_total": 4001,
+   "g_truncated_isins": 617,
+   "g_class": {
+    "equity": 1,
+    "bond?": 3903,
+    "bond": 96,
+    "unknown": 1
+   },
+   "g_classified_by": {
+    "firds": 95,
+    "cusip_heur": 3903,
+    "tv": 60
+   },
+   "g_debt": 3999,
+   "g_debt_live": 95,
+   "g_debt_prefix": {
+    "US": 3998,
+    "CH": 1
+   },
+   "f_bond": 880,
+   "f_bond_live": 188,
+   "f_own_live": 0,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "US": 132,
+    "KR": 34,
+    "CA": 12,
+    "XS": 7,
+    "CH": 3
+   },
+   "f_top_issuers": {
+    "HYUNDAI CAPITAL AMERICA": 126,
+    "\ud604\ub300\uce90\ud53c\ud0c8\uc8fc\uc2dd\ud68c\uc0ac": 34,
+    "\ud604\ub300\uce74\ub4dc\uc8fc\uc2dd\ud68c\uc0ac": 16,
+    "HYUNDAI CAPITAL CANADA INC.": 12
+   },
+   "union_live": 188,
+   "union_in_tv": 84,
+   "g_only_live": 0,
+   "f_only_live": 88,
+   "top_kids_by_isins": [
+    [
+     2000,
+     "\ud604\ub300\uce90\ud53c\ud0c8\uc8fc\uc2dd\ud68c\uc0ac"
+    ],
+    [
+     2000,
+     "HYUNDAI CAPITAL AMERICA"
+    ],
+    [
+     0,
+     "\ud604\ub300\uce74\ub4dc\uc8fc\uc2dd\ud68c\uc0ac"
+    ],
+    [
+     0,
+     "\ud604\ub300\ub85c\ud15c\uc8fc\uc2dd\ud68c\uc0ac"
+    ]
+   ]
+  },
+  {
+   "sym": "D05.SI",
+   "region": "Singapore",
+   "eq_isin": "SG1L01001701",
+   "lei": "5493007FKT78NKPM5V55",
+   "lei_method": "firds_isin",
+   "lei_name": "DBS GROUP HOLDINGS LTD",
+   "cockpit_n": 10,
+   "cockpit_key": "D05.SI",
+   "g_recall_known": "6/119",
+   "f_bench_live": 52,
+   "cusip_unclassified": 3993,
+   "cusip_sample_figi": {
+    "not in OpenFIGI": 39
+   },
+   "kids_total": 9,
+   "kids_reported": {
+    "ultimate-children": 9,
+    "direct-children": 2
+   },
+   "kids_isin_queried": 9,
+   "g_own": 2000,
+   "g_own_total": 4485,
+   "g_kids": 2000,
+   "g_total": 4000,
+   "g_truncated_isins": 4055,
+   "g_class": {
+    "bond?": 3993,
+    "bond": 6,
+    "equity?": 1
+   },
+   "g_classified_by": {
+    "cusip_heur": 3994,
+    "firds": 6,
+    "tv": 3
+   },
+   "g_debt": 3999,
+   "g_debt_live": 6,
+   "g_debt_prefix": {
+    "US": 3999
+   },
+   "f_bond": 14348,
+   "f_bond_live": 119,
+   "f_own_live": 28,
+   "f_struct_live": 0,
+   "f_abs_live": 23,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "XS": 89,
+    "US": 16,
+    "AU": 9,
+    "SG": 3,
+    "HK": 1,
+    "TW": 1
+   },
+   "f_top_issuers": {
+    "DBS BANK LTD.": 90,
+    "(parent)": 28,
+    "\u661f\u5c55(\u53f0\u7063)\u5546\u696d\u9280\u884c\u80a1\u4efd\u6709\u9650\u516c\u53f8": 1
+   },
+   "union_live": 119,
+   "union_in_tv": 11,
+   "g_only_live": 0,
+   "f_only_live": 113,
+   "top_kids_by_isins": [
+    [
+     2000,
+     "DBS BANK LTD."
+    ],
+    [
+     0,
+     "\u661f\u5c55\u94f6\u884c\uff08\u4e2d\u56fd\uff09\u6709\u9650\u516c\u53f8"
+    ],
+    [
+     0,
+     "\u661f\u5c55(\u53f0\u7063)\u5546\u696d\u9280\u884c\u80a1\u4efd\u6709\u9650\u516c\u53f8"
+    ],
+    [
+     0,
+     "PT DBS Vickers Sekuritas Indonesia"
+    ]
+   ]
+  },
+  {
+   "sym": "BHP.AX",
+   "region": "Australia",
+   "eq_isin": "AU000000BHP4",
+   "lei": "WZE1WSENV6JSZFK0JC28",
+   "lei_method": "gleif_isin",
+   "lei_name": "BHP GROUP LIMITED",
+   "cockpit_n": 13,
+   "cockpit_key": "BHP.AX",
+   "g_recall_known": "15/28",
+   "f_bench_live": 27,
+   "cusip_unclassified": 901,
+   "cusip_sample_figi": {
+    "not in OpenFIGI": 39
+   },
+   "kids_total": 13,
+   "kids_reported": {
+    "ultimate-children": 13,
+    "direct-children": 8
+   },
+   "kids_isin_queried": 13,
+   "g_own": 902,
+   "g_own_total": 902,
+   "g_kids": 16,
+   "g_total": 918,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "bond?": 901,
+    "equity": 2,
+    "bond": 15
+   },
+   "g_classified_by": {
+    "cusip_heur": 901,
+    "firds": 17,
+    "tv": 13
+   },
+   "g_debt": 916,
+   "g_debt_live": 15,
+   "g_debt_prefix": {
+    "US": 916
+   },
+   "f_bond": 44,
+   "f_bond_live": 28,
+   "f_own_live": 0,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "US": 19,
+    "XS": 9
+   },
+   "f_top_issuers": {
+    "BHP BILLITON FINANCE (USA) LIMITED": 17,
+    "BHP BILLITON FINANCE LIMITED": 9,
+    "WMC FINANCE (USA) LIMITED": 2
+   },
+   "union_live": 28,
+   "union_in_tv": 20,
+   "g_only_live": 0,
+   "f_only_live": 13,
+   "top_kids_by_isins": [
+    [
+     16,
+     "BHP BILLITON FINANCE (USA) LIMITED"
+    ],
+    [
+     0,
+     "WMC FINANCE (USA) LIMITED"
+    ],
+    [
+     0,
+     "MINERA SPENCE S.A."
+    ],
+    [
+     0,
+     "BHP WESTERN MINING RESOURCES INTERNATIONAL PTY LTD"
+    ]
+   ]
+  },
+  {
+   "sym": "CNQ.TO",
+   "region": "Canada",
+   "eq_isin": "CA1363851017",
+   "lei": "549300T15RIMIKZC5Q38",
+   "lei_method": "firds_isin",
+   "lei_name": "CANADIAN NATURAL RESOURCES LIMITED",
+   "cockpit_n": 10,
+   "cockpit_key": "CNQ",
+   "g_recall_known": "15/22",
+   "f_bench_live": 20,
+   "cusip_unclassified": 900,
+   "cusip_sample_figi": {
+    "not in OpenFIGI": 39
+   },
+   "kids_total": 1,
+   "kids_reported": {
+    "ultimate-children": 1,
+    "direct-children": 1
+   },
+   "kids_isin_queried": 1,
+   "g_own": 916,
+   "g_own_total": 916,
+   "g_kids": 0,
+   "g_total": 916,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "bond?": 900,
+    "bond": 15,
+    "equity?": 1
+   },
+   "g_classified_by": {
+    "cusip_heur": 901,
+    "firds": 15,
+    "tv": 13
+   },
+   "g_debt": 915,
+   "g_debt_live": 15,
+   "g_debt_prefix": {
+    "US": 915
+   },
+   "f_bond": 36,
+   "f_bond_live": 22,
+   "f_own_live": 22,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "US": 15,
+    "CA": 7
+   },
+   "f_top_issuers": {
+    "(parent)": 22
+   },
+   "union_live": 22,
+   "union_in_tv": 13,
+   "g_only_live": 0,
+   "f_only_live": 7,
+   "top_kids_by_isins": [
+    [
+     0,
+     "CNR INTERNATIONAL (U.K.) LIMITED"
+    ]
+   ]
+  },
+  {
+   "sym": "SHOP.TO",
+   "region": "Canada",
+   "eq_isin": "CA82509L1076",
+   "lei": "549300HGQ43STJLLP808",
+   "lei_method": "firds_isin",
+   "lei_name": "SHOPIFY INC.",
+   "cockpit_n": null,
+   "cockpit_key": null,
+   "g_recall_known": "0/0",
+   "f_bench_live": 0,
+   "cusip_unclassified": 0,
+   "cusip_sample_figi": {},
+   "kids_total": 1,
+   "kids_reported": {
+    "ultimate-children": 1,
+    "direct-children": 1
+   },
+   "kids_isin_queried": 1,
+   "g_own": 0,
+   "g_own_total": 0,
+   "g_kids": 0,
+   "g_total": 0,
+   "g_truncated_isins": 0,
+   "g_class": {},
+   "g_classified_by": {},
+   "g_debt": 0,
+   "g_debt_live": 0,
+   "g_debt_prefix": {},
+   "f_bond": 1,
+   "f_bond_live": 0,
+   "f_own_live": 0,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {},
+   "f_top_issuers": {},
+   "union_live": 0,
+   "union_in_tv": 0,
+   "g_only_live": 0,
+   "f_only_live": 0,
+   "top_kids_by_isins": [
+    [
+     0,
+     "SHOPIFY COMMERCE SINGAPORE PTE. LTD."
+    ]
+   ]
+  },
+  {
+   "sym": "CZR",
+   "region": "United States",
+   "eq_isin": "US12769G1004",
+   "lei": "549300FA4CTCW903Y781",
+   "lei_method": "gleif_isin",
+   "lei_name": "CAESARS ENTERTAINMENT, INC.",
+   "cockpit_n": 2,
+   "cockpit_key": "CZR",
+   "g_recall_known": "6/10",
+   "f_bench_live": 10,
+   "cusip_unclassified": 0,
+   "cusip_sample_figi": {},
+   "kids_total": 0,
+   "kids_reported": {
+    "ultimate-children": 0,
+    "direct-children": 0
+   },
+   "kids_isin_queried": 0,
+   "g_own": 13,
+   "g_own_total": 13,
+   "g_kids": 0,
+   "g_total": 13,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "bond": 10,
+    "equity?": 2,
+    "equity": 1
+   },
+   "g_classified_by": {
+    "firds": 9,
+    "cusip_heur": 2,
+    "figi": 2
+   },
+   "g_debt": 10,
+   "g_debt_live": 6,
+   "g_debt_prefix": {
+    "US": 10
+   },
+   "f_bond": 12,
+   "f_bond_live": 10,
+   "f_own_live": 10,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "US": 10
+   },
+   "f_top_issuers": {
+    "(parent)": 10
+   },
+   "union_live": 10,
+   "union_in_tv": 3,
+   "g_only_live": 0,
+   "f_only_live": 4,
+   "top_kids_by_isins": []
+  },
+  {
+   "sym": "LUMN",
+   "region": "United States",
+   "eq_isin": "US5502411037",
+   "lei": "8M3THTGWLTYZVE6BBY25",
+   "lei_method": "gleif_isin",
+   "lei_name": "LUMEN TECHNOLOGIES, INC.",
+   "cockpit_n": null,
+   "cockpit_key": null,
+   "g_recall_known": "19/25",
+   "f_bench_live": 18,
+   "cusip_unclassified": 12,
+   "cusip_sample_figi": {
+    "not in OpenFIGI": 12
+   },
+   "kids_total": 1,
+   "kids_reported": {
+    "ultimate-children": 1,
+    "direct-children": 0
+   },
+   "kids_isin_queried": 1,
+   "g_own": 37,
+   "g_own_total": 37,
+   "g_kids": 13,
+   "g_total": 50,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "bond": 37,
+    "bond?": 12,
+    "equity": 1
+   },
+   "g_classified_by": {
+    "firds": 19,
+    "tv": 7,
+    "cusip_heur": 12,
+    "figi": 18
+   },
+   "g_debt": 49,
+   "g_debt_live": 19,
+   "g_debt_prefix": {
+    "US": 49
+   },
+   "f_bond": 35,
+   "f_bond_live": 24,
+   "f_own_live": 17,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "US": 24
+   },
+   "f_top_issuers": {
+    "(parent)": 17,
+    "QWEST CORPORATION": 7
+   },
+   "union_live": 25,
+   "union_in_tv": 9,
+   "g_only_live": 1,
+   "f_only_live": 6,
+   "top_kids_by_isins": [
+    [
+     13,
+     "QWEST CORPORATION"
+    ]
+   ]
+  },
+  {
+   "sym": "TKA.DE",
+   "region": "Germany",
+   "eq_isin": "DE0007500001",
+   "lei": "549300UDG16DOYUPR330",
+   "lei_method": "gleif_isin",
+   "lei_name": "thyssenkrupp AG",
+   "cockpit_n": null,
+   "cockpit_key": null,
+   "g_recall_known": "0/0",
+   "f_bench_live": 0,
+   "cusip_unclassified": 0,
+   "cusip_sample_figi": {},
+   "kids_total": 71,
+   "kids_reported": {
+    "ultimate-children": 71,
+    "direct-children": 60
+   },
+   "kids_isin_queried": 71,
+   "g_own": 9,
+   "g_own_total": 9,
+   "g_kids": 5,
+   "g_total": 14,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "equity": 4,
+    "unknown": 10
+   },
+   "g_classified_by": {
+    "firds": 4
+   },
+   "g_debt": 0,
+   "g_debt_live": 0,
+   "g_debt_prefix": {},
+   "f_bond": 10,
+   "f_bond_live": 0,
+   "f_own_live": 0,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {},
+   "f_top_issuers": {},
+   "union_live": 0,
+   "union_in_tv": 0,
+   "g_only_live": 0,
+   "f_only_live": 0,
+   "top_kids_by_isins": [
+    [
+     1,
+     "tk accelis Group AG & Co. KGaA"
+    ],
+    [
+     1,
+     "thyssenkrupp nucera AG & Co. KGaA"
+    ],
+    [
+     1,
+     "ThyssenKrupp Steel Europe AG"
+    ],
+    [
+     1,
+     "RIAS A/S"
+    ]
+   ]
+  },
+  {
+   "sym": "RNO.PA",
+   "region": "France",
+   "eq_isin": "FR0000131906",
+   "lei": "969500F7JLTX36OUI695",
+   "lei_method": "gleif_isin",
+   "lei_name": "RENAULT",
+   "cockpit_n": 5,
+   "cockpit_key": "RNO.PA",
+   "g_recall_known": "34/37",
+   "f_bench_live": 35,
+   "cusip_unclassified": 0,
+   "cusip_sample_figi": {},
+   "kids_total": 41,
+   "kids_reported": {
+    "ultimate-children": 41,
+    "direct-children": 3
+   },
+   "kids_isin_queried": 41,
+   "g_own": 51,
+   "g_own_total": 51,
+   "g_kids": 71,
+   "g_total": 122,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "equity": 2,
+    "unknown": 77,
+    "bond": 36,
+    "abs": 5,
+    "equity?": 2
+   },
+   "g_classified_by": {
+    "firds": 43,
+    "tv": 29,
+    "cusip_heur": 2
+   },
+   "g_debt": 36,
+   "g_debt_live": 34,
+   "g_debt_prefix": {
+    "FR": 34,
+    "CH": 2
+   },
+   "f_bond": 173,
+   "f_bond_live": 37,
+   "f_own_live": 7,
+   "f_struct_live": 0,
+   "f_abs_live": 7,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "FR": 35,
+    "CH": 2
+   },
+   "f_top_issuers": {
+    "RCI BANQUE": 29,
+    "(parent)": 7,
+    "DIAC": 1
+   },
+   "union_live": 37,
+   "union_in_tv": 29,
+   "g_only_live": 0,
+   "f_only_live": 3,
+   "top_kids_by_isins": [
+    [
+     52,
+     "RCI BANQUE"
+    ],
+    [
+     4,
+     "RCI LEASING POLSKA SP\u00d3\u0141KA Z OGRANICZON\u0104 ODPOWIEDZIALNO\u015aCI\u0104"
+    ],
+    [
+     4,
+     "CARS ALLIANCE UK 2015 LIMITED"
+    ],
+    [
+     3,
+     "RENAULT SAS"
+    ]
+   ]
+  },
+  {
+   "sym": "4005.T",
+   "region": "Japan",
+   "eq_isin": "JP3401400001",
+   "lei": "353800RSAU9BD8U4DM91",
+   "lei_method": "gleif_isin",
+   "lei_name": "\u4f4f\u53cb\u5316\u5b66\u682a\u5f0f\u4f1a\u793e",
+   "cockpit_n": null,
+   "cockpit_key": null,
+   "g_recall_known": "7/7",
+   "f_bench_live": 5,
+   "cusip_unclassified": 0,
+   "cusip_sample_figi": {},
+   "kids_total": 6,
+   "kids_reported": {
+    "ultimate-children": 6,
+    "direct-children": 5
+   },
+   "kids_isin_queried": 6,
+   "g_own": 18,
+   "g_own_total": 18,
+   "g_kids": 4,
+   "g_total": 22,
+   "g_truncated_isins": 0,
+   "g_class": {
+    "bond": 19,
+    "equity": 3
+   },
+   "g_classified_by": {
+    "figi": 12,
+    "firds": 10
+   },
+   "g_debt": 19,
+   "g_debt_live": 7,
+   "g_debt_prefix": {
+    "JP": 19
+   },
+   "f_bond": 20,
+   "f_bond_live": 7,
+   "f_own_live": 7,
+   "f_struct_live": 0,
+   "f_abs_live": 0,
+   "f_complete": true,
+   "f_bond_prefix": {
+    "JP": 7
+   },
+   "f_top_issuers": {
+    "(parent)": 7
+   },
+   "union_live": 7,
+   "union_in_tv": 0,
+   "g_only_live": 0,
+   "f_only_live": 0,
+   "top_kids_by_isins": [
+    [
+     4,
+     "\u4f4f\u53cb\u30d5\u30a1\u30fc\u30de\u682a\u5f0f\u4f1a\u793e"
+    ],
+    [
+     0,
+     "\u4f4f\u5316\u30ab\u30e9\u30fc\u682a\u5f0f\u4f1a\u793e"
+    ],
+    [
+     0,
+     "Sumitomo Biorational Company LLC"
+    ],
+    [
+     0,
+     "SUMITOMO CHEMICAL INDIA LIMITED"
+    ]
+   ]
+  }
+ ]
+}

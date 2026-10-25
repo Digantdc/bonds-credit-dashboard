@@ -122,18 +122,72 @@ def bucket_fill(v, fill=None):
 
 
 # ----------------------------------------------------------------- fetch
+# Collapsed-pull guard (2026-10-24). From the 10-23 run TradingView answered every anonymous bond/scan request with at most
+# 10 rows (any range; offsets >= 10 come back empty), so the build published 60 bonds instead of ~22,000 while every health
+# check read GREEN. A pull below PULL_MIN_FRAC of the scanner's own totalCount, or of the last good raw, is not saved: the
+# build falls back to the last good raw, and state/pull_degraded.json carries a WARN (run_status `warn`, the run log's tail
+# that `cockpit brief` grades, daily_data_check) until a full pull clears it.
+PULL_MIN_FRAC = 0.8
+DEGRADED_FLAG = C.STATE / "pull_degraded.json"
+
+
+def pull_shortfall(n, total, ref):
+    """Why a pull of n rows is not usable, or None when it is: below PULL_MIN_FRAC of the scanner's totalCount or of the
+    last good raw's bond count (ref)."""
+    if total and n < PULL_MIN_FRAC * total:
+        return f"{n} of {total} FINRA rows"
+    if ref and n < PULL_MIN_FRAC * ref:
+        return f"{n} FINRA rows vs {ref} in the last good raw"
+    return None
+
+
+def last_good_raw(raw_dir=None):
+    """(path, raw) of the newest raw pull holding at least PULL_MIN_FRAC of the largest bond count on disk, so a collapsed
+    pull that did get written is never what an --offline rebuild reads; (None, None) when data/raw has none. One raw is
+    parsed at a time (each is ~30 MB)."""
+    counts = {}
+    for p in sorted((raw_dir or C.RAW).glob("finra_*.json")):
+        try:
+            counts[p] = len(json.load(open(p)).get("bonds") or [])
+        except (OSError, ValueError) as e:
+            print(f"WARN unreadable raw {p.name}: {e}")
+    if not counts:
+        return None, None
+    top = max(counts.values())
+    path = max(p for p, n in counts.items() if n >= PULL_MIN_FRAC * top)
+    return path, json.load(open(path))
+
+
+def degraded_flag():
+    try:
+        return json.load(open(DEGRADED_FLAG))
+    except (OSError, ValueError):
+        return None
+
+
 def fetch(offline):
     C.RAW.mkdir(parents=True, exist_ok=True)
     if offline:
-        raws = sorted(C.RAW.glob("finra_*.json"))
-        if not raws:
+        path, raw = last_good_raw()
+        if raw is None:
             sys.exit("no raw pull in data/raw - run once without --offline")
-        raw = json.load(open(raws[-1]))
-        print(f"offline: {raws[-1].name} ({len(raw['bonds'])} bonds)")
+        print(f"offline: {path.name} ({len(raw['bonds'])} bonds)")
         return raw
     t0 = time.time()
     bonds, total = TV.fetch_bonds("FINRA")
     print(f"FINRA bonds: {len(bonds)}/{total} in {time.time() - t0:.1f}s")
+    good_path, good = last_good_raw()
+    why = pull_shortfall(len(bonds), total, len(good["bonds"]) if good else 0)
+    if why:
+        if good is None:
+            sys.exit(f"ERROR FINRA pull collapsed ({why}) and data/raw holds no good pull to fall back on")
+        msg = (f"FINRA pull collapsed ({why}; TradingView scanner cap or outage), not saved; "
+               f"built from the last good raw {good_path.name}")
+        print(f"WARN {msg}")
+        json.dump({"since": NOW.date().isoformat(), "warn": msg, "fallback_raw": good_path.name,
+                   "rows": len(bonds), "total": total}, open(DEGRADED_FLAG, "w"), indent=1)
+        return good
+    DEGRADED_FLAG.unlink(missing_ok=True)
     prefixes = sorted({m.group(1) for b in bonds for m in [re.match(r"^([A-Z]+)", b["name"] or "")] if m})
     t0 = time.time()
     stocks = TV.fetch_stocks(prefixes)
@@ -156,6 +210,9 @@ def fetch(offline):
         curves = TV.fetch_curves(CURVE_NAMES)
         fx = TV.fetch_fx()
         print(f"eu: {len(eu)} bonds, {len(eu_stocks)}/{len(syms)} stocks quoted, {len(curves)} curve points, fx {sorted(fx)} in {time.time() - t0:.0f}s")
+        eu_ref = len(good.get("eu_bonds") or []) if good else 0
+        if pull_shortfall(len(eu), 0, eu_ref):        # same scanner endpoint as FINRA; flagged, not replaced
+            print(f"WARN european bonds collapsed: {len(eu)} vs {eu_ref} in the last good raw")
     except Exception as e:
         print(f"WARN european bonds skipped: {e}")
     raw = {"pulled": NOW.isoformat(), "bonds": bonds, "stocks": stocks, "treasury": tre, "etfs": etfs,
@@ -685,15 +742,27 @@ def build_issuers(bonds, stocks, quotes, maps, table, as_of, eu_stocks=None):
             b["fam"] = key
         split = [b for b in priced if b["px_rates"] is not None]      # the rates-vs-credit price split, same scope as px_w
         dv01_usd = sum((b["out"] or 0) * b["dv01"] / 100 for b in bs if b["dv01"] is not None)
+        # funding: what the stack costs today (coupon bill), when it falls due (rolling 12-month buckets, five years out)
+        # and what rolling the next three years over at today's yield adds. Bonds only, face in USD, same scope as "out".
+        ytw_w = wavg((b["ytw"], b["out"]) for b in spreads)
+        cpn_bs = [b for b in bs if b["coupon"] is not None and b["out"]]
+        due = [sum(b["out"] or 0 for b in bs if b["years"] is not None and k <= b["years"] < k + 1) for k in range(5)]
+        refi_up = (sum((ytw_w - b["coupon"]) / 100 * b["out"] for b in cpn_bs if b["years"] is not None and 0 <= b["years"] < 3)
+                   if ytw_w is not None else None)
         row = {
             "t": key, "name": name, "kind": kind, "n": len(bs), "n_corp": len(corp), "n_gs": len(spreads),
             "subs": [{"name": n_, "out": o} for n_, o in subs[:8]], "n_subs": len(subs),
             "out": out_total,
             "px_w": wavg((b["price"], b["out"]) for b in priced),
             "px_min": minb["price"] if minb else None, "px_min_bond": minb["desc"] if minb else None,
-            "ytw_w": wavg((b["ytw"], b["out"]) for b in spreads),
+            "ytw_w": ytw_w,
             "gs_w": wavg((b["gs"], b["out"]) for b in spreads),
-            "gs_5y": near(5, 2.5), "gs_10y": near(10, 4),
+            "gs_2y": near(2, 1), "gs_5y": near(5, 2.5), "gs_10y": near(10, 4), "gs_30y": near(30, 10),
+            "cpn_w": round(wavg((b["coupon"], b["out"]) for b in cpn_bs), 3) if cpn_bs else None,
+            "cpn_usd": int(round(sum(b["coupon"] / 100 * b["out"] for b in cpn_bs))) if cpn_bs else None,
+            "due_1y": int(round(due[0])), "due_3y": int(round(sum(due[:3]))),
+            "due_5": [int(round(x / 1e6)) for x in due],               # USD millions per rolling year: 0-1y, 1-2y ... 4-5y
+            "refi_up": int(round(refi_up)) if refi_up is not None else None,
             "gs_max": maxs["gs"] if maxs else None, "gs_max_bond": maxs["desc"] if maxs else None,
             "dur_w": wavg((b["dur"], b["out"]) for b in spreads),
             "mac_w": wavg((b["mac"], b["out"]) for b in spreads), "cvx_w": wavg((b["cvx"], b["out"]) for b in spreads),
@@ -916,7 +985,8 @@ def export_cockpit(issuers, as_of):
     symbol for the Markets tab's Bonds face, and a (market, sector) leaderboard in the cockpit's own taxonomy."""
     fields = ["t", "mkt", "n", "out", "official_l", "implied_l", "gap", "gs_w", "gs_10y", "ytw_w", "px_w", "px_min", "chg_v",
               "n_dist", "out_dist", "down_90", "up_90", "junk_dist", "split", "n_actions",
-              "dur_w", "mac_w", "dts_w", "cvx_w", "dv01_usd", "px_rates_w", "px_credit_w"]
+              "dur_w", "mac_w", "dts_w", "cvx_w", "dv01_usd", "px_rates_w", "px_credit_w",
+              "gs_2y", "gs_5y", "gs_30y", "cpn_w", "cpn_usd", "due_1y", "due_3y", "due_5", "refi_up"]
     best = {}
     for i in issuers:
         ck = i.get("ck")
@@ -1257,11 +1327,16 @@ def main():
     status = {"generated": NOW.isoformat(timespec="seconds"), "as_of": as_of, "bonds": len(bonds),
               "issuers": len(issuers), "actions": len(actions), "history_rows": n_hist,
               "secs": round(time.time() - t0, 1)}
+    flag = degraded_flag()
+    if flag:
+        status.update(warn=flag["warn"], fallback_raw=flag["fallback_raw"], degraded_since=flag["since"])
     json.dump(status, open(C.WEBDATA / "run_status.json", "w"), indent=1)
     json.dump(status, open(C.STATE / "checkpoint.json", "w"), indent=1)
     print(f"as_of {as_of}: {len(bonds)} bonds, {len(issuers)} issuers, {len(actions)} S&P actions, "
           f"{len(home['boards'][0]['rows'])} market-vs-agency names, {status['secs']}s")
     print("VERDICT:", home["verdict"])
+    if flag:
+        print(f"WARN degraded since {flag['since']}: {flag['warn']}")
 
 
 if __name__ == "__main__":

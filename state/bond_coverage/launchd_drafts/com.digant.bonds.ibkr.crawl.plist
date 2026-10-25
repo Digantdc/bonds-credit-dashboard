@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Lane S2 (bond coverage). Weekly IBKR bond-universe crawl, Saturday 12:30 SGT (not 12:00: the IB Gateway
+     auto-restarted daily at 12:00 SGT on 2026-10-15 and the crawl refuses +/-20 min around it), hard stop 18:00.
+     Giant-shelf guard + Gateway guard + pid lock live in pipeline/ibkr_bonds.py / ibkr_bonds_job.sh.
+     Output is staged (data/bond_sources_staged/ibkr.json); bond_promote.py gates it into data/bond_sources/.
+     After edits: launchctl bootout gui/$(id -u)/com.digant.bonds.ibkr.crawl, then bootstrap. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.digant.bonds.ibkr.crawl</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/digant/Trading View/bonds-dashboard/pipeline/ibkr_bonds_job.sh</string>
+    <string>crawl</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>STOP_AT</key><string>18:00</string>
+    <key>TZ</key><string>Asia/Singapore</string>
+  </dict>
+  <key>WorkingDirectory</key>
+  <string>/Users/digant/Trading View/bonds-dashboard</string>
+  <key>StartCalendarInterval</key>
+  <dict><key>Weekday</key><integer>6</integer><key>Hour</key><integer>12</integer><key>Minute</key><integer>30</integer></dict>
+  <key>StandardOutPath</key>
+  <string>/Users/digant/Trading View/bonds-dashboard/logs/launchd_ibkr_bonds_crawl.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/digant/Trading View/bonds-dashboard/logs/launchd_ibkr_bonds_crawl.log</string>
+</dict>
+</plist>

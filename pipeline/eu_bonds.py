@@ -36,9 +36,13 @@ EU_REGIONS = {"UK": "United Kingdom", "Germany": "Germany", "France": "France", 
 # fetch_eu_bonds), so an issuer that already joins a European name keeps it.
 EXT_REGIONS = {"Japan": "Japan", "China": "China", "Hong Kong": "Hong Kong", "Australia": "Australia", "Canada": "Canada",
                "Korea": "South Korea", "India": "India", "Singapore": "Singapore", "Taiwan": "Taiwan"}
+# 2026-10-14: US-domiciled issuers too, matched LAST (match_rows). Bonds TradingView lists only on these venues - USD
+# converts with no FINRA print (CoreWeave's two sit on FWB alone) and the EUR/GBP Eurobonds of Apple, Coca-Cola,
+# Booking - never reached the cockpit, so a US issuer with no FINRA bonds showed an empty Company-view Bonds tab.
 US_REGIONS = {"United States": "United States"}
 ALL_REGIONS = {**EU_REGIONS, **EXT_REGIONS, **US_REGIONS}
 COCKPIT = Path(__file__).resolve().parent.parent.parent / "sp500-dashboard"
+ISSUER_MAP = Path(__file__).resolve().parent.parent / "data" / "issuer_map.json"   # pipeline/stock_map.py's cache
 # legal-form / boilerplate words dropped from both names. 2026-09-23: "corporation", "company", "incorporated", "pte"
 # added (Westpac Banking Corp. vs "Westpac Banking Corporation" used to disagree by one word and fail).
 LEGAL = set("""ag se nv sa plc ltd limited inc corp co gmbh kgaa spa ab publ asa oyj oy bv sarl llc lp holding holdings group
@@ -249,12 +253,24 @@ def select_rows(rows, finra_isins):
     return best
 
 
+def load_issuer_links():
+    """bond issuer name -> listed stock tv symbol: pipeline/stock_map.py's cache of each TradingView bond page's
+    primary symbol (exact, so "Verizon Communications, Inc." reaches the cockpit's "Verizon" with no name rule)"""
+    try:
+        m = json.load(open(ISSUER_MAP))
+    except Exception:
+        return {}
+    return {k: v["sym"] for k, v in m.items() if v and v.get("type") == "stock" and v.get("sym")}
+
+
 def match_rows(best, log=print):
     """[scanner rows] of the ISINs whose issuer joins a cockpit company: the 12 European markets first (the original
-    rules), then the alias table and the strict rules against the nine other markets."""
-    uni_eu, uni_x = load_universe(EU_REGIONS), load_universe(EXT_REGIONS)
-    ix_eu, ix_x = make_index(uni_eu), make_index(uni_x)
-    st_x = universe_stats(uni_x)
+    rules), then the alias table and the strict rules against the nine other markets, then (US-domiciled issuers
+    only) TradingView's own issuer -> stock link and the strict rules against the US market."""
+    uni_eu, uni_x, uni_us = load_universe(EU_REGIONS), load_universe(EXT_REGIONS), load_universe(US_REGIONS)
+    ix_eu, ix_x, ix_us = make_index(uni_eu), make_index(uni_x), make_index(uni_us)
+    st_x, st_us = universe_stats(uni_x), universe_stats(uni_us)
+    us_by_tv, links = {c["tv"]: c for c in uni_us}, load_issuer_links()
     cache, matched = {}, []
     for isin, (_, r) in best.items():
         iss = r.get("bond_issuer") or ""
@@ -263,6 +279,11 @@ def match_rows(best, log=print):
             if not c:
                 c, why = match_strict(iss, r.get("country"), uni_x, ix_x, st_x, EXT_REGIONS)
                 c = None if why else c
+            if not c and r.get("country") == "United States":
+                c = us_by_tv.get(links.get(iss))
+                if not c:
+                    c, why = match_strict(iss, r.get("country"), uni_us, ix_us, st_us, US_REGIONS)
+                    c = None if why else c
             cache[iss] = c
         c = cache[iss]
         if not c:
@@ -273,9 +294,11 @@ def match_rows(best, log=print):
     n_iss = len({r["bond_issuer"] for r in matched})
     n_co = len({r["_stock_tv"] for r in matched})
     ext = [r for r in matched if r["_region"] in EXT_REGIONS]
+    us = [r for r in matched if r["_region"] in US_REGIONS]
     log(f"eu bonds: {len(best)} distinct ISINs, {len(matched)} bonds of {n_iss} issuers matched to {n_co} cockpit companies "
-        f"(universe {len(uni_eu)} European + {len(uni_x)} other names); {len(ext)} bonds / "
-        f"{len({r['_stock_tv'] for r in ext})} companies on the nine non-European markets")
+        f"(universe {len(uni_eu)} European + {len(uni_x)} other + {len(uni_us)} US names); {len(ext)} bonds / "
+        f"{len({r['_stock_tv'] for r in ext})} companies on the nine non-European markets; {len(us)} bonds / "
+        f"{len({r['_stock_tv'] for r in us})} US companies")
     return matched
 
 

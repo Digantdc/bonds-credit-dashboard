@@ -29,3 +29,11 @@ data/bond_master.json
 data/raw_quarantine/
 state/bond_coverage/snapshots/
 state/snapshots/
+# Bond-coverage working caches (thousands of per-issuer crawl files, multi-MB probe caches): keep the .md reports and
+# small state/QA files, not the caches.
+state/bond_coverage/ibkr_crawl/
+state/bond_coverage/apac_cache/
+state/bond_coverage/*_cache.json
+state/bond_coverage/live_baseline.json
+state/bond_coverage/company_bonds.*.json
+state/bond_coverage/*.log

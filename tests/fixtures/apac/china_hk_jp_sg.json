@@ -1,0 +1,266 @@
+{
+ "china": {
+  "sse_cb": [
+   {
+    "FACE_RATE": "0.1",
+    "BOND_CODE": "113710",
+    "PAY_TYPE": "按年付息",
+    "ONLINE_END_DATE_CVS": "-",
+    "BOND_ABBR": "四方转债",
+    "FACE_VALUE": "100",
+    "PLEDGE_CODE": "-",
+    "END_DATE": "20320902",
+    "PLEDGE_ABBR": "-",
+    "ISSUE_PRICE": "100",
+    "TERM_YEAR": "6.00",
+    "LISTING_DATE_CVS": "2026-09-23",
+    "INTEREST_TYPE": "固定利息",
+    "NUM": "1",
+    "BOND_FULL": "2026年四方科技集团股份有限公司向不特定对象发行可转换公司债券",
+    "START_DATE": "20260903",
+    "ISSUE_OWNER": "四方科技集团股份有限公司",
+    "MAIN_DEALER": "-",
+    "TERM_DAY": "2190",
+    "ONLINE_END_DATE": "-",
+    "IS_NOT_DB": "否",
+    "ISSUE_VALUE_HM": "10.2340",
+    "ISSUE_VALUE": "1023395000",
+    "TRADE_DATE": "20261013",
+    "END_DATE_CVS": "2032-09-02",
+    "ONLINE_START_DATE": "20260903",
+    "CREDIT_LEVEL": "AA",
+    "SECURITY_ABBR_FULL": "四方转债",
+    "ONLINE_START_DATE_CVS": "2026-09-03",
+    "LISTING_DATE": "20260923"
+   },
+   {
+    "FACE_RATE": "0.1",
+    "BOND_CODE": "118076",
+    "PAY_TYPE": "按年付息",
+    "ONLINE_END_DATE_CVS": "-",
+    "BOND_ABBR": "先锋转债",
+    "FACE_VALUE": "100",
+    "PLEDGE_CODE": "-",
+    "END_DATE": "20320805",
+    "PLEDGE_ABBR": "-",
+    "ISSUE_PRICE": "100",
+    "TERM_YEAR": "6.00",
+    "LISTING_DATE_CVS": "2026-08-26",
+    "INTEREST_TYPE": "固定利息",
+    "NUM": "2",
+    "BOND_FULL": "2026年江苏先锋精密科技股份有限公司向不特定对象发行可转换公司债券",
+    "START_DATE": "20260806",
+    "ISSUE_OWNER": "江苏先锋精密科技股份有限公司",
+    "MAIN_DEALER": "-",
+    "TERM_DAY": "2190",
+    "ONLINE_END_DATE": "-",
+    "IS_NOT_DB": "否",
+    "ISSUE_VALUE_HM": "7.5000",
+    "ISSUE_VALUE": "750000000",
+    "TRADE_DATE": "20261013",
+    "END_DATE_CVS": "2032-08-05",
+    "ONLINE_START_DATE": "20260806",
+    "CREDIT_LEVEL": "AA",
+    "SECURITY_ABBR_FULL": "先锋转债",
+    "ONLINE_START_DATE_CVS": "2026-08-06",
+    "LISTING_DATE": "20260826"
+   }
+  ],
+  "sse_corp": [
+   {
+    "FACE_RATE": "1.73",
+    "BOND_CODE": "246160",
+    "PAY_TYPE": "按年付息",
+    "ONLINE_END_DATE_CVS": "2026-10-12",
+    "BOND_ABBR": "26中泰06",
+    "FACE_VALUE": "100",
+    "PLEDGE_CODE": "-",
+    "END_DATE": "20311012",
+    "PLEDGE_ABBR": "-",
+    "ISSUE_PRICE": "100",
+    "TERM_YEAR": "5.00",
+    "LISTING_DATE_CVS": "2026-10-15",
+    "INTEREST_TYPE": "固定利息",
+    "NUM": "1",
+    "BOND_FULL": "中泰证券股份有限公司2026年面向专业投资者公开发行公司债券（第六期）",
+    "START_DATE": "20261012",
+    "ISSUE_OWNER": "中泰证券股份有限公司",
+    "MAIN_DEALER": "中信建投证券股份有限公司",
+    "TERM_DAY": "1825",
+    "ONLINE_END_DATE": "20261012",
+    "IS_NOT_DB": "否",
+    "ISSUE_VALUE_HM": "30.0000",
+    "ISSUE_VALUE": "3000000000",
+    "TRADE_DATE": "20261013",
+    "END_DATE_CVS": "2031-10-12",
+    "ONLINE_START_DATE": "20261009",
+    "CREDIT_LEVEL": "AAA",
+    "SECURITY_ABBR_FULL": "26中泰06",
+    "ONLINE_START_DATE_CVS": "2026-10-09",
+    "LISTING_DATE": "20261015"
+   },
+   {
+    "FACE_RATE": "1.63",
+    "BOND_CODE": "246115",
+    "PAY_TYPE": "按年付息",
+    "ONLINE_END_DATE_CVS": "2026-09-22",
+    "BOND_ABBR": "26港口Y3",
+    "FACE_VALUE": "100",
+    "PLEDGE_CODE": "-",
+    "END_DATE": "20280922",
+    "PLEDGE_ABBR": "-",
+    "ISSUE_PRICE": "100",
+    "TERM_YEAR": "2.00",
+    "LISTING_DATE_CVS": "2026-10-13",
+    "INTEREST_TYPE": "固定利息",
+    "NUM": "2",
+    "BOND_FULL": "福建省港口集团有限责任公司2026年面向专业投资者公开发行可续期公司债券（第三期）",
+    "START_DATE": "20260922",
+    "ISSUE_OWNER": "福建省港口集团有限责任公司",
+    "MAIN_DEALER": "国泰海通证券股份有限公司",
+    "TERM_DAY": "730",
+    "ONLINE_END_DATE": "20260922",
+    "IS_NOT_DB": "否",
+    "ISSUE_VALUE_HM": "8.0000",
+    "ISSUE_VALUE": "800000000",
+    "TRADE_DATE": "20261013",
+    "END_DATE_CVS": "2028-09-22",
+    "ONLINE_START_DATE": "20260921",
+    "CREDIT_LEVEL": "无",
+    "SECURITY_ABBR_FULL": "26港口可续期债Y3",
+    "ONLINE_START_DATE_CVS": "2026-09-21",
+    "LISTING_DATE": "20261013"
+   }
+  ],
+  "szse_gsz": [
+   {
+    "zqdm": "<a href='https://www.szse.cn/market/trend/index.html?code=525027' target='_blank'><u>525027</u></a>",
+    "zqjc": "26澄港01",
+    "ssrq": "2026-10-14",
+    "fxlyy": "8",
+    "qxrq": "2026-09-29",
+    "dqrq": "2031-09-29",
+    "pmll": "1.81",
+    "jyfs": "匹配成交 协商成交 点击成交 <br>询价成交 竞买成交",
+    "dbjs": "是"
+   },
+   {
+    "zqdm": "<a href='https://www.szse.cn/market/trend/index.html?code=525014' target='_blank'><u>525014</u></a>",
+    "zqjc": "26华资01",
+    "ssrq": "2026-10-09",
+    "fxlyy": "17",
+    "qxrq": "2026-09-18",
+    "dqrq": "2029-09-18",
+    "pmll": "1.68",
+    "jyfs": "匹配成交 协商成交 点击成交 <br>询价成交 竞买成交",
+    "dbjs": "是"
+   },
+   {
+    "zqdm": "<a href='https://www.szse.cn/market/trend/index.html?code=525025' target='_blank'><u>525025</u></a>",
+    "zqjc": "26甘能K2",
+    "ssrq": "2026-10-09",
+    "fxlyy": "7",
+    "qxrq": "2026-09-22",
+    "dqrq": "2031-09-22",
+    "pmll": "1.93",
+    "jyfs": "匹配成交 协商成交 点击成交 <br>询价成交 竞买成交",
+    "dbjs": "是"
+   }
+  ],
+  "szse_1277": [
+   {
+    "sys_key": "<a href='http://www.szse.cn/market/trend/index.html?code=123071'><u>123071</u></a>",
+    "kzjcurl": "天能转债&nbsp;<a href='javascript:void(0);' a-back=1  a-param='/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1277_detail&TABKEY=tab1&%SOURCEURL%&DM=123071&date=2026-10-14'><img src ='http://res.szse.cn/modules/report/images/xxzl.gif'></a>",
+    "ssrq": "2020-11-25",
+    "fxlnew": "700.00",
+    "kzjg": "6.68",
+    "kzsl": "692.94",
+    "kzbl": "98.99",
+    "kzzzrq": "2026-10-20"
+   }
+  ],
+  "szse_1277_detail": {
+   "123071": {
+    "kzdm": "123071",
+    "kzjc": "天能转债",
+    "ssrq": "2020-11-25",
+    "fxl": "7,000,000",
+    "kzsl": "6,933,677",
+    "kzbl": "99.05",
+    "kzqsrq": "2021-04-27",
+    "kzzzrq": "2026-10-20",
+    "kzzqdm": "300569",
+    "kzjg": "6.68",
+    "jgsxrq": "2026-10-12"
+   }
+  },
+  "sse_company_sample": [
+   {
+    "A_STOCK_CODE": "600000",
+    "FULL_NAME": "上海浦东发展银行股份有限公司",
+    "COMPANY_ABBR": "浦发银行"
+   },
+   {
+    "A_STOCK_CODE": "600004",
+    "FULL_NAME": "广州白云国际机场股份有限公司",
+    "COMPANY_ABBR": "白云机场"
+   }
+  ]
+ },
+ "hongkong": {
+  "stocklist": [
+   {
+    "sym": "1687",
+    "fl": false,
+    "amt": "100.00",
+    "type": "Professional",
+    "co": "7.50000",
+    "ric": "1687.HK",
+    "amt_ccy": "USD",
+    "ma": "28 Oct 2027",
+    "amt_u": "M",
+    "ccy": "USD",
+    "nm": "PRC B2710"
+   },
+   {
+    "sym": "2527",
+    "fl": false,
+    "amt": "53.29",
+    "type": "Professional",
+    "co": "5.87500",
+    "ric": "2527.HK",
+    "amt_ccy": "USD",
+    "ma": "03 Aug 2035",
+    "amt_u": "M",
+    "ccy": "USD",
+    "nm": "PTT N3508"
+   }
+  ],
+  "quotes": {
+   "2527": {
+    "amt_os": "53,297,000",
+    "ric": "2527.HK",
+    "product_subtype": "Professional",
+    "ccy": "USD",
+    "incorpin": "Thailand",
+    "coupon": "5.875",
+    "expiry_date": "3 Aug 2035",
+    "issuer_name": "PTT Public Co. Ltd.",
+    "floating_flag": false,
+    "nm": "PTT Public Co. Ltd. 5.875% Notes 2035",
+    "nm_s": "PTT N3508",
+    "sym": "2527",
+    "amt_ccy": "USD",
+    "isin": "USY71548AX22"
+   }
+  }
+ },
+ "japan_html": "<table><tr class=\"a-center\">\r\n                    <th>Listing Date</th>\r\n                    <th>Issuer Name</th>\r\n                    <th>Issue Name</th>\r\n                    <th>Issue Code</th>\r\n                    <th>ISIN  Code</th>\r\n                    <th>TDnet Code<sup>1</sup></th>\r\n                    <th>Details</th>\r\n                </tr><tr>\r\n                    <td class=\"a-center a-middle\">Aug. 25, 2026</td>\r\n                    <td class=\"a-left a-middle\">Japan International Cooperation Agency</td>\r\n                    <td class=\"a-left a-middle\">Japan International Cooperation Agency JPY 10,200,000,000 1.787 per cent FILP Agency Bonds #88</td>\r\n                    <td class=\"a-center a-middle\">41081273</td>\r\n                    <td  class=\"a-center a-middle\">JP329350AS88</td>\r\n                    <td class=\"a-center a-middle\">10617</td>\r\n                    <td class=\"a-left a-middle\">\r\n    <a href=\"https://www.jasdec.com/description/sb/sbmei.html?meigaraSeishikiMeishou=&amp;isinCode=JP329350AS88&amp;haraikomibiFrom=&amp;haraikomibiTo=&amp;shoukanbiFrom=&amp;shoukanbiTo=&amp;boshuuKubun=&amp;tuuka=&amp;riTsukiWaribikiKubun=&amp;teijiShoukanUmuFlag=&amp;optionUmu=&amp;kikouKanyoHoushiki=&amp;hakkouShiharaiDairinin=&amp;shasaiKanrishaTou=&amp;s=true#anc-notes\" class=\"link-window\" rel=\"external\">Japan Securities Depository Center, Inc. (only Japanese) <img src=\"/english/common/images/icon/tvdivq000000016t-img/icon-block.png\" alt=\"icon_block\" title=\"icon_block\" width=\"19\" height=\"12\" class=\"a-middle\" /></a>\r\n  </td>\r\n                </tr><tr>\r\n                    <td class=\"a-center a-middle\">Mar. 17, 2017</td>\r\n                    <td class=\"a-left a-middle\">Japan Exchange Group, Inc.</td>\r\n                    <td class=\"a-left a-middle\">First series of unsecured straight bonds of Japan Exchange Group, Inc.　(with inter-bond pari passu clause and for professional investors only)</td>\r\n                    <td class=\"a-center a-middle\">00370799</td>\r\n                    <td  class=\"a-center a-middle\">JP318320AHF7</td>\r\n                    <td class=\"a-center a-middle\">-*2</td>\r\n                    <td class=\"a-left a-middle\">\r\n    <a href=\"https://www.jasdec.com/description/sb/sbmei.html?meigaraSeishikiMeishou=&amp;isinCode=JP318320AHF7&amp;haraikomibiFrom=&amp;haraikomibiTo=&amp;shoukanbiFrom=&amp;shoukanbiTo=&amp;boshuuKubun=&amp;tuuka=&amp;riTsukiWaribikiKubun=&amp;teijiShoukanUmuFlag=&amp;optionUmu=&amp;kikouKanyoHoushiki=&amp;hakkouShiharaiDairinin=&amp;shasaiKanrishaTou=&amp;s=true\" class=\"link-window\" rel=\"external\">Japan Securities Depository Center, Inc. (only Japanese) <img src=\"/english/common/images/icon/tvdivq000000016t-img/icon-block.png\" alt=\"icon_block\" title=\"icon_block\" width=\"19\" height=\"12\" class=\"a-middle\" /></a>\r\n  </td>\r\n                </tr></table>",
+ "singapore_names": [
+  "FPTrea 4.49%270916XB#",
+  "FirstSponsor4.85%PCCS#",
+  "Sunpower cb7%300403",
+  "Astrea7A1 4.125%320527#",
+  "Temasek 1.8% 261124XB#"
+ ]
+}

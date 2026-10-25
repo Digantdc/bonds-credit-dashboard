@@ -1,0 +1,7 @@
+{
+ "since": "2026-10-23",
+ "warn": "FINRA pull collapsed (10 of 14225 FINRA rows; TradingView scanner cap or outage), not saved; built from the last good raw finra_2026-10-21.json",
+ "fallback_raw": "finra_2026-10-21.json",
+ "rows": 10,
+ "total": 14225
+}

@@ -1,0 +1,13 @@
+{
+ "_doc": "Hand fixes for pipeline/firds_bonds.py resolve: Cockpit symbol -> issuer LEI (20 chars), or null to block a wrong automatic match. Applied after the GLEIF ISIN map / FIRDS equity record / GLEIF name steps. Example residue: Chinese A-shares whose LEI carries only a Chinese legal name (Kweichow Moutai).",
+ "map": {
+  "WES": null,
+  "1205.HK": null,
+  "0133.HK": null,
+  "6785.T": null,
+  "0934.HK": null,
+  "BBBY": null
+ },
+ "_blocked_2026-10-15": "WES -> Anadarko Petroleum LEI (Occidental's notes), 1205.HK CITIC Resources -> China CITIC Bank International LEI: wrong FIRDS equity-record LEIs",
+ "_blocked_2026-10-15_B5": "0133.HK China Merchants China Direct Investments, 6785.T Suzuki Co. (electronics), 0934.HK Sinopec Kantons and BBBY (today's Bed Bath & Beyond, ex-Beyond Inc.) -> the LEIs of China Merchants Bank / Suzuki Motor / China Petrochemical Corp (Sinopec Group) / the bankrupt old Bed Bath & Beyond (20230930-DK-Butterfly-1): wrong automatic matches"
+}
