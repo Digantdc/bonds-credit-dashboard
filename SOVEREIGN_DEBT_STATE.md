@@ -146,3 +146,5 @@ Main session: integrate (run_all.sh stage, index.html, app.js anchored lines), b
   Claude scratch + user caches only (35 GB free after). The two 2026-09-30 ohlcv.parquet.bak_* copies in the cockpit's data/ (1.5 GB)
   remain a no-loss deletion candidate; the not-fit ranker's walk-forward matrices (3.2 GB) and the EDGAR submissions zip (1.5 GB) are
   rebuildable but untouched.
+- 2026-10-26 08:05 SGT: owner asked whether Rev %GDP is tax only → it is IMF FM general government revenue, all sources. Tip, Int %rev
+  tip and the How-to-read note now say so (commit d1fbcc5, sovereign.js v=6, deployed --strict rc 0, live).
