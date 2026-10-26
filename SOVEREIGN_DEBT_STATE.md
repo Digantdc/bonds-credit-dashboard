@@ -148,3 +148,16 @@ Main session: integrate (run_all.sh stage, index.html, app.js anchored lines), b
   rebuildable but untouched.
 - 2026-10-26 08:05 SGT: owner asked whether Rev %GDP is tax only → it is IMF FM general government revenue, all sources. Tip, Int %rev
   tip and the How-to-read note now say so (commit d1fbcc5, sovereign.js v=6, deployed --strict rc 0, live).
+- 2026-10-26 09:00 SGT: owner (Who owns whom): "currently it shows change over 12M only, also show 3y/5y/10y/15y/20y … find the best period
+  to add and implement it". Assessment → 12m · 3y · 5y · 10y · 20y, 15y dropped (no new regime between 10 and 20; TIC's full-coverage
+  SLT Table 3 only starts 2011-12, so 15y would be mostly empty while 20y comes from the mfhhis01 major-holders file). Over long
+  horizons $ growth mirrors the growth of the debt stock (US debt ≈ 4½× 2006), so a Δ chip ($ % | share pp) switches every horizon
+  column to the change in the holding's share of the issuer's debt; hovers give then → now, yearly rate, share. Built by lane SOV_D
+  (state/LANE_SOV_D.md; pipeline/sovereign/bilateral.py: hist[h] = [period, $bn(, share)] on edges and list rows, meta.horizons,
+  coverage.horizon_periods/horizon_pairs; history pulls cached 30 days: PIP 2005-2022, IDS horizon years, FiscalData pre-2012 debt;
+  5 new tests + 3 fixtures, 52 pass) and the UI in the main session (hzCols/hzCell/dmChips in web/sovereign.js v=7; share mode blanks
+  pairs whose all-securities share exceeds the government debt — LUX/HKG/LBR). Verified at 1440×900: JPN→USA 20y +71% in $ yet
+  share 7.3% → 2.7% (−4.7 pp); CHN→USA 10y −50%; Cayman no 20y (not listed separately in 2006). Coverage: TIC 60/60/60/40/24 pairs,
+  PIP 993/970/980/961/912, IDS 240/234/234/213/203. Committed a4b4439 + pushed.
+  09:25 SGT: deployed with deploy_public.sh --strict (rc 0); live /bonds/ serves sovereign.js v=7 and the horizon data (JPN→USA 20y
+  = [2006-08, 623.5, 7.32]); no private files in the public build.
