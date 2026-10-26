@@ -3,7 +3,8 @@
 Fixtures (tests/fixtures/sovereign/): TIC tables in all three layouts (legacy fixed-width mfh.txt, history file
 mfhhis01 excerpt incl. a pre-2012 series-break block, current slt_table5, SLT Table 3 excerpt), a small Eurostat
 gov_10dd_ggd JSON-stat response, BoJ flow-of-funds, IMF PIP + GFS_SFCP SDMX, World Bank QPSD + IDS pages, and
-FiscalData / SOMA rows around end-Aug 2025 and end-Aug 2026.
+FiscalData / SOMA rows around end-Aug 2025 and end-Aug 2026.  Who-owns-whom horizons (lane SOV_D): a 2006 block of
+mfhhis01, a PIP 2015/2020/2022 excerpt and an IDS history-years page.
 """
 import json
 import os
@@ -218,6 +219,15 @@ class TestBilateral(unittest.TestCase):
         self.assertIn("IRO", by)
         self.assertNotIn("Grand Total", by)
         self.assertAlmostEqual(prev[("CHN", "USA", "treasuries")], 699.7, delta=0.1)
+        # horizons: Table 3 first (Belgium 451.09, not the history file's 451.1), the history file for 2006-08
+        his = read("tic_mfhhis01_excerpt.txt") + "\n" + read("tic_mfhhis01_2006_excerpt.txt")
+        by = {e["holder"]: e for e in bilateral.tic_edges(read("tic_slt_table3_excerpt.txt"), his)[0]}
+        self.assertEqual(by["BEL"]["hist"]["12m"], ["2025-08", 451.09])
+        self.assertEqual(by["JPN"]["hist"]["20y"], ["2006-08", 623.5])
+        self.assertEqual(by["CHN"]["hist"]["20y"], ["2006-08", 386.5])
+        self.assertNotIn("3y", by["JPN"]["hist"])                              # in neither file: key omitted
+        self.assertNotIn("20y", by["GBR"]["hist"])                             # not listed in the 2006 excerpt
+        self.assertNotIn("20y", edges[0]["hist"])                              # no history file -> no 20y
 
     def test_pip_edges(self):
         edges, prev, year = bilateral.pip_edges([read("holders_pip.xml")], MAPS)
@@ -227,6 +237,14 @@ class TestBilateral(unittest.TestCase):
         self.assertNotIn(("JPN", "JPN"), by)
         self.assertFalse(any(e["issuer"] == "G001" for e in edges))             # world aggregate dropped
         self.assertIn(("JPN", "USA", "debt_securities_all_issuers"), prev)
+        self.assertEqual(by[("JPN", "ITA")]["hist"], {"12m": ["2024-12", 49.83]})
+        edges, _, year = bilateral.pip_edges([read("holders_pip.xml")], MAPS, [read("holders_pip_hist.xml")])
+        self.assertEqual(year, "2025")                                          # history never moves the year
+        by = {(e["holder"], e["issuer"]): e for e in edges}
+        self.assertEqual(by[("JPN", "ITA")]["hist"]["3y"], ["2022-12", 51.47])
+        self.assertEqual(by[("JPN", "ITA")]["hist"]["5y"], ["2020-12", 82.59])
+        self.assertEqual(by[("JPN", "ITA")]["hist"]["10y"], ["2015-12", 49.61])
+        self.assertNotIn("5y", by[("JPN", "USA")]["hist"])                      # 2020 not in the excerpt
 
     def test_ids_edges_and_lists(self):
         edges, prev, year = bilateral.ids_edges([read("holders_ids.json", "json")], MAPS)
@@ -238,6 +256,87 @@ class TestBilateral(unittest.TestCase):
         hof, hby = bilateral.top_lists(edges, prev, MAPS["name"])
         self.assertEqual(hof["IND"][0]["holder"], "JPN")
         self.assertLessEqual(len(hof["IND"]), bilateral.TOP)
+        self.assertIsNone(hof["IND"][0]["share_pct"])                           # no debt source given
+        edges, _, _ = bilateral.ids_edges([read("holders_ids.json", "json")], MAPS, [read("holders_ids_hist.json", "json")])
+        by = {(e["holder"], e["issuer"]): e for e in edges}
+        self.assertEqual(by[("CHN", "PAK")]["hist"]["5y"], ["2019-12", 20.32])
+        self.assertEqual(by[("CHN", "PAK")]["hist"]["12m"], ["2023-12", 22.62])
+        self.assertEqual(by[("JPN", "IND")]["hist"]["10y"], ["2014-12", 13.7])
+        self.assertNotIn("3y", by[("JPN", "IND")]["hist"])
+
+
+PENNY3 = [{"record_date": "2006-08-31", "tot_pub_debt_out_amt": "8515033652079.62"},
+          {"record_date": "2025-08-29", "tot_pub_debt_out_amt": "37274265917907.03"},
+          {"record_date": "2026-08-31", "tot_pub_debt_out_amt": "40175641071634.14"}]
+DEBT_ITA = {"ITA": {"series": {"debt_usd_bn": {"2025": 3200.0, "2024": 3050.0, "2020": 2900.0}}}}
+
+
+class TestBilateralHorizons(unittest.TestCase):
+    def test_ids_hist_years(self):
+        self.assertEqual(bilateral.IDS_HIST_YEARS, "YR2004;YR2005;YR2014;YR2015;YR2019;YR2020;YR2021;YR2022")
+        self.assertIn("startPeriod=2005&endPeriod=2022", bilateral.PIP_HOLDERS_HIST_URL)
+        self.assertTrue(bilateral.PIP_HOLDERS_URL.endswith("?startPeriod=2023"))   # daily pull unchanged
+
+    def test_pair_needs_every_part(self):
+        ids, prev, _ = bilateral.ids_edges([read("holders_ids.json", "json")], MAPS, [read("holders_ids_hist.json", "json")])
+        pip = {"holder": "JPN", "issuer": "IND", "usd_bn": 10.0, "period": "2025-12", "source": "imf_pip",
+               "instrument": "debt_securities_all_issuers", "hist": {"12m": ["2024-12", 8.0], "3y": ["2022-12", 6.0]}}
+        hof, _ = bilateral.top_lists(ids + [pip], prev, MAPS["name"])
+        row = next(r for r in hof["IND"] if r["holder"] == "JPN")
+        # loans have 12m (2023) / 5y / 10y, securities 12m / 3y: only 12m is in both; amounts added, latest period
+        self.assertEqual(list(row["hist"]), ["12m"])
+        self.assertEqual(row["hist"]["12m"][:2], ["2024-12", 32.22])
+        self.assertEqual(row["instruments"], ["debt_securities_all_issuers", "loans_bilateral"])
+        rus = next(r for r in hof["IND"] if r["holder"] == "RUS")                 # single part: its own horizons
+        self.assertEqual(rus["hist"]["5y"][:2], ["2019-12", 1.71])
+
+    def test_share_usa(self):
+        debt = bilateral.IssuerDebt(PENNY3)
+        self.assertAlmostEqual(debt.at("USA", "2025-08"), 37274.27, places=1)   # 31 Aug is a Sunday -> 29 Aug
+        self.assertIsNone(debt.at("USA", "2016-08"))                             # no value within 7 days
+        his = read("tic_mfhhis01_excerpt.txt") + "\n" + read("tic_mfhhis01_2006_excerpt.txt")
+        edges, prev, _ = bilateral.tic_edges(read("tic_slt_table3_excerpt.txt"), his)
+        hof, hby = bilateral.top_lists(edges, prev, MAPS["name"], debt.at)
+        jp = next(r for r in hof["USA"] if r["holder"] == "JPN")
+        self.assertAlmostEqual(jp["share_pct"], 1068.28 / 40175.64 * 100, places=2)   # ~2.66
+        self.assertAlmostEqual(jp["hist"]["12m"][2], 1183.9 / 37274.27 * 100, places=2)
+        self.assertAlmostEqual(jp["hist"]["20y"][2], 623.5 / 8515.03 * 100, places=2)  # ~7.3
+        self.assertEqual(hby["JPN"][0]["share_pct"], jp["share_pct"])
+
+    def test_share_non_us(self):
+        edges, prev, _ = bilateral.pip_edges([read("holders_pip.xml")], MAPS, [read("holders_pip_hist.xml")])
+        debt = bilateral.IssuerDebt(None, DEBT_ITA)
+        hof, _ = bilateral.top_lists(edges, prev, MAPS["name"], debt.at)
+        jp = next(r for r in hof["ITA"] if r["holder"] == "JPN")
+        self.assertAlmostEqual(jp["share_pct"], 58.61 / 3200 * 100, places=2)
+        self.assertAlmostEqual(jp["hist"]["12m"][2], 49.83 / 3050 * 100, places=2)
+        self.assertAlmostEqual(jp["hist"]["5y"][2], 82.59 / 2900 * 100, places=2)
+        self.assertIsNone(jp["hist"]["3y"][2])                                   # 2022 debt missing -> null share
+        self.assertEqual(jp["hist"]["3y"][:2], ["2022-12", 51.47])
+
+    def test_build_meta_and_missing_history(self):
+        his = read("tic_mfhhis01_excerpt.txt") + "\n" + read("tic_mfhhis01_2006_excerpt.txt")
+        got = {"tic3": read("tic_slt_table3_excerpt.txt"), "tichis": his, "penny": {"data": PENNY3},
+               "pip_holders": read("holders_pip.xml"), "pip_holders_hist": read("holders_pip_hist.xml"),
+               "ids_debtors": read("holders_ids.json", "json"), "ids_debtors_hist": [read("holders_ids_hist.json", "json")]}
+        obj = bilateral.build(got, {}, MAPS, DEBT_ITA)
+        m = obj["meta"]
+        self.assertEqual(m["horizons"], {"12m": 1, "3y": 3, "5y": 5, "10y": 10, "20y": 20})
+        hp = m["coverage"]["horizon_periods"]
+        self.assertEqual(hp["tic"], {"12m": "2025-08", "3y": "2023-08", "5y": "2021-08", "10y": "2016-08",
+                                     "20y": "2006-08"})
+        self.assertEqual(hp["pip"]["10y"], "2015-12")
+        self.assertEqual(hp["ids"]["5y"], "2019-12")
+        self.assertTrue(all("hist" in e for e in obj["edges"]))
+        self.assertTrue(any("IDS 20y (2004-12): no pair has a value" in n for n in m["notes"]))
+        jp = next(r for r in obj["holders_of"]["USA"] if r["holder"] == "JPN")
+        self.assertAlmostEqual(jp["share_pct"], 2.66, places=2)
+        # history sources missing: the build still succeeds, those horizons just drop (and notes say so)
+        bare = bilateral.build({"tic3": got["tic3"], "pip_holders": got["pip_holders"]}, {"pip_holders_hist": "x"}, MAPS)
+        self.assertTrue(bare["edges"])
+        self.assertTrue(any(n.startswith("source failed: pip_holders_hist") for n in bare["meta"]["notes"]))
+        self.assertTrue(any("PIP 3y (2022-12): no pair has a value" in n for n in bare["meta"]["notes"]))
+        self.assertFalse(any("20y" in e["hist"] for e in bare["edges"]))
 
 
 if __name__ == "__main__":

@@ -206,7 +206,7 @@ const scoreTip = r => r.score == null ? "No score: fewer than one input." :
 
 /* ---------------------------------------------------------------- state */
 const S = {
-  scope: LS.get("sov-scope") || "core", bucket: "all", real: LS.get("sov-real") === "1", ribbon: LS.get("sov-ribbon") || "all",
+  scope: LS.get("sov-scope") || "core", bucket: "all", real: LS.get("sov-real") === "1", ribbon: LS.get("sov-ribbon") || "all", dmode: LS.get("sov-dmode") || "pct",
   lastPage: null, lastC: null,
 };
 const curPage = () => { const p = hp().get("p"); return PIDS.includes(p) ? p : PIDS.includes(LS.get("sov-page")) ? LS.get("sov-page") : "overview"; };
@@ -858,6 +858,40 @@ function pairs(edges) {
   }
   return [...m.values()];
 }
+/* ---------------------------------------------------------------- change horizons (who owns whom)
+   bilateral.json rows carry hist[h] = [period, usd_bn, share_pct|null] for h in meta.horizons (12m · 3y · 5y · 10y · 20y, years back);
+   the Δ chip reads them as % of the dollars held (dmode "pct") or as the change in the share of the issuer's debt, pp ("share"). */
+const HZ_DEF = { "12m": 1, "3y": 3, "5y": 5, "10y": 10, "20y": 20 };
+const hzList = () => Object.entries(D.bilateral?.meta?.horizons || HZ_DEF);
+const hzThen = (x, k) => (x.hist && Array.isArray(x.hist[k]) && fin(x.hist[k][1]) && x.hist[k][1] > 0 ? x.hist[k] : null);
+function hzVal(x, k, shareNow) {
+  const t = hzThen(x, k);
+  const shareOk = v => fin(v) && v <= 100;                                                  // all-securities ÷ government debt can exceed 100% (Luxembourg, Hong Kong): no share there
+  if (S.dmode === "share") { const s1 = shareNow(x); return t && shareOk(t[2]) && shareOk(s1) ? s1 - t[2] : null; }
+  if (t) return (x.usd_bn / t[1] - 1) * 100;
+  return k === "12m" ? (x.d12m_pct ?? x.t?.d12m_pct ?? null) : null;              // 12m without hist: the pipeline's own figure
+}
+function hzCell(x, k, yrs, shareNow) {
+  const v = hzVal(x, k, shareNow), t = hzThen(x, k);
+  if (!fin(v)) return NA;
+  const bits = [];
+  if (t) {
+    const pct = (x.usd_bn / t[1] - 1) * 100, s1 = shareNow(x);
+    bits.push(`${t[0]}: ${usd(t[1])} → ${x.period || "now"}: ${usd(x.usd_bn)}`, `${sg(pct, 1)}% (${sg((Math.pow(x.usd_bn / t[1], 1 / yrs) - 1) * 100, 1)}% a year)`);
+    if (fin(t[2]) && fin(s1) && t[2] <= 100 && s1 <= 100) bits.push(`share of the issuer's debt ${pc(t[2], 1)} → ${pc(s1, 1)} (${sg(s1 - t[2], 1)} pp)`);
+  } else bits.push("12-month change, % of dollars held");
+  return `<span title="${esc(bits.join(" · "))}">${sg(v, 1)}${S.dmode === "share" ? " pp" : "%"}</span>`;
+}
+function hzCols(shareNow) {
+  const per = D.bilateral?.meta?.coverage?.horizon_periods || {};
+  return hzList().map(([k, yrs]) => ({
+    k: "hz_" + k, h: `${k} Δ`, f: x => hzCell(x, k, yrs, shareNow), s: x => hzVal(x, k, shareNow),
+    tip: `Change over ${yrs === 1 ? "12 months" : yrs + " years"}${per.tic?.[k] ? ` (TIC: since ${per.tic[k]}` : ""}${per.pip?.[k] ? `${per.tic?.[k] ? "; " : " ("}IMF: since ${per.pip[k]}` : ""}${per.tic?.[k] || per.pip?.[k] ? ")" : ""}: ${S.dmode === "share" ? "the holding's share of the issuer's debt, percentage points — strips out the growth of the debt stock itself." : "% of the dollars held, price moves included."} Hover a cell for then → now, the yearly rate and the share. Blank = not reported that far back.`,
+  }));
+}
+const dmChips = () => [["pct", "$ %", "Change in the dollars held, %."], ["share", "share pp", "Change in the holding's share of the issuer's total debt, percentage points: did the holder keep pace with issuance?"]]
+  .map(([v, l, t]) => `<button class="chip${S.dmode === v ? " on" : ""}" data-dm="${v}" title="${esc(t)}">${l}</button>`).join("");
+
 function pageOwners(body) {
   const B = D.bilateral;
   if (!B) { body.innerHTML = nb("bilateral.json", "Who owns whom"); return; }
@@ -881,10 +915,10 @@ function pageOwners(body) {
   } else if (r && fin(r.debt_usd)) {
     base = `${esc(r.name)} owes <b>${usd(r.debt_usd)}</b> (gross, ${r.la ?? ""})${fin(r.foreign) ? `; non-residents hold about <b>${pc(r.foreign, 0)}</b> (${usd(r.debt_usd * r.foreign / 100)})` : ""}${fin(r.cb) ? `, the central bank ${pc(r.cb, 0)}` : ""}. The country lines below are portfolio-survey positions in ALL debt securities issued in ${esc(r.name)} (government, banks and companies) plus official loans, so they are an upper bound for government debt.`;
   }
-  body.innerHTML = `<div class="ctl sov-ctl"><span class="sov-lbl">Issuer</span><select data-sel="c" class="sov-sel" title="Whose debt">${optI}</select><span class="sep"></span><span class="sov-lbl">Holder</span><select data-sel="h" class="sov-sel" title="Who holds it">${optH}</select><span class="spacer"></span>${r ? `<button class="chip" data-nav="${hashFor({ p: "country", c: isu })}">${esc(r.name)} country page ↗</button>` : ""}</div>
+  body.innerHTML = `<div class="ctl sov-ctl"><span class="sov-lbl">Issuer</span><select data-sel="c" class="sov-sel" title="Whose debt">${optI}</select><span class="sep"></span><span class="sov-lbl">Holder</span><select data-sel="h" class="sov-sel" title="Who holds it">${optH}</select><span class="sep"></span><span class="sov-lbl">Δ as</span>${dmChips()}<span class="spacer"></span>${r ? `<button class="chip" data-nav="${hashFor({ p: "country", c: isu })}">${esc(r.name)} country page ↗</button>` : ""}</div>
     ${base ? `<div class="verdict sov-verdict"><h1>${base}</h1></div>` : ""}
-    ${how("Who holds a government's debt, by holder country, and what one holder owns across countries; a row click follows the money.",
-      "<p><b>Sources differ by pair.</b> US Treasuries: TIC major foreign holders (monthly). TIC records the custodian's country, so Belgium (Euroclear), Luxembourg (Clearstream), the Cayman Islands, Ireland and Bermuda show up large while they hold for investors elsewhere — part of China's Treasuries are thought to sit in Belgian custody. Every other pair: IMF portfolio investment positions (annual) in <b>all</b> debt securities issued in that country — the survey has no issuer-sector split, so government, bank and company bonds are mixed — and reserve assets are excluded, so central banks' holdings are missing. Official loans to emerging markets: World Bank IDS (China as a lender shows here).</p><p>% of debt = the holding ÷ the issuer's total debt, so the US line for Japan reads \"Japan holds about 3% of all US public debt\".</p>")}
+    ${how("Who holds a government's debt, by holder country, and what one holder owns across countries; the Δ columns compare with 1, 3, 5, 10 and 20 years back; a row click follows the money.",
+      "<p><b>Sources differ by pair.</b> US Treasuries: TIC major foreign holders (monthly). TIC records the custodian's country, so Belgium (Euroclear), Luxembourg (Clearstream), the Cayman Islands, Ireland and Bermuda show up large while they hold for investors elsewhere — part of China's Treasuries are thought to sit in Belgian custody. Every other pair: IMF portfolio investment positions (annual) in <b>all</b> debt securities issued in that country — the survey has no issuer-sector split, so government, bank and company bonds are mixed — and reserve assets are excluded, so central banks' holdings are missing. Official loans to emerging markets: World Bank IDS (China as a lender shows here).</p><p>% of debt = the holding ÷ the issuer's total debt, so the US line for Japan reads \"Japan holds about 3% of all US public debt\".</p><p><b>Change columns.</b> 12m · 3y · 5y · 10y · 20y compare today's holding with the same month (TIC) or year-end (IMF, World Bank) that many years back. 3y is the post-hike regime (who bought as yields went to 5%); 5y the whole cycle from the QE peak through the hikes; 10y the structural shift (reserve managers out, funds and custodial centres in); 20y the pre-crisis baseline. Over long horizons dollar growth mostly mirrors the growth of the debt stock itself (US debt is about 4½× its 2006 size), so switch Δ to <b>share pp</b> to see who kept pace with issuance and who did not; the hover gives then → now, the yearly rate and the share. Blank = not separately reported that far back (TIC listed only the largest holders before 2012; the IMF survey has no 20-year history for every pair).</p>")}
     <div class="grid g2">
       <section class="card sov-card"><h3>Who holds ${esc(nameOf(isu))}'s debt <span class="cnt">by holder country · $</span></h3><div id="sov-ow-hof"></div></section>
       <section class="card sov-card"><h3>What ${esc(nameOf(hol))} holds <span class="cnt">by issuer country · $</span></h3><div id="sov-ow-hby"></div></section>
@@ -902,7 +936,7 @@ function pageOwners(body) {
     { k: "holder", h: "Holder", l: true, g: true, f: x => `<span data-nav="${hashFor({ p: "owners", c: isu, h: x.holder })}"><span class="mk">${esc(x.holder)}</span> <span class="nm">${esc(x.name || nameOf(x.holder))}</span></span>${custodial({ holder: x.holder, custodial: x.custodial ?? x.t?.custodial }) ? CUS : ""}`, s: x => x.name || nameOf(x.holder), tip: "Holder country. A click shows what that holder owns (right)." },
     { k: "usd_bn", h: "$ held", f: x => bar(x.usd_bn, mxH, usd(x.usd_bn), "var(--orange)"), tip: "Holding, US dollars." },
     { k: "pdebt", h: "% of debt", f: x => cell(fin(debtTot) ? x.usd_bn / debtTot * 100 : null, v => pc(v, 1)), s: x => fin(debtTot) ? x.usd_bn / debtTot * 100 : null, tip: "Holding ÷ the issuer's total debt (for non-US issuers an upper bound: the holding includes non-government bonds)." },
-    { k: "d12m_pct", h: "12m Δ", f: x => plain(x.d12m_pct ?? x.t?.d12m_pct, 1, "%"), s: x => x.d12m_pct ?? x.t?.d12m_pct ?? null, tip: "Change over 12 months, % (where two periods exist)." },
+    ...hzCols(x => x.share_pct ?? (fin(debtTot) ? x.usd_bn / debtTot * 100 : null)),
     { k: "src", h: "Source", l: true, f: x => `<span class="mut" title="${esc(x.L.instr.map(instrL).join(" + "))}">${esc(x.L.src)} · ${esc(x.L.period)}</span>`, s: x => x.L.src, fv: x => x.L.src, tip: "Source and period of the line; hover for the instrument." },
   ], () => hrows, { sort: { k: "usd_bn", dir: -1 }, maxH: 420,
     after: () => { if (oth) ROOT.querySelector("#sov-ow-hof").insertAdjacentHTML("beforeend", `<p class="note">${esc(oth.name || "All other")}: ${usd(oth.usd_bn)} (not listed).</p>`); } });
@@ -911,7 +945,7 @@ function pageOwners(body) {
   regTable("sov-hby", ROOT.querySelector("#sov-ow-hby"), [
     { k: "issuer", h: "Issuer", l: true, g: true, f: x => `<span data-nav="${hashFor({ p: "owners", c: x.issuer, h: hol })}"><span class="mk">${esc(x.issuer)}</span> <span class="nm">${esc(x.name || nameOf(x.issuer))}</span></span>`, s: x => x.name || nameOf(x.issuer), tip: "Country whose debt is held. A click makes it the issuer (left)." },
     { k: "usd_bn", h: "$ held", f: x => bar(x.usd_bn, mxB, usd(x.usd_bn), "var(--blue)"), tip: "Holding, US dollars." },
-    { k: "d12m_pct", h: "12m Δ", f: x => plain(x.d12m_pct, 1, "%"), tip: "Change over 12 months, %." },
+    ...hzCols(x => x.share_pct ?? null),
     { k: "instr", h: "Instrument", l: true, f: x => `<span class="mut">${esc(x.L.instr.map(instrL).join(" + ") || "—")}</span>`, s: x => x.L.instr.join(" "), fv: x => x.L.instr.map(instrL).join(" + ") || null, tip: "US Treasuries (TIC), all debt securities issued in the country (IMF PIP) or official bilateral loans (World Bank IDS)." },
     { k: "per", h: "Period", l: true, f: x => `<span class="mut">${esc(x.L.period || "—")}</span>`, s: x => x.L.period || null, tip: "Reference period of the line." },
   ], () => brows, { sort: { k: "usd_bn", dir: -1 }, maxH: 420 });
@@ -1050,6 +1084,7 @@ function onClick(e) {
   const sb = t.closest("[data-sb]"); if (sb) { S.bucket = sb.dataset.sb; draw(); return; }
   const sx = t.closest("[data-sx]"); if (sx) { S.real = sx.dataset.sx === "1"; LS.set("sov-real", S.real ? "1" : "0"); draw(); return; }
   const sr = t.closest("[data-sr]"); if (sr) { S.ribbon = sr.dataset.sr; LS.set("sov-ribbon", S.ribbon); draw(); return; }
+  const dm = t.closest("[data-dm]"); if (dm) { S.dmode = dm.dataset.dm; LS.set("sov-dmode", S.dmode); draw(); return; }
   if (t.closest("th")) return;                                                         // sort + ▾ belong to app.js's table kit
   const nv = t.closest("[data-nav]"); if (nv) { go(nv.dataset.nav); return; }
   const tr = t.closest("tbody tr"); if (tr) { const n = tr.querySelector("[data-nav]"); if (n) go(n.dataset.nav); }
