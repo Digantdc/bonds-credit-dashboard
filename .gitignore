@@ -37,3 +37,5 @@ state/bond_coverage/*_cache.json
 state/bond_coverage/live_baseline.json
 state/bond_coverage/company_bonds.*.json
 state/bond_coverage/*.log
+# draft launchd plists hold absolute local paths (installed copies live in ~/Library/LaunchAgents)
+state/bond_coverage/launchd_drafts/
