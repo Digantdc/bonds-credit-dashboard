@@ -1,12 +1,9 @@
 {
- "generated": "2026-10-31T01:32:33+00:00",
- "as_of": "2026-10-21",
- "bonds": 22041,
- "issuers": 2999,
- "actions": 7237,
+ "generated": "2026-11-07T01:31:49+00:00",
+ "as_of": "2026-11-06",
+ "bonds": 20464,
+ "issuers": 3048,
+ "actions": 6961,
  "history_rows": 0,
- "secs": 38.1,
- "warn": "FINRA pull collapsed (10 of 13964 FINRA rows; TradingView scanner cap or outage), not saved; built from the last good raw finra_2026-10-21.json",
- "fallback_raw": "finra_2026-10-21.json",
- "degraded_since": "2026-10-30"
+ "secs": 6.5
 }
