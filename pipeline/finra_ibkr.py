@@ -653,7 +653,7 @@ async def quote_pass(client, guard, stop, items: list[tuple[str, int]], doc: dic
     pending = list(items)
     active: dict[int, tuple] = {}
     st: Counter = Counter()
-    pos, next_at, smoke_done, requeued = 0, 0.0, False, 0
+    pos, next_at, smoke_done, requeued, abort = 0, 0.0, False, 0, None
     t0 = last_save = time.time()
 
     def close(conid, err=None):
@@ -668,7 +668,7 @@ async def quote_pass(client, guard, stop, items: list[tuple[str, int]], doc: dic
 
     try:
         while True:
-            if stop.check() or guard.tripped:
+            if abort or stop.check() or guard.tripped:
                 break
             while len(active) < lines and pos < len(pending) and time.monotonic() >= next_at:
                 isin, conid = pending[pos]
@@ -701,9 +701,9 @@ async def quote_pass(client, guard, stop, items: list[tuple[str, int]], doc: dic
                 smoke_done = True
                 if st["two_sided"] + st["bid_only"] + st["close_only"] + st["ask_only"] == 0:
                     errs = Counter(q.get("err") for q in quotes.values() if q.get("err"))
-                    stop.reason = (f"no quotes on the first {done} lines (market closed or holiday, or an entitlement / "
-                                   f"competing-session problem; errors {dict(errs)})")
-                    log.warning("quote pass stopped: %s", stop.reason)
+                    abort = (f"no quotes on the first {done} lines (market closed or holiday, or an entitlement / "
+                             f"competing-session problem; errors {dict(errs)})")
+                    log.warning("quote pass stopped: %s", abort)     # the backfill still runs (HMDS is separate)
             if time.time() - last_save > 30:
                 doc["summary"] = quotes_summary(doc)
                 save_quotes(doc, qdir)
@@ -718,7 +718,7 @@ async def quote_pass(client, guard, stop, items: list[tuple[str, int]], doc: dic
     el = time.time() - t0
     return {"subscribed": pos, "this_run": dict(st), "requeued": requeued, "secs": round(el, 1),
             "bonds_per_s": round(sum(st.values()) / max(el, 1e-6), 2), "peak_lines": client.peak,
-            "errors": dict(client.errors.most_common(10)), "stop": stop.reason}
+            "errors": dict(client.errors.most_common(10)), "stop": stop.reason or abort}
 
 
 async def backfill_pass(client, guard, stop, items: list[tuple[str, int]], doc: dict, yields: bool = False,
