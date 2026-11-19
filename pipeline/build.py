@@ -141,21 +141,60 @@ def pull_shortfall(n, total, ref):
     return None
 
 
-def last_good_raw(raw_dir=None):
+def last_good_raw(raw_dir=None, before=None, tv_only=False):
     """(path, raw) of the newest raw pull holding at least PULL_MIN_FRAC of the largest bond count on disk, so a collapsed
     pull that did get written is never what an --offline rebuild reads; (None, None) when data/raw has none. One raw is
-    parsed at a time (each is ~30 MB)."""
+    parsed at a time (each is ~30 MB). before: only raws dated before that ISO session; tv_only: skip raws composed from
+    IBKR quotes ("source": "ibkr", pipeline/finra_ibkr.py)."""
     counts = {}
     for p in sorted((raw_dir or C.RAW).glob("finra_*.json")):
+        if before and p.stem[6:] >= before:
+            continue
         try:
-            counts[p] = len(json.load(open(p)).get("bonds") or [])
+            d = json.load(open(p))
         except (OSError, ValueError) as e:
             print(f"WARN unreadable raw {p.name}: {e}")
+            continue
+        if not (tv_only and d.get("source") == "ibkr"):
+            counts[p] = len(d.get("bonds") or [])
+        del d
     if not counts:
         return None, None
     top = max(counts.values())
     path = max(p for p, n in counts.items() if n >= PULL_MIN_FRAC * top)
     return path, json.load(open(path))
+
+
+def tv_ref_of(path, raw):
+    """The TradingView pull a raw stands for: {raw, n}. An IBKR-composed raw carries the one it descends from, so the
+    next TradingView pull is judged against TradingView's own bond count, never against a composed raw."""
+    if not raw:
+        return {}
+    if raw.get("source") == "ibkr":
+        return dict(raw.get("tv_ref") or {})
+    return {"raw": path.name if path else None, "n": len(raw.get("bonds") or [])}
+
+
+def tv_ref_count(raw):
+    return (tv_ref_of(None, raw).get("n") or len(raw.get("bonds") or [])) if raw else 0
+
+
+def raw_source(p):
+    """'ibkr' for a raw composed by compose_from_ibkr (its "source" key is written in the first bytes), else 'tv'."""
+    try:
+        with open(p) as f:
+            return "ibkr" if '"source":"ibkr"' in f.read(400) else "tv"
+    except OSError:
+        return "tv"
+
+
+def prune_raws(keep=3):
+    """Keep the newest `keep` raws and the newest TradingView one (the static base the IBKR raws are composed from)."""
+    paths = sorted(C.RAW.glob("finra_*.json"))
+    tv_newest = next((p for p in reversed(paths) if raw_source(p) == "tv"), None)
+    for old in paths[:-keep]:
+        if old != tv_newest:
+            old.unlink()
 
 
 def degraded_flag():
@@ -165,29 +204,16 @@ def degraded_flag():
         return None
 
 
-def fetch(offline):
-    C.RAW.mkdir(parents=True, exist_ok=True)
-    if offline:
-        path, raw = last_good_raw()
-        if raw is None:
-            sys.exit("no raw pull in data/raw - run once without --offline")
-        print(f"offline: {path.name} ({len(raw['bonds'])} bonds)")
-        return raw
-    t0 = time.time()
-    bonds, total = TV.fetch_bonds("FINRA")
-    print(f"FINRA bonds: {len(bonds)}/{total} in {time.time() - t0:.1f}s")
-    good_path, good = last_good_raw()
-    why = pull_shortfall(len(bonds), total, len(good["bonds"]) if good else 0)
-    if why:
-        if good is None:
-            sys.exit(f"ERROR FINRA pull collapsed ({why}) and data/raw holds no good pull to fall back on")
-        msg = (f"FINRA pull collapsed ({why}; TradingView scanner cap or outage), not saved; "
-               f"built from the last good raw {good_path.name}")
-        print(f"WARN {msg}")
-        json.dump({"since": NOW.date().isoformat(), "warn": msg, "fallback_raw": good_path.name,
-                   "rows": len(bonds), "total": total}, open(DEGRADED_FLAG, "w"), indent=1)
-        return good
-    DEGRADED_FLAG.unlink(missing_ok=True)
+def write_degraded(msg, fallback_raw, rows, total, **extra):
+    """state/pull_degraded.json; `since` stays the first day of an unbroken degraded spell."""
+    since = (degraded_flag() or {}).get("since") or NOW.date().isoformat()
+    json.dump({"since": since, "warn": msg, "fallback_raw": fallback_raw, "rows": rows, "total": total, **extra},
+              open(DEGRADED_FLAG, "w"), indent=1)
+
+
+def fetch_side(bonds, good, eu=None):
+    """Everything a raw holds besides the FINRA rows: the issuers' stocks, Treasury curve, ETFs, European bonds (pulled,
+    or the given rows when `eu` is passed: the same capped scanner endpoint as FINRA) + their stocks, curves, FX."""
     prefixes = sorted({m.group(1) for b in bonds for m in [re.match(r"^([A-Z]+)", b["name"] or "")] if m})
     t0 = time.time()
     stocks = TV.fetch_stocks(prefixes)
@@ -195,11 +221,13 @@ def fetch(offline):
     tre = TV.fetch_treasury(C.TREASURY)
     etfs = TV.fetch_symbols(C.ETFS)
     # European exchange-listed bonds of the cockpit's European issuers (+ their stock quotes, curves, FX)
-    eu, eu_stocks, curves, fx = [], {}, {}, {"USD": 1.0}
+    pull_eu = eu is None
+    eu, eu_stocks, curves, fx = (eu or []), {}, {}, {"USD": 1.0}
     try:
         t0 = time.time()
-        eu = eu_bonds.fetch_eu_bonds({b.get("isin") for b in bonds if b.get("isin")})
-        syms = sorted({r["_stock_tv"] for r in eu})
+        if pull_eu:
+            eu = eu_bonds.fetch_eu_bonds({b.get("isin") for b in bonds if b.get("isin")})
+        syms = sorted({r["_stock_tv"] for r in eu if r.get("_stock_tv")})
         cols = list(TV.STOCK_COLUMNS)
         for i in range(0, len(syms), 400):
             for sym, q in TV.fetch_symbols(syms[i:i + 400], columns=cols).items():
@@ -211,20 +239,92 @@ def fetch(offline):
         fx = TV.fetch_fx()
         print(f"eu: {len(eu)} bonds, {len(eu_stocks)}/{len(syms)} stocks quoted, {len(curves)} curve points, fx {sorted(fx)} in {time.time() - t0:.0f}s")
         eu_ref = len(good.get("eu_bonds") or []) if good else 0
-        if pull_shortfall(len(eu), 0, eu_ref):        # same scanner endpoint as FINRA; flagged, not replaced
+        if pull_eu and pull_shortfall(len(eu), 0, eu_ref):        # same scanner endpoint as FINRA; flagged, not replaced
             print(f"WARN european bonds collapsed: {len(eu)} vs {eu_ref} in the last good raw")
     except Exception as e:
         print(f"WARN european bonds skipped: {e}")
-    raw = {"pulled": NOW.isoformat(), "bonds": bonds, "stocks": stocks, "treasury": tre, "etfs": etfs,
-           "eu_bonds": eu, "eu_stocks": eu_stocks, "curves": curves, "fx": fx}
+    return {"stocks": stocks, "treasury": tre, "etfs": etfs, "eu_bonds": eu, "eu_stocks": eu_stocks, "curves": curves, "fx": fx}
+
+
+def compose_from_ibkr(good_path, good, why, rows, total):
+    """The TradingView FINRA pull is unusable (TradingView's bond screener is on its top plan since 2026-11-19): re-price
+    the FINRA rows from the newest IBKR quotes file (pipeline/finra_ibkr.py -> data/raw_ibkr/) whose session is at or
+    after the last good raw's, refresh the non-bond pulls, save data/raw/finra_<session>.json ("source": "ibkr") and flag
+    the run. None (the caller falls back to the last good raw) when there is no such file, when it prices too few rows,
+    or when a TradingView raw of the same session is on disk."""
+    try:
+        import finra_ibkr as FI
+    except Exception as e:  # noqa: BLE001
+        print(f"WARN IBKR price layer unavailable: {type(e).__name__}: {e}")
+        return None
+    gdate = good_path.stem[6:]
+    qp, q = FI.newest_quotes(min_session=gdate)
+    if q is None:
+        print(f"IBKR quotes: no priced file for a session >= {gdate} in data/raw_ibkr")
+        return None
+    session = q["session"]
+    if session == gdate and good.get("source") != "ibkr":
+        print(f"IBKR quotes {qp.name}: the TradingView raw of the same session is kept")
+        return None
+    prev_path, prev = (good_path, good) if gdate < session else last_good_raw(before=session)
+    if prev is None:
+        return None
+    raw = FI.compose_raw(prev, q, tv_ref=tv_ref_of(prev_path, prev), quotes_name=qp.name)
+    s = raw["ibkr"]
+    if not FI.usable(s):
+        print(f"WARN IBKR quotes {qp.name} price only {s['priced']} of {s['n']} FINRA rows (< {FI.MIN_PRICED_FRAC:.0%}), not used")
+        return None
+    try:
+        side = fetch_side(raw["bonds"], prev, eu=raw["eu_bonds"])
+        for k, v in side.items():
+            if k != "eu_bonds" and v:
+                raw[k] = v
+    except Exception as e:  # noqa: BLE001
+        print(f"WARN side pulls failed ({type(e).__name__}: {e}); stocks, treasury and fx kept from {prev_path.name}")
+    path = C.RAW / f"finra_{session}.json"
+    tmp = path.with_name(path.name + ".tmp")
+    json.dump(raw, open(tmp, "w"), separators=(",", ":"))
+    tmp.replace(path)
+    prune_raws()
+    msg = FI.warn_text(s, why)
+    print(f"WARN {msg}")
+    print(f"raw -> {path.name} ({path.stat().st_size / 1e6:.1f} MB, composed from {prev_path.name} + {qp.name})")
+    write_degraded(msg, path.name, rows, total, source="ibkr", quotes_file=qp.name, ibkr=s)
+    return raw
+
+
+def fetch(offline):
+    C.RAW.mkdir(parents=True, exist_ok=True)
+    if offline:
+        path, raw = last_good_raw()
+        if raw is None:
+            sys.exit("no raw pull in data/raw - run once without --offline")
+        print(f"offline: {path.name} ({len(raw['bonds'])} bonds{', composed from IBKR quotes' if raw.get('source') == 'ibkr' else ''})")
+        return raw
+    t0 = time.time()
+    bonds, total = TV.fetch_bonds("FINRA")
+    print(f"FINRA bonds: {len(bonds)}/{total} in {time.time() - t0:.1f}s")
+    good_path, good = last_good_raw()
+    why = pull_shortfall(len(bonds), total, tv_ref_count(good))
+    if why:
+        if good is None:
+            sys.exit(f"ERROR FINRA pull collapsed ({why}) and data/raw holds no good pull to fall back on")
+        composed = compose_from_ibkr(good_path, good, why, len(bonds), total)
+        if composed is not None:
+            return composed
+        msg = (f"FINRA pull collapsed ({why}; TradingView scanner cap or outage), not saved; "
+               f"built from the last good raw {good_path.name}")
+        print(f"WARN {msg}")
+        write_degraded(msg, good_path.name, len(bonds), total)
+        return good
+    DEGRADED_FLAG.unlink(missing_ok=True)
+    raw = {"pulled": NOW.isoformat(), "bonds": bonds, **fetch_side(bonds, good)}
     as_of = max((b.get("time") or 0) for b in bonds)
     path = C.RAW / f"finra_{epoch_date(as_of)}.json"
     json.dump(raw, open(path, "w"), separators=(",", ":"))
-    for old in sorted(C.RAW.glob("finra_*.json"))[:-3]:
-        old.unlink()
+    prune_raws()
     print(f"raw -> {path.name} ({path.stat().st_size / 1e6:.1f} MB)")
     return raw
-
 
 def load_maps():
     """issuer-name -> {sym,type,name} from pipeline/stock_map.py (issuer_map.json), plus the older root-keyed
@@ -326,6 +426,8 @@ def parse_bonds(rows, mkt="US", fx=None):
             "snp_h": parse_hist(r.get("bond_snp_rating_lt_h")),
             "ath": num(r.get("all_time_high")), "atl": num(r.get("all_time_low")),
             "time": r.get("time"), "mode": r.get("update_mode"),
+            # IBKR-composed raws (finra_ibkr.py): price source, and rows carried from an older day (their age shows)
+            "px_src": r.get("px_src"), "px_stale": r.get("px_fresh") is False, "px_date": epoch_date(r.get("time")),
         }
         b["official"] = b["snp"] if b["snp"] is not None else (b["moodys"] if b["moodys"] is not None else b["fitch"])
         b["official_agency"] = "snp" if b["snp"] is not None else ("moodys" if b["moodys"] is not None else ("fitch" if b["fitch"] is not None else None))
@@ -1237,7 +1339,7 @@ def accrue_history(bonds, issuers, as_of):
     pb = C.HIST / "bonds_daily.jsonl"
     with open(pb, "a") as f:
         for b in bonds:
-            if b["price"] is None:
+            if b["price"] is None or b.get("px_stale"):      # a carried (older) price is not this session's
                 continue
             f.write(json.dumps({"as_of": as_of, "s": b["sym"], "px": b["price"], "ytw": b["ytw"], "gs": b["gs"], "v": b["vol"]}, separators=(",", ":")) + "\n")
     return len(issuers)
@@ -1302,7 +1404,8 @@ def main():
     bcols = ["sym", "name", "desc", "prefix", "fam", "issuer", "kind", "mkt", "venue", "ccy", "out_ccy", "price", "chg", "vol", "coupon", "maturity", "issued",
              "years", "ytm", "ytw", "cy", "gs", "zs", "dur", "mac", "dur_src", "cvx", "acc", "dv01", "dts", "px_rates", "px_credit",
              "out", "isin", "cusip", "sector", "industry", "country",
-             "snp", "moodys", "fitch", "official", "worst", "implied", "distressed", "secured", "gs_tv", "gs_src", "ath", "atl"]
+             "snp", "moodys", "fitch", "official", "worst", "implied", "distressed", "secured", "gs_tv", "gs_src", "ath", "atl",
+             "px_src", "px_date"]
     dp = {"mac": 2, "cvx": 1, "acc": 2, "dv01": 3, "dts": 0, "px_rates": 2, "px_credit": 2}      # file-size discipline
     rnd = lambda v, c=None: (round(v, dp.get(c, 3)) if dp.get(c, 3) else int(round(v))) if isinstance(v, float) else v
     json.dump({"meta": meta("bonds", as_of, ["Columnar: cols + rows. Rating codes: 750=AAA … 660=BBB- … 500=NR (10 per notch).",
@@ -1330,6 +1433,8 @@ def main():
     flag = degraded_flag()
     if flag:
         status.update(warn=flag["warn"], fallback_raw=flag["fallback_raw"], degraded_since=flag["since"])
+        if flag.get("source"):
+            status.update(finra_source=flag["source"], finra_ibkr=flag.get("ibkr"))
     json.dump(status, open(C.WEBDATA / "run_status.json", "w"), indent=1)
     json.dump(status, open(C.STATE / "checkpoint.json", "w"), indent=1)
     print(f"as_of {as_of}: {len(bonds)} bonds, {len(issuers)} issuers, {len(actions)} S&P actions, "

@@ -39,3 +39,6 @@ state/bond_coverage/company_bonds.*.json
 state/bond_coverage/*.log
 # draft launchd plists hold absolute local paths (installed copies live in ~/Library/LaunchAgents)
 state/bond_coverage/launchd_drafts/
+# IBKR FINRA price layer (2026-11-19, pipeline/finra_ibkr.py): quote files and the ISIN -> conId cache are re-derivable
+data/raw_ibkr/
+state/finra_ibkr/

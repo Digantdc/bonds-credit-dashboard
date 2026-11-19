@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- FINRA (US corporate bond) prices from IBKR: pipeline/finra_ibkr_job.sh, Tue-Sat 02:40 SGT (13:40 ET in winter,
+     inside US bond hours, after the 23:35 options walk, 65 min clear of the 03:45 Gateway restart), hard stop 03:20.
+     Template: @REPO@ is filled in by `pipeline/finra_ibkr_job.sh install`, which also bootstraps it. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.digant.bonds.finra_ibkr</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>@REPO@/pipeline/finra_ibkr_job.sh</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>STOP_AT</key><string>03:20</string>
+    <key>CAP</key><string>600</string>
+    <key>TZ</key><string>Asia/Singapore</string>
+  </dict>
+  <key>WorkingDirectory</key>
+  <string>@REPO@</string>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Weekday</key><integer>2</integer><key>Hour</key><integer>2</integer><key>Minute</key><integer>40</integer></dict>
+    <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>2</integer><key>Minute</key><integer>40</integer></dict>
+    <dict><key>Weekday</key><integer>4</integer><key>Hour</key><integer>2</integer><key>Minute</key><integer>40</integer></dict>
+    <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>2</integer><key>Minute</key><integer>40</integer></dict>
+    <dict><key>Weekday</key><integer>6</integer><key>Hour</key><integer>2</integer><key>Minute</key><integer>40</integer></dict>
+  </array>
+  <key>StandardOutPath</key>
+  <string>@REPO@/logs/launchd_finra_ibkr.log</string>
+  <key>StandardErrorPath</key>
+  <string>@REPO@/logs/launchd_finra_ibkr.log</string>
+</dict>
+</plist>

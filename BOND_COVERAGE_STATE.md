@@ -150,3 +150,8 @@ ingest after owner approves bulk downloads; B4 merge/export/QA/UI in the main se
   state/snapshots/ibkr_bonds.py.main_2026-10-16; 137 tests pass) -> re-export, gate PASS, promoted, published 09:51:
   live 3,717 cos / 49,308 bonds / 23,128 priced (CRBG 33). Cockpit QA publish_gate BLOCK[C21] (Macro CL Gauges vs
   Commodities 0.26pp) is NOT bonds — data-only publish still went out.
+- 2026-11-19 FINRA price layer moved to IBKR (TradingView bond screener now on its top plan; owner: "Try IBKR bonds"):
+  pipeline/finra_ibkr.py resolve / quote (streaming, <= 80 lines) / backfill (HMDS bars), launchd
+  com.digant.bonds.finra_ibkr Tue-Sat 02:40 SGT, clientId 46; build.py composes data/raw/finra_<session>.json from the
+  quotes when the TradingView pull collapses. Resolve hit rate 97.0 % (12,091 of 12,464). State, checks for the first
+  nightly run and open items: state/FINRA_IBKR_STATE.md.
