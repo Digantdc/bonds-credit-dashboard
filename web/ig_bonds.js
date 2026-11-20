@@ -331,4 +331,109 @@
     rows.forEach(function (r) { r.k = esc(r.k); r.lab = esc(r.lab); r.tag = r.tag ? esc(r.tag) : ''; });
     v.insertAdjacentHTML('afterend', fig(cap, hbars(rows, 100), { cls: 'igb-fig igb-hold' }));
   });
+
+  /* ═══ 4 · Home (the root page) — the KPI tiles as pictures, 2026-11-21 ═══
+     Before this the root page drew nothing until the About guide was opened. Every number is read from the tiles
+     and the verdict's own method line (thresholds included); a picture whose inputs are missing is left out.
+     (a) HY and IG medians on the dashboard's own scales, and HY ÷ IG; (b) rating cuts per raise on the trend scale;
+     (c) the distressed share of issuers vs of debt; (d) the Treasury curve's slope and today's move. */
+  function homeTiles(kp) {
+    var m = {};
+    [].slice.call(kp.querySelectorAll(':scope > .kpi')).forEach(function (k) {
+      m[txt(k.querySelector('.k'))] = { v: txt(k.querySelector('.v')), d: txt(k.querySelector('.d')), t: k.getAttribute('title') || '' };
+    });
+    return m;
+  }
+  function ratioWord(x) { return x >= 9.95 ? fx(x, 0) : fx(x, x >= 2 ? 1 : 2); }
+  IG.pass('bonds-home', '#main > .kpis', function (kp) {
+    var vd = kp.previousElementSibling;
+    if (!vd || !vd.matches('section.verdict') || (kp.nextElementSibling && kp.nextElementSibling.classList.contains('igb-home'))) return true;
+    var T = homeTiles(kp), method = txt(vd.querySelector('.method')), parts = [];
+    var V = function (l) { return T[l] ? num(T[l].v) : null; };
+    var D = function (l) { return T[l] ? num(T[l].d) : null; };
+
+    /* (a) spreads on their own scales */
+    var hy = V('HY median g-spread'), ig = V('IG median g-spread');
+    var th = method.match(/HY median\s*<\s*(\d+)\s*tight,\s*<\s*(\d+)\s*normal,\s*<\s*(\d+)\s*wide/i);
+    var it = T['IG median g-spread'] && T['IG median g-spread'].t.match(/under\s+(\d+)\s*bp is a calm[^;]*;\s*(\d+)[–-](\d+)\s*bp is ordinary;\s*over\s+(\d+)\s*bp/i);
+    if (hy != null && th) {
+      var t1 = +th[1], t2 = +th[2], t3 = +th[3], hmax = Math.ceil(Math.max(t3 * 1.3, hy * 1.15) / 100) * 100;
+      var hst = hy < t1 ? 'tight' : hy < t2 ? 'normal' : hy < t3 ? 'wide' : 'stressed';
+      var hwhy = { tight: 'risk appetite is strong, and credit is dear to buy', normal: 'an ordinary credit market', wide: 'lenders are charging junk borrowers extra', stressed: 'the market is pricing real default risk' }[hst];
+      var body = IG.meter({ k: 'Junk (HY) median spread <small>— bands from the verdict’s thresholds</small>', min: 0, max: hmax, value: hy, vlab: fx(hy, 0) + ' bp',
+        bands: [{ to: t1, label: 'tight &lt;' + t1, tone: 'posl' }, { to: t2, label: 'normal' }, { to: t3, label: 'wide', tone: 'negl' }, { to: hmax, label: 'stressed', tone: 'neg' }],
+        lo: '0 bp', hi: fx(hmax, 0) + ' bp', cls: 'igb-sprd' });
+      var igw = '';
+      if (ig != null && it) {
+        var c = +it[1], o1 = +it[2], o2 = +it[3], r = +it[4], imax = Math.max(r * 1.25, ig * 1.15);
+        igw = ig < c ? 'calm (dear to buy)' : ig < o1 ? 'between calm and ordinary' : ig <= o2 ? 'ordinary' : ig <= r ? 'wider than ordinary' : 'being repriced';
+        body += IG.meter({ k: 'Investment-grade (IG) median spread <small>— bands from the tile’s own guide</small>', min: 0, max: imax, value: ig, vlab: fx(ig, 0) + ' bp',
+          bands: [{ to: c, label: 'calm &lt;' + c, tone: 'posl' }, { to: o1 }, { to: o2, label: 'ordinary' }, { to: r }, { to: imax, label: 'repriced', tone: 'neg' }],
+          lo: '0 bp', hi: fx(imax, 0) + ' bp', cls: 'igb-sprd' });
+      }
+      var rat = ig ? hy / ig : null;
+      if (rat) body += flow([{ k: 'HY median', v: fx(hy, 0) + ' bp' }, '÷', { k: 'IG median', v: fx(ig, 0) + ' bp' }, '=', { k: 'Junk pays', v: ratioWord(rat) + '×', s: 'what IG pays over Treasuries' }]);
+      parts.push(fig('Spread = the extra yield over a Treasury of the same maturity (1 bp = 0.01%). Junk at <b>' + fx(hy, 0) + ' bp</b> is <b>' + hst + '</b>: ' + hwhy + '.'
+        + (igw ? ' Investment grade at <b>' + fx(ig, 0) + ' bp</b> is ' + igw + '.' : '')
+        + (rat ? ' Watch the ratio as well as the level: junk widening while IG holds means trouble confined to weak balance sheets; both widening together is systemic.' : ''), body, { cls: 'igb-fig' }));
+    }
+
+    /* (b) rating cuts per raise */
+    var dn = V('Downgrades 30d'), up = V('Upgrades 30d');
+    var tr = method.match(/>\s*([\d.]+)\s*deteriorating,\s*<\s*([\d.]+)\s*improving/i);
+    if (dn != null && up != null) {
+      var bmax = Math.max(dn, up, 1), b = IG.bars([{ k: 'Downgrades', v: dn, lab: String(dn), tone: 'neg' }, { k: 'Upgrades', v: up, lab: String(up), tone: 'pos' }], { max: bmax });
+      var cap = esc(String(dn)) + ' rating cuts against ' + esc(String(up)) + ' raises in the last 30 days (S&amp;P, Moody’s and Fitch, one count per issuer).';
+      if (up > 0) {
+        var q = dn / up;
+        b += flow([{ k: 'Downgrades', v: String(dn) }, '÷', { k: 'Upgrades', v: String(up) }, '=', { k: 'Cuts per raise', v: fx(q, 2) }]);
+        if (tr) {
+          var hi = +tr[1], lo = +tr[2], qmax = Math.max(hi * 1.7, q * 1.15);
+          var qst = q > hi ? 'deteriorating' : q < lo ? 'improving' : 'balanced';
+          b += IG.meter({ k: 'Cuts per raise on the trend scale', min: 0, max: qmax, value: q, vlab: fx(q, 2),
+            bands: [{ to: lo, label: 'improving', tone: 'posl' }, { to: hi, label: 'balanced' }, { to: qmax, label: 'deteriorating', tone: 'negl' }],
+            lo: '0', hi: fx(qmax, 1), cls: 'igb-sprd' });
+          cap += ' That is <b>' + fx(q, 2) + ' cuts per raise</b>, in the <b>' + qst + '</b> band (' + lo + ' to ' + hi + '). Agencies cut faster than they raise, so a little above 1 is normal; a sharp turn past ' + hi + ' marks a credit cycle rolling over.';
+        }
+      }
+      parts.push(fig(cap, b, { cls: 'igb-fig' }));
+    }
+
+    /* (c) distressed: share of issuers vs share of the debt */
+    var nd = V('Distressed issuers'), nu = V('Universe');
+    var fd = T['Distressed issuers'] && T['Distressed issuers'].d.match(/\$([\d,.]+)\s*B/), fu = T['Universe'] && T['Universe'].d.match(/\$([\d,.]+)\s*B/);
+    if (nd != null && nu && fd && fu) {
+      var sd = nd / nu * 100, fdv = num(fd[1]), fuv = num(fu[1]), sf = fuv ? fdv / fuv * 100 : null;
+      if (sf != null) {
+        var who = sd > sf * 1.5 ? 'The trouble sits mostly with <b>smaller borrowers</b>: their share of issuers is bigger than their share of the debt.'
+          : sf > sd * 1.5 ? 'The trouble has reached <b>larger balance sheets</b>: its share of the debt is bigger than its share of issuers.'
+          : 'Count and debt are in step: distress is spread about evenly by size.';
+        var per = function (x) { return x >= 0.95 ? fx(x, 0) : fx(x, 1); };
+        parts.push(fig('Distressed = at least one bond 1,000 bp or more over Treasuries, or yielding 10% or more. About <b>' + per(sd) + ' in every 100 issuers</b> qualify, but only about <b>$' + per(sf) + ' in every $100</b> of debt ('
+          + esc('$' + fd[1] + 'B') + ' of $' + fuv.toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + 'B). ' + who,
+          IG.split([{ k: 'Issuers <small>' + esc(T['Distressed issuers'].v) + ' of ' + fx(nu, 0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '</small>', segs: [{ w: sd, tone: 'neg' }, { w: 100 - sd, tone: 'mid' }], s: fx(sd, 1) + '%' },
+            { k: 'Debt, face value', segs: [{ w: sf, tone: 'neg' }, { w: 100 - sf, tone: 'mid' }], s: fx(sf, 1) + '%' }],
+            { key: [{ tone: 'neg', label: 'distressed' }, { tone: 'mid', label: 'the rest' }] }), { cls: 'igb-fig' }));
+      }
+    }
+
+    /* (d) the Treasury curve: slope, and today's move */
+    var y2 = V('US 2Y'), y10 = V('US 10Y'), y30 = V('US 30Y'), d2 = D('US 2Y'), d10 = D('US 10Y'), d30 = D('US 30Y');
+    if (y2 != null && y30 != null) {
+      var sl = (y30 - y2) * 100, cb = flow([{ k: '30-year', v: fx(y30, 2) + '%' }, '−', { k: '2-year', v: fx(y2, 2) + '%' }, '=',
+        { k: 'Curve slope', v: sg(sl, 0, ' bp'), s: sl >= 0 ? 'long money costs more' : 'inverted: short money costs more' }]);
+      var ccap = 'Every corporate yield sits on this curve. The 30-year pays <b>' + sg(sl, 0, ' bp') + '</b> over the 2-year' + (sl >= 0 ? ', the normal upward slope.' : ': an inverted curve, which has often come before a recession.');
+      if (d2 != null && d30 != null) {
+        var rows = [['2-year', d2], ['10-year', d10], ['30-year', d30]].filter(function (x) { return x[1] != null; })
+          .map(function (x) { return { k: x[0], v: x[1], lab: sg(x[1], 1, ' bp'), tone: 'nil' }; });
+        cb += IG.dbars(rows, { axis: ['◀ yield fell, price up', 'yield rose, price down ▶'] });
+        var st = d30 - d2;
+        ccap += ' Today the 2-year moved ' + sg(d2, 1, ' bp') + ' and the 30-year ' + sg(d30, 1, ' bp') + ', so the gap ' + (Math.abs(st) < 0.5 ? 'barely changed.' : (st > 0 ? 'widened' : 'narrowed') + ' by ' + fx(Math.abs(st), 1) + ' bp: a slightly <b>' + (st > 0 ? 'steeper' : 'flatter') + '</b> curve.');
+      }
+      parts.push(fig(ccap, cb, { cls: 'igb-fig' }));
+    }
+
+    if (!parts.length) return true;
+    kp.insertAdjacentHTML('afterend', '<div class="igb-home">' + IG.fold('◧ These numbers as pictures — where spreads sit, rating moves, distress by size, the curve', parts.join(''), 'igb-home') + '</div>');
+  });
 })();

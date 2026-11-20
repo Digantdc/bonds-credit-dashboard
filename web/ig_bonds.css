@@ -1,9 +1,8 @@
 /* ◧ INFOGRAPHICS · Bonds & Credit — styles for web/ig_bonds.js on top of the kit (infographics.css, a copy of the
    Cockpit's). Skin tokens only. Remove the ig_bonds css link + script tag in index.html to undo. */
 
-/* Classic (no data-skin) on this site names its inks --green / --red; the kit paints with --bull / --bear, which
-   only the skins define here. Alias them for the pictures alone, so Classic tones match the skins'. */
-:root:not([data-skin]) .ig-fig{--bull:var(--green);--bear:var(--red)}
+/* Classic on this site names its inks --green / --red / --line; the kit reads --bull / --bear / --border with those
+   as fallbacks (2026-11-21), so no alias is defined here: the sibling skins generator forbids defining Cockpit names. */
 
 .igb-fig{max-width:820px}
 .igb-rows .ig-flow + .ig-flow{margin-top:2px}
@@ -36,3 +35,9 @@
   .igb-hbtag{display:none}
   .igb-fig{max-width:100%}
 }
+
+/* Home (root page) pictures, 2026-11-21 */
+.igb-home{margin:2px 0 12px}
+.igb-home .ig-fig + .ig-fig{margin-top:10px}
+.igb-sprd + .igb-sprd,.igb-home .ig-flow + .igb-sprd,.igb-home .ig-bars + .ig-flow{margin-top:10px}
+.igb-home .ig-spk small,.igb-home .ig-mk small{color:var(--muted);font-weight:400}
