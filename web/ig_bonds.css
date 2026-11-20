@@ -1,0 +1,38 @@
+/* ◧ INFOGRAPHICS · Bonds & Credit — styles for web/ig_bonds.js on top of the kit (infographics.css, a copy of the
+   Cockpit's). Skin tokens only. Remove the ig_bonds css link + script tag in index.html to undo. */
+
+/* Classic (no data-skin) on this site names its inks --green / --red; the kit paints with --bull / --bear, which
+   only the skins define here. Alias them for the pictures alone, so Classic tones match the skins'. */
+:root:not([data-skin]) .ig-fig{--bull:var(--green);--bear:var(--red)}
+
+.igb-fig{max-width:820px}
+.igb-rows .ig-flow + .ig-flow{margin-top:2px}
+.igb-rows .ig-lead,.igb-risk .ig-lead{min-width:20px}
+.igb-rows .ig-flow:nth-child(2n+1):not(:first-child){margin-top:10px}
+.igb-dts .ig-flow + .ig-flow{margin-top:6px}
+.igb-stack .ig-st .ig-v{font-weight:600}
+/* marks that only tick a value (no label): hide the empty label box so it never covers a band label */
+.igb-ladder .ig-mark em:empty,.igb-ticks .ig-mark em:empty{display:none}
+.igb-ticks .ig-mark{top:-3px;bottom:-3px}
+.igb-ladder .ig-mark{top:-6px;bottom:-6px;width:3px;margin-left:-1.5px}
+.igb-row:empty{display:none}
+.igb-keep{margin:2px 0 6px}
+/* holder bars: label · bar · number in its own column (the number never sits on the coloured bar) */
+.igb-hb{display:grid;gap:5px;margin:6px 0 2px}
+.igb-hbr{display:grid;grid-template-columns:minmax(96px,130px) minmax(60px,1fr) minmax(120px,auto);gap:8px;align-items:center;font-size:12px}
+.igb-hbk{color:var(--text)}
+.igb-hbt{position:relative;height:14px;border-radius:3px;background:var(--accent-soft,var(--panel))}
+.igb-hbt i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--accent)}
+.igb-hbt i.igb-dash{background:transparent;border:1.5px dashed var(--accent);box-sizing:border-box}
+.igb-hbv{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.igb-hbtag{font-weight:400;color:var(--muted)}
+.igb-rg .ig-flow + .ig-flow{margin-top:6px}
+/* inside the Sovereign "How to read" folds the body text is small and muted: keep the pictures at their own size */
+.sov-howb .ig-fig{font-size:12px;color:var(--text);max-width:820px}
+.tcb-sub-body .ig-fig{margin:8px 0 10px}
+
+@media (max-width:640px){
+  .igb-hbr{grid-template-columns:minmax(74px,96px) minmax(40px,1fr) auto}
+  .igb-hbtag{display:none}
+  .igb-fig{max-width:100%}
+}
