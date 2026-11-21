@@ -1,11 +1,11 @@
 /* bond_views.css — Bonds & Credit glue for the secondary chart views (bond_views.js; lane w1-bonds-nation 2026-10-23).
-   chart_views.css / surface3d.js (copies of the Cockpit's) read the Cockpit's token names; this site names them
-   differently, so the chart containers map them here. Light / dark / every skin follow because the site tokens do. */
+   chart_views.css / surface3d.js (copies of the Cockpit's) draw lines with --cvw-line / --cvw-grid when set, so the chart
+   containers point those at this site's tokens. Light / dark / every skin follow because the site tokens do.
+   Never define the Cockpit's names here (--border, --row-border, --bull, --bear): the skins own them, and
+   build_sibling_skins.py check fails on it (2026-11-21). The engine reads --bull / --bear with a --green / --red fallback. */
 .cvw, .cvw-plot, .s3d-box {
-  --border: var(--line2);
-  --row-border: var(--grid);
-  --bull: var(--green);
-  --bear: var(--red);
+  --cvw-line: var(--line2);
+  --cvw-grid: var(--grid);
   --cvc-orange: var(--orange);
 }
 .cvw .cvw-row { margin-top: 2px; }
