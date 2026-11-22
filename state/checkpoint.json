@@ -1,9 +1,30 @@
 {
- "generated": "2026-11-07T01:31:49+00:00",
- "as_of": "2026-11-06",
- "bonds": 20464,
- "issuers": 3048,
- "actions": 6961,
+ "generated": "2026-11-21T01:58:54+00:00",
+ "as_of": "2026-11-20",
+ "bonds": 18913,
+ "issuers": 2734,
+ "actions": 6501,
  "history_rows": 0,
- "secs": 6.5
+ "secs": 7.2,
+ "warn": "FINRA via IBKR quotes: 12,021 of 12,464 priced for 2026-11-20 (11,785 two-sided, 236 bid only; 443 keep their last price and date) - TradingView bond screener now Ultimate-only (20 of 35664 FINRA rows)",
+ "fallback_raw": "finra_2026-11-20.json",
+ "degraded_since": "2026-11-18",
+ "finra_source": "ibkr",
+ "finra_ibkr": {
+  "session": "2026-11-20",
+  "n": 12464,
+  "priced": 12021,
+  "mid": 11785,
+  "bid": 236,
+  "bar": 0,
+  "stale": 409,
+  "matured": 29,
+  "rejected": 5,
+  "rejected_by": {
+   "wide": 5
+  },
+  "big_moves": 5,
+  "yield_disagree": 1249,
+  "with_ytw": 12016
+ }
 }
