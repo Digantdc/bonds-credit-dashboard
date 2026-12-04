@@ -1,26 +1,26 @@
 {
  "since": "2026-11-18",
- "warn": "FINRA via IBKR quotes: 11,979 of 12,464 priced for 2026-11-27 (11,682 two-sided, 232 bid only, 65 from daily bars; 485 keep their last price and date) - TradingView bond screener now Ultimate-only (20 of 35816 FINRA rows)",
- "fallback_raw": "finra_2026-11-27.json",
+ "warn": "FINRA via IBKR quotes: 12,021 of 12,464 priced for 2026-11-30 (11,744 two-sided, 261 bid only, 16 from daily bars; 443 keep their last price and date) - TradingView bond screener now Ultimate-only (20 of 35833 FINRA rows)",
+ "fallback_raw": "finra_2026-11-30.json",
  "rows": 20,
- "total": 35816,
+ "total": 35833,
  "source": "ibkr",
- "quotes_file": "finra_quotes_2026-11-27.json",
+ "quotes_file": "finra_quotes_2026-11-30.json",
  "ibkr": {
-  "session": "2026-11-27",
+  "session": "2026-11-30",
   "n": 12464,
-  "priced": 11979,
-  "mid": 11682,
-  "bid": 232,
-  "bar": 65,
-  "stale": 435,
-  "matured": 41,
-  "rejected": 9,
+  "priced": 12021,
+  "mid": 11744,
+  "bid": 261,
+  "bar": 16,
+  "stale": 396,
+  "matured": 44,
+  "rejected": 3,
   "rejected_by": {
-   "wide": 9
+   "wide": 3
   },
-  "big_moves": 7,
-  "yield_disagree": 1345,
-  "with_ytw": 11971
+  "big_moves": 6,
+  "yield_disagree": 1268,
+  "with_ytw": 12011
  }
 }

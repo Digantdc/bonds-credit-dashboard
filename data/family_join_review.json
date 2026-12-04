@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T02:30:56+00:00",
+ "generated": "2026-12-04T02:03:17+00:00",
  "n": 168,
  "doc": "Families a single signal proposes (or two signals disagree on); not joined. Settle each in data/family_overrides.json as {family: ticker} or {family: null}; a family disappears from this list once it has an override. Sorted by outstanding.",
  "rows": [
