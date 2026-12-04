@@ -13,22 +13,22 @@
   <key>ProgramArguments</key>
   <array>
     <string>/bin/zsh</string>
-    <string>/Users/digant/Trading View/bonds-dashboard/pipeline/firds_weekly_job.sh</string>
+    <string>__HOME__/Trading View/bonds-dashboard/pipeline/firds_weekly_job.sh</string>
   </array>
   <key>WorkingDirectory</key>
-  <string>/Users/digant/Trading View/bonds-dashboard</string>
+  <string>__HOME__/Trading View/bonds-dashboard</string>
   <key>StartCalendarInterval</key>
   <dict><key>Weekday</key><integer>6</integer><key>Hour</key><integer>20</integer><key>Minute</key><integer>0</integer></dict>
   <key>EnvironmentVariables</key>
   <dict>
     <key>PATH</key><string>/Library/Frameworks/Python.framework/Versions/3.13/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
-    <key>HOME</key><string>/Users/digant</string>
+    <key>HOME</key><string>__HOME__</string>
   </dict>
   <key>Nice</key>
   <integer>10</integer>
   <key>StandardOutPath</key>
-  <string>/Users/digant/Trading View/bonds-dashboard/logs/launchd_firds_weekly.log</string>
+  <string>__HOME__/Trading View/bonds-dashboard/logs/launchd_firds_weekly.log</string>
   <key>StandardErrorPath</key>
-  <string>/Users/digant/Trading View/bonds-dashboard/logs/launchd_firds_weekly.log</string>
+  <string>__HOME__/Trading View/bonds-dashboard/logs/launchd_firds_weekly.log</string>
 </dict>
 </plist>

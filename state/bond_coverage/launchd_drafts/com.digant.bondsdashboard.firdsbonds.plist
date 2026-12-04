@@ -15,7 +15,7 @@
   <array>
     <string>/Library/Frameworks/Python.framework/Versions/3.13/bin/python3</string>
     <string>-I</string>
-    <string>/Users/digant/Trading View/bonds-dashboard/pipeline/firds_bonds.py</string>
+    <string>__HOME__/Trading View/bonds-dashboard/pipeline/firds_bonds.py</string>
     <string>run</string>
     <string>--name-budget</string>
     <string>3000</string>
@@ -25,14 +25,14 @@
     <key>TZ</key><string>Asia/Singapore</string>
   </dict>
   <key>WorkingDirectory</key>
-  <string>/Users/digant/Trading View/bonds-dashboard</string>
+  <string>__HOME__/Trading View/bonds-dashboard</string>
   <key>StartCalendarInterval</key>
   <dict><key>Weekday</key><integer>6</integer><key>Hour</key><integer>20</integer><key>Minute</key><integer>0</integer></dict>
   <key>Nice</key>
   <integer>10</integer>
   <key>StandardOutPath</key>
-  <string>/Users/digant/Trading View/bonds-dashboard/logs/launchd_firds_bonds.log</string>
+  <string>__HOME__/Trading View/bonds-dashboard/logs/launchd_firds_bonds.log</string>
   <key>StandardErrorPath</key>
-  <string>/Users/digant/Trading View/bonds-dashboard/logs/launchd_firds_bonds.log</string>
+  <string>__HOME__/Trading View/bonds-dashboard/logs/launchd_firds_bonds.log</string>
 </dict>
 </plist>

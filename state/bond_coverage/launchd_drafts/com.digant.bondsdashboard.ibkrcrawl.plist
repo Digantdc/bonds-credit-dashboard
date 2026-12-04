@@ -10,7 +10,7 @@
   <key>ProgramArguments</key>
   <array>
     <string>/bin/bash</string>
-    <string>/Users/digant/Trading View/bonds-dashboard/pipeline/ibkr_bonds_job.sh</string>
+    <string>__HOME__/Trading View/bonds-dashboard/pipeline/ibkr_bonds_job.sh</string>
     <string>crawl</string>
   </array>
   <key>EnvironmentVariables</key>
@@ -19,12 +19,12 @@
     <key>TZ</key><string>Asia/Singapore</string>
   </dict>
   <key>WorkingDirectory</key>
-  <string>/Users/digant/Trading View/bonds-dashboard</string>
+  <string>__HOME__/Trading View/bonds-dashboard</string>
   <key>StartCalendarInterval</key>
   <dict><key>Weekday</key><integer>6</integer><key>Hour</key><integer>12</integer><key>Minute</key><integer>0</integer></dict>
   <key>StandardOutPath</key>
-  <string>/Users/digant/Trading View/bonds-dashboard/logs/launchd_ibkr_bonds.log</string>
+  <string>__HOME__/Trading View/bonds-dashboard/logs/launchd_ibkr_bonds.log</string>
   <key>StandardErrorPath</key>
-  <string>/Users/digant/Trading View/bonds-dashboard/logs/launchd_ibkr_bonds.log</string>
+  <string>__HOME__/Trading View/bonds-dashboard/logs/launchd_ibkr_bonds.log</string>
 </dict>
 </plist>
