@@ -1,12 +1,12 @@
 {
  "resolve": {
-  "at": "2026-11-28T12:13:53Z",
-  "with_lei": 7861,
-  "companies": 16861,
+  "at": "2026-12-05T12:06:57Z",
+  "with_lei": 7859,
+  "companies": 16886,
   "methods": {
-   "gleif_isin": 4710,
-   "firds_isin": 2454,
-   "gleif_name_rev": 175,
+   "gleif_isin": 4712,
+   "firds_isin": 2448,
+   "gleif_name_rev": 177,
    "gleif_name": 522
   },
   "by_region": {
@@ -15,11 +15,11 @@
     "with_lei": 296
    },
    "Canada": {
-    "companies": 524,
-    "with_lei": 477
+    "companies": 527,
+    "with_lei": 474
    },
    "China": {
-    "companies": 5073,
+    "companies": 5075,
     "with_lei": 174
    },
    "Denmark": {
@@ -35,15 +35,15 @@
     "with_lei": 223
    },
    "Germany": {
-    "companies": 215,
+    "companies": 216,
     "with_lei": 211
    },
    "Hong Kong": {
-    "companies": 1024,
+    "companies": 1027,
     "with_lei": 664
    },
    "India": {
-    "companies": 1142,
+    "companies": 1145,
     "with_lei": 334
    },
    "Italy": {
@@ -52,10 +52,10 @@
    },
    "Japan": {
     "companies": 1477,
-    "with_lei": 716
+    "with_lei": 715
    },
    "Korea": {
-    "companies": 611,
+    "companies": 613,
     "with_lei": 89
    },
    "Netherlands": {
@@ -91,15 +91,15 @@
     "with_lei": 126
    },
    "UK": {
-    "companies": 393,
-    "with_lei": 388
+    "companies": 395,
+    "with_lei": 389
    },
    "United States": {
-    "companies": 3754,
-    "with_lei": 3025
+    "companies": 3763,
+    "with_lei": 3026
    }
   },
-  "groups": 7417,
+  "groups": 7419,
   "group_members": 57033,
   "group_size_pctl": {
    "50": 2,
@@ -116,15 +116,15 @@
     "9DJT3UXIJIZJI4WXO774"
    ],
    [
-    746,
+    747,
     "6SHGI4ZSSLCXXQSBB395"
    ],
    [
-    571,
+    570,
     "784F5XWPLTWKTBV3E584"
    ],
    [
-    547,
+    546,
     "R0MUWSFPU8MPRO8K5P83"
    ],
    [
@@ -132,7 +132,7 @@
     "W38RGI023J3WT1HWRP32"
    ],
    [
-    464,
+    465,
     "529900K9B0N5BT694847"
    ],
    [
@@ -144,7 +144,7 @@
     "7LTWFZYICNSX8D621K86"
    ],
    [
-    382,
+    381,
     "0TMBS544NMO7GLCE7H90"
    ]
   ],
@@ -364,6 +364,16 @@
   },
   "shared_lei_dropped": [
    [
+    "HZN",
+    "3MGELCRSTNSAMJ962671",
+    "BLACK HILLS CORPORATION"
+   ],
+   [
+    "3064.T",
+    "549300TWZSP6O1IH2V34",
+    "W.W. GRAINGER, INC."
+   ],
+   [
     "BATRA",
     "549300ZKUTPIBZLWLL89",
     "LIBERTY MEDIA CORPORATION"
@@ -374,9 +384,14 @@
     "NEWS CORPORATION"
    ],
    [
-    "HZN",
-    "3MGELCRSTNSAMJ962671",
-    "BLACK HILLS CORPORATION"
+    "HOS",
+    "416AP2JOUTCWEGSOZW41",
+    "Helix Energy Solutions Group, Inc."
+   ],
+   [
+    "VPG",
+    "5493009O8F3QQJTCQR75",
+    "VISHAY INTERTECHNOLOGY, INC."
    ],
    [
     "8279.HK",
@@ -399,29 +414,19 @@
     "NAVIENT CORPORATION"
    ],
    [
-    "3064.T",
-    "549300TWZSP6O1IH2V34",
-    "W.W. GRAINGER, INC."
-   ],
-   [
     "VHI",
     "549300OBZ34C65APL277",
     "KRONOS WORLDWIDE, INC."
    ],
    [
-    "VPG",
-    "5493009O8F3QQJTCQR75",
-    "VISHAY INTERTECHNOLOGY, INC."
-   ],
-   [
-    "HOS",
-    "416AP2JOUTCWEGSOZW41",
-    "Helix Energy Solutions Group, Inc."
-   ],
-   [
     "9436.T",
     "5299003FU7V4I45FU310",
     "KDDI株式会社"
+   ],
+   [
+    "6946.T",
+    "5493000QYMPFRTEY4K28",
+    "日本電気株式会社"
    ],
    [
     "7102.T",
@@ -449,11 +454,6 @@
     "株式会社三菱ＵＦＪフィナンシャル・グループ"
    ],
    [
-    "6946.T",
-    "5493000QYMPFRTEY4K28",
-    "日本電気株式会社"
-   ],
-   [
     "4828.T",
     "353800SPB3B3BM0FO630",
     "東洋エンジニアリング株式会社"
@@ -474,17 +474,77 @@
     "AVIO S.P.A."
    ],
    [
+    "DMAC",
+    "391200OUOEWDQSEJ0Y74",
+    "Frankfurter Wertpapierbörse"
+   ],
+   [
+    "TVGN",
+    "391200OUOEWDQSEJ0Y74",
+    "Frankfurter Wertpapierbörse"
+   ],
+   [
+    "LXRX",
+    "391200OUOEWDQSEJ0Y74",
+    "Frankfurter Wertpapierbörse"
+   ],
+   [
+    "TVTX",
+    "391200OUOEWDQSEJ0Y74",
+    "Frankfurter Wertpapierbörse"
+   ],
+   [
+    "PBYI",
+    "391200OUOEWDQSEJ0Y74",
+    "Frankfurter Wertpapierbörse"
+   ],
+   [
+    "MDXG",
+    "391200OUOEWDQSEJ0Y74",
+    "Frankfurter Wertpapierbörse"
+   ],
+   [
+    "TBI",
+    "391200OUOEWDQSEJ0Y74",
+    "Frankfurter Wertpapierbörse"
+   ],
+   [
+    "TGLS",
+    "391200OUOEWDQSEJ0Y74",
+    "Frankfurter Wertpapierbörse"
+   ],
+   [
+    "NRGV",
+    "391200OUOEWDQSEJ0Y74",
+    "Frankfurter Wertpapierbörse"
+   ],
+   [
     "OOMA",
     "391200OUOEWDQSEJ0Y74",
     "Frankfurter Wertpapierbörse"
    ],
    [
-    "DBI",
+    "CTO",
     "391200OUOEWDQSEJ0Y74",
     "Frankfurter Wertpapierbörse"
    ],
    [
-    "CTO",
+    "CLB",
+    "391200OUOEWDQSEJ0Y74",
+    "Frankfurter Wertpapierbörse"
+   ],
+   [
+    "PENG",
+    "391200OUOEWDQSEJ0Y74",
+    "Frankfurter Wertpapierbörse"
+   ],
+   [
+    "ABTC",
+    "391200OUOEWDQSEJ0Y74",
+    "Frankfurter Wertpapierbörse"
+   ],
+   [
+    "DBI",
     "391200OUOEWDQSEJ0Y74",
     "Frankfurter Wertpapierbörse"
    ],
@@ -504,66 +564,6 @@
     "Frankfurter Wertpapierbörse"
    ],
    [
-    "DMAC",
-    "391200OUOEWDQSEJ0Y74",
-    "Frankfurter Wertpapierbörse"
-   ],
-   [
-    "TVTX",
-    "391200OUOEWDQSEJ0Y74",
-    "Frankfurter Wertpapierbörse"
-   ],
-   [
-    "TVGN",
-    "391200OUOEWDQSEJ0Y74",
-    "Frankfurter Wertpapierbörse"
-   ],
-   [
-    "LXRX",
-    "391200OUOEWDQSEJ0Y74",
-    "Frankfurter Wertpapierbörse"
-   ],
-   [
-    "PBYI",
-    "391200OUOEWDQSEJ0Y74",
-    "Frankfurter Wertpapierbörse"
-   ],
-   [
-    "MDXG",
-    "391200OUOEWDQSEJ0Y74",
-    "Frankfurter Wertpapierbörse"
-   ],
-   [
-    "TGLS",
-    "391200OUOEWDQSEJ0Y74",
-    "Frankfurter Wertpapierbörse"
-   ],
-   [
-    "TBI",
-    "391200OUOEWDQSEJ0Y74",
-    "Frankfurter Wertpapierbörse"
-   ],
-   [
-    "NRGV",
-    "391200OUOEWDQSEJ0Y74",
-    "Frankfurter Wertpapierbörse"
-   ],
-   [
-    "PENG",
-    "391200OUOEWDQSEJ0Y74",
-    "Frankfurter Wertpapierbörse"
-   ],
-   [
-    "ABTC",
-    "391200OUOEWDQSEJ0Y74",
-    "Frankfurter Wertpapierbörse"
-   ],
-   [
-    "CLB",
-    "391200OUOEWDQSEJ0Y74",
-    "Frankfurter Wertpapierbörse"
-   ],
-   [
     "4588.T",
     "391200OUOEWDQSEJ0Y74",
     "Frankfurter Wertpapierbörse"
@@ -579,12 +579,27 @@
     "Frankfurter Wertpapierbörse"
    ],
    [
+    "9605.T",
+    "391200OUOEWDQSEJ0Y74",
+    "Frankfurter Wertpapierbörse"
+   ],
+   [
     "1833.T",
     "391200OUOEWDQSEJ0Y74",
     "Frankfurter Wertpapierbörse"
    ],
    [
-    "9605.T",
+    "4980.T",
+    "391200OUOEWDQSEJ0Y74",
+    "Frankfurter Wertpapierbörse"
+   ],
+   [
+    "6379.T",
+    "391200OUOEWDQSEJ0Y74",
+    "Frankfurter Wertpapierbörse"
+   ],
+   [
+    "7981.T",
     "391200OUOEWDQSEJ0Y74",
     "Frankfurter Wertpapierbörse"
    ],
@@ -594,22 +609,7 @@
     "Frankfurter Wertpapierbörse"
    ],
    [
-    "5423.T",
-    "391200OUOEWDQSEJ0Y74",
-    "Frankfurter Wertpapierbörse"
-   ],
-   [
     "4041.T",
-    "391200OUOEWDQSEJ0Y74",
-    "Frankfurter Wertpapierbörse"
-   ],
-   [
-    "5444.T",
-    "391200OUOEWDQSEJ0Y74",
-    "Frankfurter Wertpapierbörse"
-   ],
-   [
-    "6379.T",
     "391200OUOEWDQSEJ0Y74",
     "Frankfurter Wertpapierbörse"
    ]
@@ -620,147 +620,147 @@
    "JPL.NS",
    "601138.SS",
    "600900.SS",
-   "688256.SS",
    "000333.SZ",
    "TCS.NS",
    "600028.SS",
+   "688256.SS",
    "601899.SS",
+   "BN",
    "688041.SS",
    "LT.NS",
-   "002475.SZ",
    "002371.SZ",
+   "002475.SZ",
+   "009150.KS",
    "INFY.NS",
    "688235.SS",
-   "688836.SS",
-   "207940.KS",
-   "300502.SZ",
-   "M&M.NS",
-   "009150.KS",
-   "TITAN.NS",
-   "601319.SS",
-   "RKT",
-   "000858.SZ",
-   "ITC.NS",
-   "600150.SS",
-   "601225.SS",
-   "601816.SS",
    "2383.TW",
-   "2412.TW",
+   "207940.KS",
+   "M&M.NS",
+   "601319.SS",
+   "TITAN.NS",
+   "000858.SZ",
+   "RKT",
+   "688836.SS",
+   "688820.SS",
+   "300502.SZ",
+   "ITC.NS",
    "688012.SS",
+   "600150.SS",
    "601919.SS",
+   "601225.SS",
    "TKO",
+   "601816.SS",
+   "2412.TW",
+   "2408.TW",
+   "SN",
    "BIP",
    "BIP.TO",
-   "688820.SS",
-   "SN",
    "DIVISLAB.NS",
+   "028260.KS",
    "3017.TW",
    "300760.SZ",
-   "600309.SS",
-   "BAJAJFINSV.NS",
-   "000651.SZ",
    "600025.SS",
-   "2408.TW",
-   "601985.SS",
+   "000651.SZ",
+   "600309.SS",
    "600887.SS",
-   "028260.KS",
+   "BAJAJFINSV.NS",
+   "601985.SS",
+   "603288.SS",
    "600406.SS",
    "3288.HK",
-   "603288.SS",
    "600690.SS",
-   "688347.SS",
-   "601668.SS",
-   "601766.SS",
    "603268.SS",
-   "688801.SS",
-   "ASIANPAINT.NS",
-   "000725.SZ"
+   "601766.SS",
+   "601668.SS",
+   "688347.SS",
+   "600809.SS",
+   "688801.SS"
   ]
  },
  "export": {
-  "at": "2026-11-28T12:14:49Z",
-  "rows": 41947,
-  "companies": 2846,
-  "gaining_vs_baseline": 1203,
+  "at": "2026-12-05T12:07:49Z",
+  "rows": 41896,
+  "companies": 2841,
+  "gaining_vs_baseline": 1199,
   "baseline_companies": 1774,
-  "gaining_vs_master": 225,
-  "master_companies": 3706,
+  "gaining_vs_master": 226,
+  "master_companies": 3698,
   "drops": {
-   "venue_lei": 1120,
-   "matured": 2794,
-   "small": 154502,
-   "structured_name": 1068,
-   "cfi_DS": 8217,
+   "venue_lei": 1121,
+   "matured": 3049,
+   "small": 154720,
+   "structured_name": 1061,
+   "cfi_DS": 8321,
    "cfi_DG": 723,
-   "cfi_DA": 2349,
-   "other_issuer": 304,
-   "cfi_DY": 6658,
-   "cfi_DM": 6097,
-   "cfi_DE": 271911,
+   "cfi_DA": 2368,
+   "other_issuer": 303,
+   "cfi_DY": 6639,
+   "cfi_DM": 6225,
+   "cfi_DE": 274432,
    "cfi_DN": 17,
-   "terminated": 1817,
+   "terminated": 1803,
    "cfi_DD": 33
   },
   "gap_drops": {
-   "unconfirmed": 6743921,
-   "already_in_ibkr_same_company": 9899,
-   "ibkr_other_company": 67
+   "unconfirmed": 6766621,
+   "already_in_ibkr_same_company": 9798,
+   "ibkr_other_company": 66
   },
   "no_coupon": 0,
-  "no_coupon_any": 3890,
-  "no_maturity": 1795,
-  "no_amount": 442,
+  "no_coupon_any": 3879,
+  "no_maturity": 1798,
+  "no_amount": 441,
   "by_market": {
    "Australia": {
     "companies": 364,
     "with_firds": 55,
     "gaining": 24,
-    "rows": 956
+    "rows": 965
    },
    "Canada": {
-    "companies": 524,
+    "companies": 527,
     "with_firds": 170,
     "gaining": 122,
-    "rows": 2303
+    "rows": 2307
    },
    "China": {
-    "companies": 5073,
+    "companies": 5075,
     "with_firds": 33,
     "gaining": 23,
-    "rows": 169
+    "rows": 168
    },
    "Denmark": {
     "companies": 60,
     "with_firds": 25,
     "gaining": 9,
-    "rows": 571
+    "rows": 574
    },
    "Finland": {
     "companies": 72,
     "with_firds": 31,
     "gaining": 4,
-    "rows": 378
+    "rows": 375
    },
    "France": {
     "companies": 225,
     "with_firds": 101,
     "gaining": 14,
-    "rows": 2930
+    "rows": 2926
    },
    "Germany": {
-    "companies": 215,
+    "companies": 216,
     "with_firds": 85,
     "gaining": 18,
-    "rows": 1919
+    "rows": 1925
    },
    "Hong Kong": {
-    "companies": 1024,
-    "with_firds": 144,
-    "gaining": 110,
-    "rows": 1258
+    "companies": 1027,
+    "with_firds": 143,
+    "gaining": 109,
+    "rows": 1254
    },
    "India": {
-    "companies": 1142,
+    "companies": 1145,
     "with_firds": 45,
     "gaining": 25,
     "rows": 198
@@ -769,16 +769,16 @@
     "companies": 136,
     "with_firds": 54,
     "gaining": 40,
-    "rows": 1200
+    "rows": 1194
    },
    "Japan": {
     "companies": 1477,
     "with_firds": 101,
     "gaining": 67,
-    "rows": 1172
+    "rows": 1151
    },
    "Korea": {
-    "companies": 611,
+    "companies": 613,
     "with_firds": 35,
     "gaining": 29,
     "rows": 424
@@ -793,19 +793,19 @@
     "companies": 119,
     "with_firds": 63,
     "gaining": 40,
-    "rows": 543
+    "rows": 547
    },
    "Poland": {
     "companies": 91,
     "with_firds": 26,
     "gaining": 20,
-    "rows": 97
+    "rows": 96
    },
    "Singapore": {
     "companies": 204,
     "with_firds": 44,
     "gaining": 38,
-    "rows": 236
+    "rows": 235
    },
    "Spain": {
     "companies": 102,
@@ -817,31 +817,31 @@
     "companies": 237,
     "with_firds": 94,
     "gaining": 63,
-    "rows": 823
+    "rows": 825
    },
    "Switzerland": {
     "companies": 165,
     "with_firds": 91,
     "gaining": 44,
-    "rows": 1143
+    "rows": 1139
    },
    "Taiwan": {
     "companies": 808,
     "with_firds": 20,
     "gaining": 18,
-    "rows": 52
+    "rows": 53
    },
    "UK": {
-    "companies": 393,
+    "companies": 395,
     "with_firds": 126,
     "gaining": 39,
-    "rows": 2503
+    "rows": 2494
    },
    "United States": {
-    "companies": 3754,
-    "with_firds": 1431,
-    "gaining": 416,
-    "rows": 21630
+    "companies": 3763,
+    "with_firds": 1427,
+    "gaining": 413,
+    "rows": 21604
    }
   },
   "spot": {
@@ -902,11 +902,11 @@
     ],
     "drops": {
      "matured": 12,
-     "small": 16,
+     "small": 17,
      "cfi_DA": 5
     },
     "sample": [
-     "US345370CR99 4.346 2026-12-08 USD 1500000000.0 [] F 4.346 12/08/26",
+     "US345370CR99 4.346 2026-12-08 USD 1500000000.0 [] Ford Motor Co. DL-Notes 2016(26/26)",
      "US345397A456 4.271 2027-01-09 USD 900000000.0 [] F 4.271 01/09/27",
      "US345397D831 5.8 2027-03-05 USD 1500000000.0 [] F 5.8 03/05/27 BOND",
      "US345397E748 5.85 2027-05-17 USD 1500000000.0 [] F 5.85 05/17/27 BOND",
@@ -1038,7 +1038,7 @@
      "XS2626343375 3.625 2027-05-25 EUR 500000000.0 [] VLVY 3 5/8 05/25/27",
      "XS2521820048 2.0 2027-08-19 EUR 500000000.0 [] VLVY 2 08/19/27",
      "XS2887185127 3.125 2027-08-26 EUR 700000000.0 [] VLVY 3 1/8 08/26/27",
-     "XS3166255920 None 2027-08-26 EUR 500000000.0 ['FRN'] VOLV FLOAT 26/08/27",
+     "XS3166255920 None 2027-08-26 EUR 500000000.0 ['FRN'] VLVY Float 08/26/27",
      "XS3178159649 None 2027-08-26 EUR 200000000.0 ['FRN'] VLVY Float 08/26/27 BOND",
      "XS3234003344 None 2027-11-19 EUR 500000000.0 ['FRN'] VLVY Float 11/19/27 BOND",
      "XS2559941583 4.22 2027-11-24 SEK 2500000000.0 [] VLVY 4.22 11/24/27 BOND",
@@ -1062,7 +1062,7 @@
      "XS2887184401 3.125 2029-08-26 EUR 500000000.0 [] VLVY 3 1/8 08/26/29",
      "XS3479662234 3.375 2029-08-26 EUR 500000000.0 [] VLVY 3  3/8  08/26/29 BOND",
      "XS3554987357 None 2029-11-03 SEK 3250000000.0 ['FRN'] VolvoTreasuryAB FRN 03 11 2029",
-     "XS3554988751 3.665 2029-11-03 SEK 3250000000.0 [] Volvo Treasury AB SK-Medium-Term Notes 2",
+     "XS3554988751 3.665 2029-11-03 SEK 3250000000.0 [] VLVY 3.665 11/03/29 BOND",
      "XS3178111798 2.909 2029-12-10 EUR 100000000.0 [] VLVY 2.909 12/10/29 BOND",
      "XS3074383996 3.0 2030-05-20 EUR 500000000.0 [] VLVY 3 05/20/30",
      "XS3217508939 None 2030-10-28 SEK 2900000000.0 ['FRN'] VLVY Float 10/28/30 BOND",
@@ -1075,15 +1075,15 @@
     ]
    },
    "HSBA.L": {
-    "n": 240,
+    "n": 239,
     "baseline_n": 133,
     "by_match": {
      "self": 171,
      "ultimate": 34,
-     "direct": 35
+     "direct": 34
     },
     "by_type": {
-     "DT": 102,
+     "DT": 101,
      "DB": 130,
      "DC": 8
     },
@@ -1114,15 +1114,15 @@
      ]
     ],
     "drops": {
-     "cfi_DE": 20975,
-     "small": 652,
+     "cfi_DE": 21037,
+     "small": 660,
      "cfi_DY": 4,
-     "cfi_DM": 53,
+     "cfi_DM": 52,
      "structured_name": 33,
-     "matured": 5,
+     "matured": 7,
      "cfi_DN": 1,
      "cfi_DA": 1,
-     "cfi_DG": 3
+     "cfi_DG": 4
     },
     "sample": [
      "XS1481198213 3.1 2027-03-02 NOK 5900000000.0 [] HSBC 3.1 03/02/27",
@@ -1168,22 +1168,22 @@
     ]
    },
    "SAN.MC": {
-    "n": 373,
-    "baseline_n": 1,
+    "n": 371,
+    "baseline_n": null,
     "by_match": {
-     "self": 234,
      "direct": 83,
-     "ultimate": 56
+     "ultimate": 56,
+     "self": 232
     },
     "by_type": {
-     "DT": 196,
+     "DT": 194,
      "DB": 170,
      "DC": 7
     },
     "issuers": [
      [
       "BANCO SANTANDER S.A.",
-      234
+      232
      ],
      [
       "SANTANDER UK GROUP HOLDINGS PLC",
@@ -1207,19 +1207,18 @@
      ]
     ],
     "drops": {
-     "cfi_DE": 211,
-     "cfi_DS": 288,
-     "small": 4348,
+     "cfi_DE": 209,
+     "cfi_DS": 289,
+     "small": 4461,
      "matured": 8,
-     "cfi_DY": 284,
+     "cfi_DY": 276,
      "cfi_DG": 76,
-     "structured_name": 90,
+     "structured_name": 89,
      "cfi_DA": 106,
-     "terminated": 2
+     "terminated": 4,
+     "cfi_DM": 1
     },
     "sample": [
-     "XS1523197892 5.25 2026-11-30 USD 200000000.0 [] SANTAN 5  1/4  11/30/26 BOND",
-     "XS1492669509 4.35 2026-12-01 EUR 60000000.0 ['FRN'] SANTAN Float 12/01/26",
      "XS2425423477 0.5485 2026-12-23 EUR 800000000.0 [] SAN 0.549 23/12/26",
      "XS2432530637 0.5 2027-01-14 EUR 750000000.0 [] SANSCF 0 1/2 01/14/27",
      "XS2749542481 None 2027-01-18 SEK 552000000.0 ['FRN'] SCBNOR Float 01/18/27 BOND",
@@ -1249,7 +1248,7 @@
      "XS2194370727 1.125 2027-06-23 EUR 1000000000.0 [] SANTAN 1 1/8 06/23/27",
      "XS1638160678 2.385 2027-07-05 EUR 50000000.0 [] SANTAN 2.385 07/05/27 BOND",
      "XS1638817301 1.55 2027-07-05 CHF 50000000.0 [] SANTAN 1.55 07/05/27 BOND",
-     "US80282KAN63 4.4 2027-07-13 USD 1050000000.0 ['144A'] SANUSA  4.400  7/27 c27 (144a) SANTANDER",
+     "US80282KAN63 4.4 2027-07-13 USD 1050000000.0 [] SOV 4.4 07/13/27 BOND",
      "US80282KAP12 4.4 2027-07-13 USD 1049018000.0 [] SANUSA 4.4 07/13/27",
      "XS1649193072 4.8 2027-07-19 AUD 300000000.0 [] SANTAN 4.8 07/19/27 BOND",
      "CH0372831534 1.125 2027-07-20 CHF 190000000.0 [] SANTAN 1  1/8  07/20/27 BOND",
@@ -1257,7 +1256,9 @@
      "XS2491644022 2.12 2027-08-10 EUR 200000000.0 [] SANTAN 2.12 08/10/27",
      "XS1913309198 0.0 2027-08-16 EUR 69000000.0 ['FRN'] BANCO SANTANDER, S.A. Issue of EUR 69,00",
      "US05964HAS40 5.294 2027-08-18 USD 1750000000.0 [] SANTAN 5.294 08/18/27",
-     "NO0012662420 None 2027-08-31 NOK 500000000.0 ['FRN'] SCBNOR Float 08/31/27 BOND"
+     "NO0012662420 None 2027-08-31 NOK 500000000.0 ['FRN'] SCBNOR Float 08/31/27 BOND",
+     "ES0413900848 2.375 2027-09-08 EUR 2250000000.0 ['FRN'] SANTAN 2 3/8 09/08/27",
+     "XS2898155622 None 2027-09-10 SEK 800000000.0 ['FRN'] SCBNOR Float 09/10/27 BOND"
     ]
    },
    "ORCL": {
@@ -1376,13 +1377,13 @@
     "n": 69,
     "baseline_n": 17,
     "by_match": {
-     "direct": 48,
-     "family": 20,
+     "direct": 46,
+     "family": 22,
      "ultimate": 1
     },
     "by_type": {
-     "DB": 18,
-     "DT": 51
+     "DB": 16,
+     "DT": 53
     },
     "issuers": [
      [
@@ -1391,7 +1392,7 @@
      ],
      [
       "BMW International Investment B.V.",
-      20
+      22
      ],
      [
       "BMW CANADA INC.",
@@ -1399,7 +1400,7 @@
      ],
      [
       "BAVARIAN SKY S.A.",
-      6
+      4
      ],
      [
       "BAVARIAN SKY UK 7 PLC",
@@ -1408,7 +1409,7 @@
     ],
     "drops": {
      "matured": 3,
-     "cfi_DA": 20,
+     "cfi_DA": 22,
      "small": 2
     },
     "sample": [
@@ -1439,6 +1440,7 @@
      "CA05590HBG17 3.99 2028-10-10 CAD 200000000.0 [] BMW 3.99 10/10/28 BOND",
      "XS2823825711 3.25 2028-11-17 EUR 850000000.0 [] BMW 3 1/4 11/17/28",
      "XS1916029868 3.25 2028-11-28 NOK 1000000000.0 [] BMW 3  1/4  11/28/28 BOND",
+     "XS3590643063 None 2028-12-11 SEK 1100000000.0 ['FRN'] BMWIntlInv FRN 11 12 2028",
      "XS3280518856 2.625 2029-01-27 EUR 1000000000.0 [] BMW 2 5/8 01/27/29",
      "XS1948611840 1.5 2029-02-06 EUR 1500000000.0 [] BMW 1 1/2 02/06/29",
      "CA05590HBJ55 3.7 2029-04-02 CAD 200000000.0 [] BMW 3.7 04/02/29 BOND",
@@ -1450,20 +1452,19 @@
      "USN1453LAC20 2.85 2029-08-14 USD 500000000.0 ['RegS'] BMW 2.85 08/14/29",
      "CA05590HBK29 3.7 2029-09-05 CAD 300000000.0 [] BMW 3.7 09/05/29 BOND",
      "XS2911668650 3.59 2029-10-04 HKD 1270000000.0 [] BMWFinance 3 59% 04 10 2029",
-     "CA05590HBN67 3.54 2030-02-04 CAD 350000000.0 [] BMW 3.54 02/04/30 BOND",
-     "XS2117437272 2.07 2030-02-14 AUD 133000000.0 [] BMW 2.07 02/14/30 BOND"
+     "CA05590HBN67 3.54 2030-02-04 CAD 350000000.0 [] BMW 3.54 02/04/30 BOND"
     ]
    },
    "7203.T": {
-    "n": 92,
+    "n": 91,
     "baseline_n": 22,
     "by_match": {
-     "ultimate": 76,
+     "ultimate": 75,
      "self": 14,
      "direct": 2
     },
     "by_type": {
-     "DT": 66,
+     "DT": 65,
      "DB": 26
     },
     "issuers": [
@@ -1473,7 +1474,7 @@
      ],
      [
       "TOYOTA FINANCE AUSTRALIA LIMITED",
-      36
+      35
      ],
      [
       "トヨタ自動車株式会社",
@@ -1494,7 +1495,6 @@
      "small": 6
     },
     "sample": [
-     "XS2953611584 None 2026-12-02 EUR 300000000.0 ['FRN'] Toyota Finance Australia Ltd3.0032026-12",
      "XS2401968917 1.23 2026-12-07 USD 83700000.0 [] TOYOTA 1.23 12/07/26 BOND",
      "XS2744121869 3.125 2027-01-11 EUR 750000000.0 [] TOYOTA 3 1/8 01/11/27",
      "XS3219621144 None 2027-01-19 GBP 107000000.0 ['FRN'] TOYOM FLOAT 19/01/27",
@@ -1533,7 +1533,8 @@
      "XS3284417055 None 2028-01-28 EUR 500000000.0 ['FRN'] TOYOTA Float 01/28/28",
      "XS2752455340 4.13 2028-01-31 USD 382567000.0 [] TOYOTA 4.13 01/31/28 BOND",
      "XS2307309380 0.0 2028-02-25 EUR 300000000.0 [] TOYOTA 0 02/25/28",
-     "XS2791973055 None 2028-03-22 EUR 250000000.0 ['FRN'] TOYOTA Float 03/22/28"
+     "XS2791973055 None 2028-03-22 EUR 250000000.0 ['FRN'] TOYOTA Float 03/22/28",
+     "XS2890439263 None 2028-03-22 EUR 100000000.0 ['FRN'] TOYOTA Float 03/22/28 BOND"
     ]
    }
   }
