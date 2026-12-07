@@ -86,7 +86,16 @@ fi
 # Publish (2026-10-14): the public /bonds/ section only moved when the cockpit next published (the 21:00 gap job),
 # so markets.digantdc.com/bonds/ ran ~11 h behind this job every day. The cockpit's deploy_public.sh copies bonds/data
 # with everything else (data files only while its .deploy-hold is up) — never fatal for the bonds run.
-PUBLISH_STRICT=0 bash "$DIR/../sp500-dashboard/deploy_public.sh" 2>&1 | grep -E "stage_public|Uploaded|publish:|HELD" | tee -a "$LOG"
+# QA publish gate (2026-12-07, Phase-2 batch A step 2): this path published with no gate. Same rule as the cockpit close
+# job (qa_checks.py --publish-gate: only wrong-value REDs block, PUBLISH_ADVISORY never does); ~15 s. On a block the bonds
+# data stays local and the next gated publish ships it.
+BQA_RC=0
+( cd "$SP" && "$PY" pipeline/qa_checks.py --publish-gate >/dev/null 2>&1 ) || BQA_RC=$?
+if [[ $BQA_RC -ne 0 ]]; then
+  echo "publish: QA gate BLOCK (qa_checks.py exit $BQA_RC; see sp500-dashboard/web/data/qa_report.json) — bonds not published" | tee -a "$LOG"
+else
+PUBLISH_STRICT=0 DEPLOY_CALLER=bonds bash "$DIR/../sp500-dashboard/deploy_public.sh" 2>&1 | grep -E "stage_public|Uploaded|publish:|HELD|deploy_lock" | tee -a "$LOG"
+fi
 # Collapsed-pull guard (2026-10-24): while build.py serves a fallback raw (state/pull_degraded.json), repeat its WARN near the
 # end of the run so the tail `cockpit brief` grades (last 60 lines of launchd_daily.log) reads AMBER, not GREEN.
 if [[ -s "$DIR/state/pull_degraded.json" ]]; then
