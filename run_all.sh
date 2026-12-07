@@ -83,6 +83,12 @@ if [[ $HIST -eq 1 ]]; then
   "$PY" "$DIR/pipeline/export_company_pack.py" 2>&1 | tee -a "$LOG"
   [[ ${pipestatus[1]:-1} -eq 0 ]] || echo "company pack: WARN post-history export failed (bonds run unaffected)" | tee -a "$LOG"
 fi
+# Credit stress watch (2026-12-07): Oracle + CoreWeave senior notes -> web/data/stress_watch.json (yield, spread over the
+# matching Treasury, 1-day change) from TradingView chart bars (~20 short websocket sessions, free). Never fatal; a failed
+# pull keeps the last good file. The Home card is localhost-only until web/stress_watch.js PUBLIC_ON.
+if [[ -z "$OFFLINE" ]]; then
+  "$PY" "$DIR/pipeline/stress_watch.py" 2>&1 | tail -n 2 | tee -a "$LOG" || true
+fi
 # Publish (2026-10-14): the public /bonds/ section only moved when the cockpit next published (the 21:00 gap job),
 # so markets.digantdc.com/bonds/ ran ~11 h behind this job every day. The cockpit's deploy_public.sh copies bonds/data
 # with everything else (data files only while its .deploy-hold is up) — never fatal for the bonds run.
