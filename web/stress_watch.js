@@ -5,7 +5,7 @@
    Ship switch: PUBLIC_ON (false = localhost only until the owner says "publish stress watch"). */
 (function () {
   "use strict";
-  const PUBLIC_ON = false;
+  const PUBLIC_ON = true;
   const LOCAL = /^(127\.0\.0\.1|localhost|\[::1\]|::1)$/.test(location.hostname);
   if (!(PUBLIC_ON || LOCAL)) return;
 
