@@ -149,7 +149,7 @@ function mktChip(r) {
 const DATA = "data/";
 const TABS = [
   { id: "home", label: "Home" }, { id: "issuer", label: "Issuer" }, { id: "ratings", label: "Ratings" },
-  { id: "universe", label: "Universe" }, { id: "bonds", label: "Bonds" }, { id: "curve", label: "Curve" },
+  { id: "universe", label: "Universe" }, { id: "bonds", label: "Bonds" }, { id: "decide", label: "Decide" }, { id: "curve", label: "Curve" },
   ...(window.Sovereign?.live?.() ? [{ id: "sovereign", label: "Sovereign" }] : []),
   { id: "about", label: "About" },
 ];
@@ -448,7 +448,8 @@ function route() {
 function renderNav() {
   $("#nav").innerHTML = TABS.map(t => `<button data-tab="${t.id}" class="${ROUTE.tab === t.id ? "on" : ""}">${t.label}${t.id === "issuer" && lastIssuer ? `<span class="nb">${esc(lastIssuer)}</span>` : ""}</button>`).join("");
 }
-const RENDER = { home: renderHome, issuer: renderIssuer, ratings: renderRatings, universe: renderUniverse, bonds: renderBonds, curve: renderCurve, sovereign: renderSovereign, about: renderAbout };
+const RENDER = { home: renderHome, issuer: renderIssuer, ratings: renderRatings, universe: renderUniverse, bonds: renderBonds, decide: renderDecide, curve: renderCurve, sovereign: renderSovereign, about: renderAbout };
+function renderDecide() { if (!window.BondDecision?.mount?.(main, ROUTE, { ensureBonds, curve: D.curve, spLabel: c => SP_L[c] })) main.innerHTML = '<div class="empty pad">Decide view not available.</div>'; }   // web/decision.js (bond decision view)
 function renderSovereign() { if (!window.Sovereign?.mount?.(main, ROUTE, { tableHTML, TBL, cfBar, applyCF, sortRows })) main.innerHTML = '<div class="empty pad">Sovereign tab not available.</div>'; }   // web/sovereign.js (localhost-first ship switch)
 function render() {
   const key = ROUTE.tab + "/" + (ROUTE.t || "");
