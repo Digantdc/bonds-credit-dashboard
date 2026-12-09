@@ -85,7 +85,7 @@
         i, sym: g(r, "sym"), desc, issuer: g(r, "issuer") || "", fam: g(r, "fam") || g(r, "prefix") || "", kind, ccy,
         country: g(r, "country") || "—", coupon: g(r, "coupon"), maturity: g(r, "maturity"), years, tenor, perp,
         ytm, ytw, yld, cy: g(r, "cy"), price: g(r, "price"), mac: g(r, "mac"), dur: g(r, "dur"), dsrc: g(r, "dur_src"),
-        cvx: g(r, "cvx"), dv01: g(r, "dv01"), gs: g(r, "gs"), gsrc: g(r, "gs_src"), gov, spr, lock,
+        cvx: g(r, "cvx"), dv01: g(r, "dv01"), gs: fin(yld) ? g(r, "gs") : null, gsrc: g(r, "gs_src"), gov, spr, lock,
         frn: /\bFRN\b|float|fltg/i.test(desc), conv: /\bconv/i.test(desc), out: g(r, "out"), rating: off,
         rl: off && spLabel ? spLabel(off) : "", ig: fin(off) && off >= 660 && off < 760, distressed: !!g(r, "distressed"),
         secured: !!g(r, "secured"), venue: g(r, "venue"), pxsrc: g(r, "px_src"), pxdate: g(r, "px_date"),
@@ -95,7 +95,7 @@
   }
 
   /* ── state ── */
-  const S = { kind: "corp", tenor: "", ccy: "USD", country: "", grade: "", q: "Alphabet", sort: "years", dir: 1, shown: 120, open: null };
+  const S = { kind: "", tenor: "", ccy: "USD", country: "", grade: "", q: "", sort: "out", dir: -1, shown: 120, open: null };
   const KIND = [["corp", "Corporate"], ["gov", "Government & agency"], ["", "Both"]];
   const TENOR = [["", "All tenors"], ["short", "Short < 3y"], ["mid", "Intermediate 3–10y"], ["long", "Long > 10y"]];
   const TLAB = { short: "Short · under 3 years", mid: "Intermediate · 3 to 10 years", long: "Long · over 10 years" };
