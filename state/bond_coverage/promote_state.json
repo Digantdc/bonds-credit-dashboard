@@ -1,13 +1,13 @@
 {
  "baseline_failures": 0,
  "alerted": {
-  "firds": "dd272d27a30deb5f162124849cfce7c1",
-  "taiwan": "8d727b32ded83910ff5bafbbef074fd5",
-  "ibkr": "9f1958f2650a25343882c71a34d3b9df"
+  "firds": "56175376766f263669d55777e86937eb",
+  "taiwan": "2c83e8836915884050e99f780279917c",
+  "ibkr": "7b128ef3c24a443ac5016990dac5c66b"
  },
  "last_run": {
-  "at": "2026-12-05T13:44:54+08:00",
-  "baseline_md5": "74d26690fe09c60d1a9a948bdb0b18b3",
+  "at": "2026-12-12T10:32:15+08:00",
+  "baseline_md5": "820785ffcc119d16c1943bcf0df60a0e",
   "results": {
    "firds": "held",
    "taiwan": "held",
