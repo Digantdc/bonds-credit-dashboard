@@ -1,0 +1,818 @@
+{
+ "meta": {
+  "tab": "fed_path",
+  "generated": "2026-12-15T04:28:47Z",
+  "as_of": "2026-12-14",
+  "sources": [
+   {
+    "name": "CBOT 30-Day Federal Funds futures (ZQ), daily closes via TradingView (CME data delayed 10 min)",
+    "url": "https://www.tradingview.com/symbols/CBOT-ZQ1!/"
+   },
+   {
+    "name": "Effective federal funds rate and target range (FRED: EFFR, DFEDTARU, DFEDTARL) via TradingView",
+    "url": "https://fred.stlouisfed.org/series/EFFR"
+   },
+   {
+    "name": "FOMC meeting calendar (federalreserve.gov)",
+    "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+   }
+  ],
+  "method": "Implied average = 100 − futures price. One unknown rate per meeting, solved jointly across all contract months by open-interest-weighted least squares; days already past use the actual EFFR. Probabilities follow CME FedWatch's binary tree over 25 bp steps. Bucket hit = −modified duration × yield change.",
+  "fit_max_bp": 3.2
+ },
+ "target": {
+  "lo": 4.0,
+  "hi": 4.25,
+  "since": "2026-12-10",
+  "prev_hi": 4.0
+ },
+ "effr": {
+  "rate": 4.14,
+  "date": "2026-12-11",
+  "spread_to_lo_bp": 14.0
+ },
+ "meetings": [
+  {
+   "date": "2027-01-27",
+   "sep": false,
+   "rate": 4.3458,
+   "move_bp": 20.6,
+   "cum_bp": 20.6,
+   "p_cut": 0,
+   "p_hold": 0.177,
+   "p_hike": 0.823,
+   "own": [
+    {
+     "bp": 0,
+     "p": 0.177
+    },
+    {
+     "bp": 25,
+     "p": 0.823
+    }
+   ],
+   "dist": [
+    {
+     "range": "4.00–4.25",
+     "steps": 0,
+     "p": 0.177
+    },
+    {
+     "range": "4.25–4.50",
+     "steps": 1,
+     "p": 0.823
+    }
+   ],
+   "p_above": 0.823,
+   "p_below": 0
+  },
+  {
+   "date": "2027-03-17",
+   "sep": true,
+   "rate": 4.5063,
+   "move_bp": 16.1,
+   "cum_bp": 36.6,
+   "p_cut": 0,
+   "p_hold": 0.3578,
+   "p_hike": 0.6422,
+   "own": [
+    {
+     "bp": 0,
+     "p": 0.3578
+    },
+    {
+     "bp": 25,
+     "p": 0.6422
+    }
+   ],
+   "dist": [
+    {
+     "range": "4.00–4.25",
+     "steps": 0,
+     "p": 0.0633
+    },
+    {
+     "range": "4.25–4.50",
+     "steps": 1,
+     "p": 0.4082
+    },
+    {
+     "range": "4.50–4.75",
+     "steps": 2,
+     "p": 0.5285
+    }
+   ],
+   "p_above": 0.9367,
+   "p_below": 0
+  },
+  {
+   "date": "2027-04-28",
+   "sep": false,
+   "rate": 4.5745,
+   "move_bp": 6.8,
+   "cum_bp": 43.5,
+   "p_cut": 0,
+   "p_hold": 0.7271,
+   "p_hike": 0.2729,
+   "own": [
+    {
+     "bp": 0,
+     "p": 0.7271
+    },
+    {
+     "bp": 25,
+     "p": 0.2729
+    }
+   ],
+   "dist": [
+    {
+     "range": "4.00–4.25",
+     "steps": 0,
+     "p": 0.0461
+    },
+    {
+     "range": "4.25–4.50",
+     "steps": 1,
+     "p": 0.3141
+    },
+    {
+     "range": "4.50–4.75",
+     "steps": 2,
+     "p": 0.4957
+    },
+    {
+     "range": "4.75–5.00",
+     "steps": 3,
+     "p": 0.1442
+    }
+   ],
+   "p_above": 0.9539,
+   "p_below": 0
+  },
+  {
+   "date": "2027-06-09",
+   "sep": true,
+   "rate": 4.6487,
+   "move_bp": 7.4,
+   "cum_bp": 50.9,
+   "p_cut": 0,
+   "p_hold": 0.7032,
+   "p_hike": 0.2968,
+   "own": [
+    {
+     "bp": 0,
+     "p": 0.7032
+    },
+    {
+     "bp": 25,
+     "p": 0.2968
+    }
+   ],
+   "dist": [
+    {
+     "range": "4.00–4.25",
+     "steps": 0,
+     "p": 0.0324
+    },
+    {
+     "range": "4.25–4.50",
+     "steps": 1,
+     "p": 0.2345
+    },
+    {
+     "range": "4.50–4.75",
+     "steps": 2,
+     "p": 0.4418
+    },
+    {
+     "range": "4.75–5.00",
+     "steps": 3,
+     "p": 0.2485
+    },
+    {
+     "range": "5.00–5.25",
+     "steps": 4,
+     "p": 0.0428
+    }
+   ],
+   "p_above": 0.9676,
+   "p_below": 0
+  },
+  {
+   "date": "2027-07-28",
+   "sep": false,
+   "rate": 4.6504,
+   "move_bp": 0.2,
+   "cum_bp": 51.0,
+   "p_cut": 0,
+   "p_hold": 0.9934,
+   "p_hike": 0.0066,
+   "own": [
+    {
+     "bp": 0,
+     "p": 0.9934
+    },
+    {
+     "bp": 25,
+     "p": 0.0066
+    }
+   ],
+   "dist": [
+    {
+     "range": "4.00–4.25",
+     "steps": 0,
+     "p": 0.0322
+    },
+    {
+     "range": "4.25–4.50",
+     "steps": 1,
+     "p": 0.2332
+    },
+    {
+     "range": "4.50–4.75",
+     "steps": 2,
+     "p": 0.4404
+    },
+    {
+     "range": "4.75–5.00",
+     "steps": 3,
+     "p": 0.2498
+    },
+    {
+     "range": "5.00–5.25",
+     "steps": 4,
+     "p": 0.0442
+    }
+   ],
+   "p_above": 0.9678,
+   "p_below": 0
+  },
+  {
+   "date": "2027-09-15",
+   "sep": true,
+   "rate": 4.6286,
+   "move_bp": -2.2,
+   "cum_bp": 48.9,
+   "p_cut": 0.0873,
+   "p_hold": 0.9127,
+   "p_hike": 0,
+   "own": [
+    {
+     "bp": -25,
+     "p": 0.0873
+    },
+    {
+     "bp": 0,
+     "p": 0.9127
+    }
+   ],
+   "dist": [
+    {
+     "range": "3.75–4.00",
+     "steps": -1,
+     "p": 0.0028
+    },
+    {
+     "range": "4.00–4.25",
+     "steps": 0,
+     "p": 0.0497
+    },
+    {
+     "range": "4.25–4.50",
+     "steps": 1,
+     "p": 0.2513
+    },
+    {
+     "range": "4.50–4.75",
+     "steps": 2,
+     "p": 0.4238
+    },
+    {
+     "range": "4.75–5.00",
+     "steps": 3,
+     "p": 0.2319
+    },
+    {
+     "range": "5.00–5.25",
+     "steps": 4,
+     "p": 0.0403
+    }
+   ],
+   "p_above": 0.9475,
+   "p_below": 0.0028
+  },
+  {
+   "date": "2027-10-27",
+   "sep": false,
+   "rate": 4.6421,
+   "move_bp": 1.4,
+   "cum_bp": 50.2,
+   "p_cut": 0,
+   "p_hold": 0.9457,
+   "p_hike": 0.0543,
+   "own": [
+    {
+     "bp": 0,
+     "p": 0.9457
+    },
+    {
+     "bp": 25,
+     "p": 0.0543
+    }
+   ],
+   "dist": [
+    {
+     "range": "3.75–4.00",
+     "steps": -1,
+     "p": 0.0027
+    },
+    {
+     "range": "4.00–4.25",
+     "steps": 0,
+     "p": 0.0472
+    },
+    {
+     "range": "4.25–4.50",
+     "steps": 1,
+     "p": 0.2403
+    },
+    {
+     "range": "4.50–4.75",
+     "steps": 2,
+     "p": 0.4144
+    },
+    {
+     "range": "4.75–5.00",
+     "steps": 3,
+     "p": 0.2423
+    },
+    {
+     "range": "5.00–5.25",
+     "steps": 4,
+     "p": 0.0507
+    },
+    {
+     "range": "5.25–5.50",
+     "steps": 5,
+     "p": 0.0024
+    }
+   ],
+   "p_above": 0.9502,
+   "p_below": 0.0027
+  },
+  {
+   "date": "2027-11-17",
+   "sep": true,
+   "rate": 4.5217,
+   "move_bp": -12.0,
+   "cum_bp": 38.2,
+   "p_cut": 0.4818,
+   "p_hold": 0.5182,
+   "p_hike": 0,
+   "own": [
+    {
+     "bp": -25,
+     "p": 0.4818
+    },
+    {
+     "bp": 0,
+     "p": 0.5182
+    }
+   ],
+   "dist": [
+    {
+     "range": "3.50–3.75",
+     "steps": -2,
+     "p": 0.0013
+    },
+    {
+     "range": "3.75–4.00",
+     "steps": -1,
+     "p": 0.0241
+    },
+    {
+     "range": "4.00–4.25",
+     "steps": 0,
+     "p": 0.1402
+    },
+    {
+     "range": "4.25–4.50",
+     "steps": 1,
+     "p": 0.3242
+    },
+    {
+     "range": "4.50–4.75",
+     "steps": 2,
+     "p": 0.3315
+    },
+    {
+     "range": "4.75–5.00",
+     "steps": 3,
+     "p": 0.15
+    },
+    {
+     "range": "5.00–5.25",
+     "steps": 4,
+     "p": 0.0275
+    },
+    {
+     "range": "5.25–5.50",
+     "steps": 5,
+     "p": 0.0013
+    }
+   ],
+   "p_above": 0.8344,
+   "p_below": 0.0254
+  }
+ ],
+ "peak": {
+  "date": "2027-07-28",
+  "rate": 4.6504,
+  "cum_bp": 51.0
+ },
+ "trough": {
+  "date": "2027-01-27",
+  "rate": 4.3458,
+  "cum_bp": 20.6
+ },
+ "end": {
+  "date": "2027-11-17",
+  "rate": 4.5217,
+  "cum_bp": 38.2
+ },
+ "history": {
+  "1w": {
+   "as_of": "2026-12-07",
+   "effr": 3.89,
+   "path": [
+    {
+     "date": "2026-12-09",
+     "rate": 4.1461
+    },
+    {
+     "date": "2027-01-27",
+     "rate": 4.3208
+    },
+    {
+     "date": "2027-03-17",
+     "rate": 4.5046
+    },
+    {
+     "date": "2027-04-28",
+     "rate": 4.5946
+    },
+    {
+     "date": "2027-06-09",
+     "rate": 4.6968
+    },
+    {
+     "date": "2027-07-28",
+     "rate": 4.7212
+    },
+    {
+     "date": "2027-09-15",
+     "rate": 4.7342
+    },
+    {
+     "date": "2027-10-27",
+     "rate": 4.7502
+    },
+    {
+     "date": "2027-11-17",
+     "rate": 4.6567
+    }
+   ]
+  },
+  "1m": {
+   "as_of": "2026-11-14",
+   "effr": 3.88,
+   "path": [
+    {
+     "date": "2026-12-09",
+     "rate": 4.1556
+    },
+    {
+     "date": "2027-01-27",
+     "rate": 4.3406
+    },
+    {
+     "date": "2027-03-17",
+     "rate": 4.5144
+    },
+    {
+     "date": "2027-04-28",
+     "rate": 4.6048
+    },
+    {
+     "date": "2027-06-09",
+     "rate": 4.7057
+    },
+    {
+     "date": "2027-07-28",
+     "rate": 4.746
+    },
+    {
+     "date": "2027-09-15",
+     "rate": 4.7803
+    },
+    {
+     "date": "2027-10-27",
+     "rate": 4.7862
+    },
+    {
+     "date": "2027-11-17",
+     "rate": 4.7367
+    }
+   ]
+  }
+ },
+ "contracts": [
+  {
+   "sym": "CBOT:ZQZ2026",
+   "month": "2026-12",
+   "price": 95.9325,
+   "implied": 4.0675,
+   "oi": 444356,
+   "vol": 406,
+   "thin": false,
+   "fit_bp": null
+  },
+  {
+   "sym": "CBOT:ZQF2027",
+   "month": "2027-01",
+   "price": 95.835,
+   "implied": 4.165,
+   "oi": 590957,
+   "vol": 2259,
+   "thin": false,
+   "fit_bp": 0.2
+  },
+  {
+   "sym": "CBOT:ZQG2027",
+   "month": "2027-02",
+   "price": 95.655,
+   "implied": 4.345,
+   "oi": 545712,
+   "vol": 6905,
+   "thin": false,
+   "fit_bp": 0.1
+  },
+  {
+   "sym": "CBOT:ZQH2027",
+   "month": "2027-03",
+   "price": 95.58,
+   "implied": 4.42,
+   "oi": 97853,
+   "vol": 1025,
+   "thin": false,
+   "fit_bp": -0.2
+  },
+  {
+   "sym": "CBOT:ZQJ2027",
+   "month": "2027-04",
+   "price": 95.49,
+   "implied": 4.51,
+   "oi": 234967,
+   "vol": 2341,
+   "thin": false,
+   "fit_bp": 0.1
+  },
+  {
+   "sym": "CBOT:ZQK2027",
+   "month": "2027-05",
+   "price": 95.425,
+   "implied": 4.575,
+   "oi": 115500,
+   "vol": 2245,
+   "thin": false,
+   "fit_bp": -0.0
+  },
+  {
+   "sym": "CBOT:ZQM2027",
+   "month": "2027-06",
+   "price": 95.375,
+   "implied": 4.625,
+   "oi": 35314,
+   "vol": 627,
+   "thin": false,
+   "fit_bp": 0.1
+  },
+  {
+   "sym": "CBOT:ZQN2027",
+   "month": "2027-07",
+   "price": 95.35,
+   "implied": 4.65,
+   "oi": 74820,
+   "vol": 580,
+   "thin": false,
+   "fit_bp": -0.1
+  },
+  {
+   "sym": "CBOT:ZQQ2027",
+   "month": "2027-08",
+   "price": 95.35,
+   "implied": 4.65,
+   "oi": 70835,
+   "vol": 450,
+   "thin": false,
+   "fit_bp": 0.0
+  },
+  {
+   "sym": "CBOT:ZQU2027",
+   "month": "2027-09",
+   "price": 95.36,
+   "implied": 4.64,
+   "oi": 12375,
+   "vol": 259,
+   "thin": false,
+   "fit_bp": -0.1
+  },
+  {
+   "sym": "CBOT:ZQV2027",
+   "month": "2027-10",
+   "price": 95.37,
+   "implied": 4.63,
+   "oi": 28153,
+   "vol": 176,
+   "thin": false,
+   "fit_bp": 0.0
+  },
+  {
+   "sym": "CBOT:ZQX2027",
+   "month": "2027-11",
+   "price": 95.41,
+   "implied": 4.59,
+   "oi": 19085,
+   "vol": 274,
+   "thin": false,
+   "fit_bp": -0.0
+  },
+  {
+   "sym": "CBOT:ZQZ2027",
+   "month": "2027-12",
+   "price": 95.45,
+   "implied": 4.55,
+   "oi": 7284,
+   "vol": 17,
+   "thin": false,
+   "fit_bp": -2.8
+  },
+  {
+   "sym": "CBOT:ZQF2028",
+   "month": "2028-01",
+   "price": 95.475,
+   "implied": 4.525,
+   "oi": 4973,
+   "vol": 18,
+   "thin": false,
+   "fit_bp": -0.3
+  },
+  {
+   "sym": "CBOT:ZQG2028",
+   "month": "2028-02",
+   "price": 95.51,
+   "implied": 4.49,
+   "oi": 1683,
+   "vol": 86,
+   "thin": false,
+   "fit_bp": 3.2
+  },
+  {
+   "sym": "CBOT:ZQH2028",
+   "month": "2028-03",
+   "price": 95.525,
+   "implied": 4.475,
+   "oi": 0,
+   "vol": 0,
+   "thin": true,
+   "fit_bp": null
+  }
+ ],
+ "betas": {
+  "tenors": [
+   [
+    1,
+    1.0
+   ],
+   [
+    2,
+    1.17
+   ],
+   [
+    3,
+    1.12
+   ],
+   [
+    5,
+    1.0
+   ],
+   [
+    10,
+    0.8
+   ],
+   [
+    20,
+    0.65
+   ],
+   [
+    30,
+    0.57
+   ]
+  ],
+  "window": "2023-12-29 to 2026-12-14",
+  "how": "beta of 4-week yield changes on the 1-year Treasury, weekly closes"
+ },
+ "buckets": [
+  {
+   "key": "gov-short",
+   "label": "Government & agency short < 3y",
+   "group": "Decide bucket (USD)",
+   "n": 185,
+   "dur": 1.38,
+   "years": 1.2,
+   "beta": 1.04
+  },
+  {
+   "key": "gov-mid",
+   "label": "Government & agency 3–10y",
+   "group": "Decide bucket (USD)",
+   "n": 163,
+   "dur": 4.41,
+   "years": 5.3,
+   "beta": 0.99
+  },
+  {
+   "key": "gov-long",
+   "label": "Government & agency > 10y",
+   "group": "Decide bucket (USD)",
+   "n": 75,
+   "dur": 9.22,
+   "years": 14.9,
+   "beta": 0.73
+  },
+  {
+   "key": "corp-short",
+   "label": "Corporate short < 3y",
+   "group": "Decide bucket (USD)",
+   "n": 3825,
+   "dur": 1.46,
+   "years": 1.6,
+   "beta": 1.1
+  },
+  {
+   "key": "corp-mid",
+   "label": "Corporate 3–10y",
+   "group": "Decide bucket (USD)",
+   "n": 5800,
+   "dur": 4.5,
+   "years": 5.3,
+   "beta": 0.99
+  },
+  {
+   "key": "corp-long",
+   "label": "Corporate > 10y",
+   "group": "Decide bucket (USD)",
+   "n": 3424,
+   "dur": 11.65,
+   "years": 21.0,
+   "beta": 0.64
+  },
+  {
+   "key": "US02Y",
+   "label": "2-year Treasury",
+   "group": "Treasury benchmark",
+   "yield": 4.715,
+   "dur": 1.89,
+   "years": 2,
+   "beta": 1.17
+  },
+  {
+   "key": "US05Y",
+   "label": "5-year Treasury",
+   "group": "Treasury benchmark",
+   "yield": 4.691,
+   "dur": 4.41,
+   "years": 5,
+   "beta": 1.0
+  },
+  {
+   "key": "US10Y",
+   "label": "10-year Treasury",
+   "group": "Treasury benchmark",
+   "yield": 4.851,
+   "dur": 7.85,
+   "years": 10,
+   "beta": 0.8
+  },
+  {
+   "key": "US30Y",
+   "label": "30-year Treasury",
+   "group": "Treasury benchmark",
+   "yield": 5.238,
+   "dur": 15.04,
+   "years": 30,
+   "beta": 0.57
+  }
+ ],
+ "headline": "Futures price about 2.0 more quarter-point hikes (+51 bp) by Jul 2027, from today's 4.00–4.25% target, then 13 bp of cuts by Nov 2027. Next meeting 27 Jan: 82% hike, 18% hold."
+}
