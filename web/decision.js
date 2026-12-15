@@ -1,4 +1,5 @@
-/* decision.js — "Decide" tab: read a bond as a choice (2026-12-09, branch bonds-decision).
+/* decision.js — "Decide" tab: read a bond as a choice (2026-12-09, branch bonds-decision; BUILD-DEC2 2026-12-15 added the
+   rate-path card (web/fedpath.js + data/fed_path.json) and the rating × maturity cushion grid).
    Government vs corporate × short (<3y) / intermediate (3–10y) / long (>10y); for each bond its country, years left, coupon,
    YTM / YTW, Macaulay + modified duration, convexity, DV01, the data's g-spread, and the yield of the SAME-CURRENCY
    government curve at the bond's own maturity (linear between TVC tenors) with the spread in bp. A plain-English read per
@@ -80,7 +81,8 @@
       if (!fin(yld)) noYield++;
       if (!fin(g(r, "dur"))) noDur++;
       if (!CURVES[ccy]) noCurve++;
-      const off = g(r, "official");
+      const off = g(r, "official"), dur = g(r, "dur");
+      const cush = fin(spr) && fin(dur) && dur >= 0.3 && fin(years) && years >= 0.5 && !perp ? spr / dur : null;
       return {
         i, sym: g(r, "sym"), desc, issuer: g(r, "issuer") || "", fam: g(r, "fam") || g(r, "prefix") || "", kind, ccy,
         country: g(r, "country") || "—", coupon: g(r, "coupon"), maturity: g(r, "maturity"), years, tenor, perp,
@@ -89,13 +91,19 @@
         frn: /\bFRN\b|float|fltg/i.test(desc), conv: /\bconv/i.test(desc), out: g(r, "out"), rating: off,
         rl: off && spLabel ? spLabel(off) : "", ig: fin(off) && off >= 660 && off < 760, distressed: !!g(r, "distressed"),
         secured: !!g(r, "secured"), venue: g(r, "venue"), pxsrc: g(r, "px_src"), pxdate: g(r, "px_date"),
+        cush, chg: g(r, "chg"), band: bandOf(off), cten: !fin(years) || perp ? null : years < 3 ? "c3" : years < 7 ? "c7" : years < 12 ? "c12" : "c99",
       };
     });
     STATS = { total: ROWS.length, noYears, noYield, noDur, noCurve, asOf: B.meta && B.meta.as_of };
   }
 
   /* ── state ── */
-  const S = { kind: "", tenor: "", ccy: "USD", country: "", grade: "", q: "", sort: "out", dir: -1, shown: 120, open: null };
+  const S = { kind: "", tenor: "", ccy: "USD", country: "", grade: "", q: "", sort: "out", dir: -1, shown: 120, open: null, band: "", cten: "", cmode: "med" };
+  /* rating × maturity cushion grid (BUILD-DEC2): official rating (S&P scale codes) in six bands, years in four */
+  const BANDS = [["aa", "AAA / AA", 720, 760], ["a", "A", 690, 720], ["bbb", "BBB", 660, 690], ["bb", "BB", 630, 660], ["b", "B", 600, 630], ["ccc", "CCC & below", 530, 600]];
+  const CTEN = [["c3", "under 3y"], ["c7", "3–7y"], ["c12", "7–12y"], ["c99", "12y +"]];
+  const BLAB = Object.fromEntries(BANDS.map(b => [b[0], b[1]])), CLAB = Object.fromEntries(CTEN);
+  function bandOf(code) { if (!fin(code)) return null; for (const b of BANDS) if (code >= b[2] && code < b[3]) return b[0]; return null; }
   const KIND = [["corp", "Corporate"], ["gov", "Government & agency"], ["", "Both"]];
   const TENOR = [["", "All tenors"], ["short", "Short < 3y"], ["mid", "Intermediate 3–10y"], ["long", "Long > 10y"]];
   const TLAB = { short: "Short · under 3 years", mid: "Intermediate · 3 to 10 years", long: "Long · over 10 years" };
@@ -109,6 +117,8 @@
     if (S.country && r.country !== S.country) return false;
     if (S.grade === "ig" && !r.ig) return false;
     if (S.grade === "hy" && r.ig) return false;
+    if (!ignore.includes("band") && S.band && r.band !== S.band) return false;
+    if (!ignore.includes("band") && S.cten && r.cten !== S.cten) return false;
     if (S.q) { const q = S.q.toLowerCase(); if (!(r.issuer.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q) || r.fam.toLowerCase() === q)) return false; }
     return true;
   };
@@ -207,6 +217,93 @@
       <polyline points="${line}" class="gl"/>${ext}${gdots}${sticks}${dots}<text x="${W - R}" y="${H - 3}" text-anchor="end" class="dim">years to maturity</text></svg></div>`;
   }
 
+  /* ── rating × maturity cushion grid (BUILD-DEC2, benchmark idea #6; Fidelity's yield-by-rating table + a break-even) ──
+     cushion = spread ÷ modified duration = bp the spread can widen over a year before the extra yield is used up.
+     Median: the cell's median bond. Highest: the single best cushion among bonds ≥ $100M outstanding, not flagged
+     distressed, spread under 1,500 bp (one bad print or a defaulted bond would otherwise own every cell). */
+  const HI_OK = r => !r.distressed && r.spr <= 1500 && (!fin(r.out) || r.out >= 1e8);
+  function cushCells() {
+    const base = ROWS.filter(r => r.kind === "corp" && fin(r.cush) && r.band && r.cten && match(r, "kind-tenor-grade-band"));
+    const cells = {};
+    for (const r of base) (cells[r.band + "|" + r.cten] ||= []).push(r);
+    const out = {};
+    for (const [k, rows] of Object.entries(cells)) {
+      const hi = rows.filter(HI_OK).reduce((a, r) => (!a || r.cush > a.cush ? r : a), null);
+      out[k] = { n: rows.length, c: median(rows.map(r => r.cush)), s: median(rows.map(r => r.spr)), d: median(rows.map(r => r.dur)), hi };
+    }
+    return { out, base };
+  }
+  function cushLede(out) {
+    const ok = (b, t) => out[b + "|" + t] && out[b + "|" + t].n >= 50 ? out[b + "|" + t] : null;   // the lede only reads well-filled cells
+    let big = null, step = null;
+    for (const [k, v] of Object.entries(out)) if (v.n >= 10 && (!big || v.n > big[1].n)) big = [k, v];
+    for (const [t] of CTEN) for (let i = 1; i < BANDS.length; i++) {
+      const a = ok(BANDS[i - 1][0], t), b = ok(BANDS[i][0], t);
+      if (a && b && a.c > 0 && b.c / a.c > (step ? step.x : 0)) step = { x: b.c / a.c, a, b, from: BANDS[i - 1][1], to: BANDS[i][1], t };
+    }
+    const parts = [];
+    if (big) { const [b, t] = big[0].split("|"), v = big[1]; parts.push(`The most common bond here, <b>${BLAB[b]} ${CLAB[t]}</b>, pays <b>${Math.round(v.s)} bp</b> over government bonds and absorbs <b>${Math.round(v.c)} bp</b> of widening in a year before that extra yield is gone`); }
+    if (step) parts.push(`the cheapest step down in rating is <b>${step.from} → ${step.to} ${CLAB[step.t]}</b>: cushion ${Math.round(step.a.c)} → <b>${Math.round(step.b.c)} bp</b> (${step.x.toFixed(1)}×)`);
+    return parts.length ? parts.join("; ") + "." : "No rated corporate bonds match these filters.";
+  }
+  function cushion() {
+    const { out, base } = cushCells();
+    const hiMode = S.cmode === "hi";
+    const vals = Object.values(out).map(v => (hiMode ? v.hi && v.hi.cush : v.c)).filter(v => fin(v) && v > 0);
+    const lmax = Math.log(Math.max(10, ...vals)), lmin = Math.log(Math.max(1, Math.min(...vals, 50)));
+    const asOf = STATS.asOf;
+    const head = `<div class="cz-h"></div>${CTEN.map(([, l]) => `<div class="cz-h">${l}</div>`).join("")}`;
+    const rows = BANDS.map(([b, lab]) => {
+      const br = base.filter(r => r.band === b && r.pxdate === asOf && fin(r.chg)), up = br.filter(r => r.chg > 0).length, dn = br.filter(r => r.chg < 0).length;
+      const bw = br.length ? `<span class="cz-br" title="${lab}: ${up.toLocaleString("en-US")} bonds up, ${dn.toLocaleString("en-US")} down on ${asOf} (FINRA-listed bonds with a price that session)"><i class="up" style="width:${(up / br.length * 100).toFixed(0)}%"></i><i class="dn" style="width:${(dn / br.length * 100).toFixed(0)}%"></i></span><small>▲${Math.round(up / br.length * 100)}% ▼${Math.round(dn / br.length * 100)}%</small>` : "";
+      const cells = CTEN.map(([t, tl]) => {
+        const v = out[b + "|" + t], on = S.band === b && S.cten === t;
+        if (!v) return `<div class="cz-c empty">—</div>`;
+        const val = hiMode ? v.hi && v.hi.cush : v.c;
+        const k = fin(val) && val > 0 ? Math.max(0, Math.min(1, (Math.log(val) - lmin) / ((lmax - lmin) || 1))) : 0;
+        const thin = v.n < 10;
+        const sub = hiMode ? (v.hi ? `${esc(v.hi.issuer.split(/[ ,]/)[0].slice(0, 12))} · ${Math.round(v.hi.spr)} bp` : "no bond qualifies")
+          : `${Math.round(v.s)} bp · ${v.n.toLocaleString("en-US")}`;
+        const tip = hiMode && v.hi ? `${v.hi.desc}\ncushion ${Math.round(v.hi.cush)} bp = spread ${Math.round(v.hi.spr)} bp ÷ mod dur ${n(v.hi.dur, 2)}\nclick to open this bond`
+          : `${lab} ${tl}: ${v.n} bonds\nmedian spread ${Math.round(v.s)} bp, median mod dur ${n(v.d, 1)}\nmedian cushion ${Math.round(v.c)} bp of widening a year${thin ? "\nthin: under 10 bonds" : ""}\nclick to list them`;
+        return `<button class="cz-c${on ? " on" : ""}${thin ? " thin" : ""}${k > 0.62 ? " dk" : ""}" data-cb="${b}" data-ct="${t}"${hiMode && v.hi ? ` data-csym="${esc(v.hi.sym)}"` : ""} style="--k:${(8 + k * 82).toFixed(0)}%" title="${esc(tip)}">
+          <b>${fin(val) ? Math.round(val).toLocaleString("en-US") : "—"}<small> bp</small></b><span>${sub}</span>${thin ? '<em>thin</em>' : ""}</button>`;
+      }).join("");
+      return `<div class="cz-rl"><b>${lab}</b>${bw}</div>${cells}`;
+    }).join("");
+    const pill = S.band || S.cten ? `<button class="cz-clear" data-cclear="1">${esc([BLAB[S.band], CLAB[S.cten]].filter(Boolean).join(" · "))} ✕</button>` : "";
+    const nb = base.filter(r => r.pxdate === asOf && fin(r.chg)), up = nb.filter(r => r.chg > 0).length, dn = nb.filter(r => r.chg < 0).length;
+    return `<p class="cz-lede">${cushLede(out)}</p>
+      <div class="cz-ctl"><span class="dz-chips" role="group" aria-label="cell value"><button data-cmode="med" class="${!hiMode ? "on" : ""}">Median</button><button data-cmode="hi" class="${hiMode ? "on" : ""}">Highest</button></span>
+        <span class="cz-key"><i></i>less cushion · more <i class="hi"></i></span>${pill}<span class="dim">${base.length.toLocaleString("en-US")} corporate bonds · ${hiMode ? "best single bond per cell (click opens it)" : "big number = median cushion, bp of widening a year · then median spread · bond count"}</span></div>
+      <div class="cz-grid">${head}${rows}</div>
+      <p class="note cz-foot"><b>Cushion</b> = spread over the same-currency government yield ÷ modified duration: a bond paying 100 bp with duration 4 can see its spread widen 25 bp over a year before it earns no more than the government bond. Bonds with under 6 months left are left out (their duration is near zero, so the ratio explodes). <b>Highest</b> = the best single bond per cell among issues ≥ $100M outstanding, not flagged distressed, spread under 1,500 bp. <b>Breadth</b> (bar under each rating): bonds whose price rose vs fell in the latest session (${esc(asOf || "—")}): ${up.toLocaleString("en-US")} up, ${dn.toLocaleString("en-US")} down across this grid. Bond list, identifiers and TRACE prints: <b>FINRA</b> (via TradingView); latest-session prices: IBKR marks; ratings: the official (S&amp;P-scale) rating. Descriptive only.</p>`;
+  }
+
+  /* ── rate path (BUILD-DEC2, benchmark idea #3): web/fedpath.js draws it; buckets follow the page's filters (USD) ── */
+  let FED = null, FEDP = null;
+  const ensureFed = () => (FEDP ||= fetch("data/fed_path.json").then(r => (r.ok ? r.json() : null)).catch(() => null).then(d => (FED = d)));
+  function fedBuckets() {
+    if (!FED || !window.FedPath) return null;
+    const base = ROWS.filter(r => r.ccy === "USD" && r.tenor && !r.perp && fin(r.dur) && match(r, "kind-tenor-band"));
+    const out = [];
+    for (const k of ["gov", "corp"]) for (const t of ["short", "mid", "long"]) {
+      const rows = base.filter(r => r.kind === k && r.tenor === t);
+      if (rows.length < 3) continue;
+      const d = median(rows.map(r => r.dur)), y = median(rows.map(r => r.years));
+      out.push({ key: k + "-" + t, label: `${k === "gov" ? "Gov & agency" : "Corporate"} ${t === "short" ? "< 3y" : t === "mid" ? "3–10y" : "> 10y"}`, group: S.q ? `${S.q} · USD bonds` : "Decide buckets · USD", n: rows.length, dur: d, years: y, beta: window.FedPath.betaAt(FED, y) });
+    }
+    return out.concat((FED.buckets || []).filter(b => b.group === "Treasury benchmark"));
+  }
+  function drawFed() {
+    const el = MAIN && MAIN.querySelector("#dz-fed");
+    if (!el || !window.FedPath) return;
+    if (!FED) { el.innerHTML = '<p class="dim">loading the rate path…</p>'; ensureFed().then(() => { if (FED) drawFed(); else el.innerHTML = '<p class="dim">Rate path not available (data/fed_path.json missing).</p>'; }); return; }
+    window.FedPath.render(el, FED, { key: "decide", buckets: fedBuckets(), noHead: false,
+      bucketNote: S.ccy && S.ccy !== "USD" ? `the Fed path moves USD rates — showing USD bonds (your filter is ${esc(S.ccy)})` : "medians of the bonds your filters select · plus Treasury benchmarks",
+      more: ` · public page: <a href="/macro/fed-path/" target="_blank" rel="noopener">markets.digantdc.com/macro/fed-path/</a>` });
+  }
+
   /* ── the table ── */
   const LOCK = { none: ["none in data", "No lock-in in the data; sellable before maturity at the market price, liquidity permitting. No call/put terms in the data."],
     call: ["callable?", "Inferred: yield-to-worst below yield-to-maturity, or 'callable/redeemable' in the description. Call dates are not in the data. No lock-in on the holder."],
@@ -227,6 +324,7 @@
     ["dv01", "DV01 /1M", "Value of 1 bp per 1M face, in the bond's own currency (= DV01 price points × 10,000)", r => r.dv01],
     ["govy", "Gov yld", "Same-currency government yield at the bond's own maturity (linear between TVC tenors)", r => r.gov && r.gov.y],
     ["spr", "vs gov bp", "Bond yield (YTW, else YTM) minus that government yield, basis points", r => r.spr],
+    ["cush", "Cushion bp", "Spread ÷ modified duration: how many bp the spread can widen over a year before the extra yield over government bonds is gone (bonds with 6+ months left)", r => r.cush],
     ["gs", "G-spr bp", "The data's g-spread (pipeline/build.py spread_check; TradingView's when they agree within 75 bp)", r => r.gs],
     ["out", "Size", "Amount outstanding (USD) — a rough liquidity guide; traded volume is not in this tape", r => r.out],
     ["lock", "Lock-in", "From the data only — see the note under the table", r => r.lock],
@@ -239,7 +337,7 @@
       <td>${r.perp ? "perp" : n(r.years, 1)}</td><td>${n(r.coupon, 3)}</td><td>${pct(r.ytm)}</td><td>${pct(r.ytw)}</td>
       <td>${n(r.mac, 2)}</td><td>${n(r.dur, 2)}${r.dsrc === "calc" ? '<span class="dim" title="rebuilt from the coupon schedule">≈</span>' : ""}</td><td>${n(r.cvx, 1)}</td><td>${fin(r.dv01) ? Math.round(r.dv01 * 10000).toLocaleString("en-US") : NA}</td>
       <td title="${r.gov ? esc(`${CCY_GOV[r.ccy][1]} at ${n(r.years, 2)}y: ${r.gov.how}; nearest quoted ${r.gov.near} ${r.gov.nearY.toFixed(3)}%`) : ""}">${r.gov ? pct(r.gov.y) : NA}</td>
-      <td class="sp ${fin(r.spr) ? (r.spr < 0 ? "neg" : "") : ""}">${fin(r.spr) ? sbp(r.spr) : NA}</td><td class="dim">${fin(r.gs) ? sbp(r.gs) : NA}</td>
+      <td class="sp ${fin(r.spr) ? (r.spr < 0 ? "neg" : "") : ""}">${fin(r.spr) ? sbp(r.spr) : NA}</td><td>${fin(r.cush) ? Math.round(r.cush).toLocaleString("en-US") : NA}</td><td class="dim">${fin(r.gs) ? sbp(r.gs) : NA}</td>
       <td>${bigM(r.out)}</td><td class="l"><span class="dz-lock ${r.lock}" title="${esc(LOCK[r.lock][1])}">${LOCK[r.lock][0]}</span></td></tr>`;
     return on ? tr + `<tr class="dz-read-row"><td colspan="${COLS.length}"><div class="dz-readbox">${read(r)}<p class="dim">Descriptive only — not a recommendation or an order. Price ${n(r.price, 3)} (${esc(r.pxsrc || "")}, ${esc(r.pxdate || "")}) · ${esc(r.venue || "")} · ${esc(r.sym)}</p></div></td></tr>` : tr;
   }
@@ -269,7 +367,7 @@
     const corp = rows.filter(r => r.kind === "corp"), gs = median(corp.map(r => r.spr)), y = median(rows.map(r => r.yld)), d = median(rows.map(r => r.dur));
     const what = S.q ? `<b>${esc(S.q)}</b>` : S.kind === "gov" ? "Government &amp; agency bonds" : S.kind === "corp" ? "Corporate bonds" : "Bonds";
     if (!rows.length) return `${what}: none match these filters.`;
-    return `${what}${S.ccy ? ` in ${esc(S.ccy)}` : ""}${S.tenor ? `, ${TLAB[S.tenor].toLowerCase()}` : ""}: <b>${rows.length.toLocaleString("en-US")}</b> bonds, median yield <b>${pct(y)}</b>` +
+    return `${what}${S.ccy ? ` in ${esc(S.ccy)}` : ""}${S.tenor ? `, ${TLAB[S.tenor].toLowerCase()}` : ""}${S.band ? `, rated ${BLAB[S.band]}` : ""}${S.cten ? `, ${CLAB[S.cten]} to maturity` : ""}: <b>${rows.length.toLocaleString("en-US")}</b> bonds, median yield <b>${pct(y)}</b>` +
       (fin(d) ? `, median modified duration <b>${n(d, 1)}</b> (a 1-point rise in yields ≈ −${n(d, 1)}% price)` : "") +
       (fin(gs) ? `; corporates pay a median <b>${sbp(gs)} bp</b> over the same-maturity government bond — that gap is the credit spread.` : ".");
   }
@@ -291,11 +389,14 @@
         ${yardstick()}
         <h3 class="dz-sub">Where the yield and the risk sit <span class="cnt">medians · click a box to list it · same filters as the table except type and tenor · perpetuals left out</span></h3>
         ${grid()}</section>
+      <section class="card"><h3>Rate path: what the futures price, meeting by meeting <span class="cnt">CBOT 30-Day Fed Funds futures · implied rate, odds and the price hit for each bucket</span></h3><div id="dz-fed"></div></section>
+      <section class="card"><h3>Credit cushion by rating × maturity <span class="cnt">spread ÷ duration = bp of widening a bond can absorb in a year · click a cell to list it</span></h3>${cushion()}</section>
       ${S.q && famSet.size <= 3 ? `<section class="card"><h3>${esc(S.q)} against the government curve <span class="cnt">each dot one bond; the vertical gap to the line is its spread</span></h3>${chart(rows)}</section>` : ""}
       <section class="card"><h3>Bonds <span class="cnt">${rows.length.toLocaleString("en-US")} · click a row for the plain-English read · click a header to sort</span></h3>
         ${table(rows)}
         <p class="note dz-foot"><b>Lock-in.</b> None of these bonds carries a holding lock-in in the data: listed bonds can be sold any trading day at the market price, liquidity permitting — holding to maturity is what earns the quoted yield; selling earlier earns whatever the price is then. The data has no call or put schedule: "callable?" is inferred from yield-to-worst below yield-to-maturity or "callable / redeemable" in the description; "perpetual" bonds have no maturity date.
         <br><b>Gaps.</b> ${STATS.noYears.toLocaleString("en-US")} of ${STATS.total.toLocaleString("en-US")} bonds have no maturity in years (left out of the tenor boxes) · ${STATS.noYield.toLocaleString("en-US")} have no yield (price-only listings) · ${STATS.noDur.toLocaleString("en-US")} have no duration, convexity or DV01 (shown as —, not estimated) · ${STATS.noCurve.toLocaleString("en-US")} are in a currency with no government curve in the data (no matched spread) · traded volume is not in this tape, so size outstanding stands in for liquidity.</p></section>`;
+    drawFed();
   }
 
   function wire() {
@@ -306,7 +407,17 @@
       if (b && b.closest("#dz-root")) {
         if (b.dataset.ex != null) { S.q = b.dataset.ex; if (b.dataset.exk) S.kind = b.dataset.exk; [S.sort, S.dir] = S.q ? ["years", 1] : ["out", -1]; S.shown = 120; S.open = null; return draw(); }
         for (const k of ["kind", "tenor", "grade"]) if (b.dataset[k] != null) { S[k] = b.dataset[k]; S.shown = 120; return draw(); }
-        if (b.classList.contains("dz-cell")) { S.kind = b.dataset.k; S.tenor = b.dataset.t; S.shown = 120; draw(); MAIN.querySelector("table.dz-t")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+        if (b.dataset.cmode) { S.cmode = b.dataset.cmode; return draw(); }
+        if (b.dataset.cclear) { S.band = ""; S.cten = ""; S.shown = 120; return draw(); }
+        if (b.dataset.cb) {
+          S.band = b.dataset.cb; S.cten = b.dataset.ct; S.kind = "corp"; S.tenor = ""; S.grade = ""; S.shown = 120;
+          if (b.dataset.csym) { S.open = b.dataset.csym; [S.sort, S.dir] = ["cush", -1]; } else { S.open = null; [S.sort, S.dir] = ["cush", -1]; }
+          draw();
+          const tgt = S.open ? MAIN.querySelector(`tr[data-sym="${CSS.escape(S.open)}"]`) : MAIN.querySelector("table.dz-t");
+          (tgt || MAIN.querySelector("table.dz-t"))?.scrollIntoView({ behavior: "smooth", block: S.open ? "center" : "start" });
+          return;
+        }
+        if (b.classList.contains("dz-cell")) { S.kind = b.dataset.k; S.tenor = b.dataset.t; S.band = ""; S.cten = ""; S.shown = 120; draw(); MAIN.querySelector("table.dz-t")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
         if (b.classList.contains("dz-more")) { S.shown += 120; return draw(); }
       }
       const th = t.closest("th[data-s]");
@@ -338,7 +449,7 @@
   function mount(main, route, ctx) {
     MAIN = main;
     const hp = new URLSearchParams(location.hash.replace(/^#/, ""));
-    for (const k of ["q", "kind", "tenor", "ccy", "country", "grade", "open"]) if (hp.has(k)) S[k] = hp.get(k);
+    for (const k of ["q", "kind", "tenor", "ccy", "country", "grade", "open", "band", "cten", "cmode"]) if (hp.has(k)) S[k] = hp.get(k);
     if (hp.has("q")) [S.sort, S.dir] = S.q ? ["years", 1] : ["out", -1];
     main.innerHTML = `<div id="dz-root"><div class="loading">loading bonds.json (10 MB, parsed once)…</div></div>`;
     if (WIRED !== main) { wire(); WIRED = main; }
@@ -404,7 +515,24 @@
   #dz-root .dz-lock.call{color:var(--amber);border:1px solid var(--amber)}#dz-root .dz-lock.perp{color:var(--violet);border:1px solid var(--violet)}
   #dz-root .dz-more{margin:8px 0 0;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel2);color:var(--text);cursor:pointer}
   #dz-root .dz-foot{margin-top:10px}
-  @media (max-width:900px){#dz-root .dz-grid{grid-template-columns:1fr}#dz-root .dz-h{display:none}}`;
+  @media (max-width:900px){#dz-root .dz-grid{grid-template-columns:1fr}#dz-root .dz-h{display:none}}
+  #dz-root .cz-lede{margin:0 0 8px;font-size:13.5px;line-height:1.5}
+  #dz-root .cz-ctl{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:11.5px;margin:0 0 8px}
+  #dz-root .cz-key{display:inline-flex;align-items:center;gap:5px;color:var(--muted)}#dz-root .cz-key i{width:14px;height:10px;border-radius:2px;background:color-mix(in srgb,var(--accent) 10%,var(--panel))}#dz-root .cz-key i.hi{background:color-mix(in srgb,var(--accent) 88%,var(--panel))}
+  #dz-root .cz-clear{padding:2px 9px;border:1px solid var(--accent);border-radius:999px;background:transparent;color:var(--accent);font-size:11.5px;cursor:pointer}
+  #dz-root .cz-grid{display:grid;grid-template-columns:minmax(78px,130px) repeat(4,minmax(0,1fr));gap:4px}
+  #dz-root .cz-h{font-size:11px;color:var(--muted);font-weight:600;text-align:center;padding:0 2px}
+  #dz-root .cz-rl{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:12px;min-width:0}#dz-root .cz-rl small{font-size:9.5px;color:var(--muted);white-space:nowrap}
+  #dz-root .cz-br{display:flex;height:5px;border-radius:3px;overflow:hidden;background:var(--track);max-width:90px;gap:1px}#dz-root .cz-br i{display:block;height:100%}#dz-root .cz-br .up{background:var(--green)}#dz-root .cz-br .dn{background:var(--red)}
+  #dz-root .cz-c{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:56px;padding:5px 3px;border:1px solid transparent;border-radius:6px;background:color-mix(in srgb,var(--accent) var(--k),var(--panel));color:var(--text);cursor:pointer;font:inherit;min-width:0}
+  #dz-root .cz-c.dk{color:#fff}#dz-root .cz-c.dk span{color:rgba(255,255,255,.85)}
+  #dz-root .cz-c b{font:650 17px/1.15 var(--mono);letter-spacing:-.3px}#dz-root .cz-c b small{font-size:10px;font-weight:400}
+  #dz-root .cz-c span{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  #dz-root .cz-c:hover{border-color:var(--line2)}#dz-root .cz-c.on{border-color:var(--text);box-shadow:inset 0 0 0 1px var(--text)}
+  #dz-root .cz-c.thin{border:1px dashed var(--line2);opacity:.75}#dz-root .cz-c em{position:absolute;top:2px;right:4px;font-size:9px;font-style:normal;opacity:.8}
+  #dz-root .cz-c.empty{background:transparent;border:1px dashed var(--line);color:var(--muted);cursor:default}
+  #dz-root .cz-foot{margin-top:10px}
+  @media (max-width:640px){#dz-root .cz-grid{grid-template-columns:62px repeat(4,minmax(0,1fr));gap:3px}#dz-root .cz-c b{font-size:14px}#dz-root .cz-c span{font-size:9px}#dz-root .cz-rl b{font-size:11px}#dz-root .cz-h{font-size:10px}}`;
   const st = document.createElement("style");
   st.id = "bond-decision-css";
   st.textContent = css;

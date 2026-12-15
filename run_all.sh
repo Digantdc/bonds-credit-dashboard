@@ -89,6 +89,13 @@ fi
 if [[ -z "$OFFLINE" ]]; then
   "$PY" "$DIR/pipeline/stress_watch.py" 2>&1 | tail -n 2 | tee -a "$LOG" || true
 fi
+# Rate path (BUILD-DEC2, 2026-12-15): CBOT 30-Day Fed Funds futures (ZQ) -> web/data/fed_path.json (meeting-by-meeting implied
+# rate, FedWatch-style odds, bucket price hits) for the Decide tab and the public /macro/fed-path/ page. One scanner call + ~19
+# short TradingView websocket sessions + the federalreserve.gov FOMC calendar, all free. Never fatal; a failed pull keeps the
+# last good file. Runs after bonds.json / curve.json / curve_hist.json are rebuilt (it reads their durations and betas).
+if [[ -z "$OFFLINE" ]]; then
+  "$PY" "$DIR/pipeline/fed_path.py" 2>&1 | tail -n 1 | tee -a "$LOG" || true
+fi
 # Publish (2026-10-14): the public /bonds/ section only moved when the cockpit next published (the 21:00 gap job),
 # so markets.digantdc.com/bonds/ ran ~11 h behind this job every day. The cockpit's deploy_public.sh copies bonds/data
 # with everything else (data files only while its .deploy-hold is up) — never fatal for the bonds run.

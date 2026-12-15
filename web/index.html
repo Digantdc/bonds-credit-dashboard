@@ -47,7 +47,9 @@
 <script src="surface3d.js?v=10"></script>
 <script src="bond_views.js?v=3"></script>
 <!-- Decide tab (government vs corporate × tenor, spread vs same-maturity government yield, plain-English read): decision.js, hooked by renderDecide in app.js -->
-<script src="decision.js?v=3"></script>
+<!-- Rate path (BUILD-DEC2): fedpath.js draws data/fed_path.json (pipeline/fed_path.py) on Decide and on /macro/fed-path/ -->
+<script src="fedpath.js?v=1"></script>
+<script src="decision.js?v=4"></script>
 <link rel="stylesheet" href="sovereign.css?v=2">
 <script type="module" src="sovereign.js?v=7"></script>
 <script type="module" src="app.js?v=26"></script>
