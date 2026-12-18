@@ -117,6 +117,12 @@ BLACKOUT = ((23, 35), (3, 45), (4, 30), (5, 30), (12, 0))
 BLACKOUT_MIN = 20
 REVERIFY_DAYS = 30
 FAMILY_MAX_AGE_DAYS = 6
+# IB re-keyed issuer symbols on 2026-11-21 (NAVI -> NAVINT, SCHNO -> VENDNO, KCN -> KINGLD): the old symbol answered
+# with 0-4 lines and the new one was rejected because the TradingView issuer-name check can no longer answer (the bond
+# screener is gated since 2026-11-19). A family keeping < FAMILY_KEEP of the live lines the promoted file shows for
+# it has collapsed: the crawl re-resolves its company at once, and the export holds the promoted rows for HOLD_DAYS.
+FAMILY_KEEP = 0.5
+HOLD_DAYS = 42
 GIANT_LINES = 5000
 MAIN_TIMEOUT = 30.0
 MAX_CCY_QUERIES = 8
@@ -406,12 +412,13 @@ def tv_issuer_names(isins: list[str]) -> dict[str, str]:
     sys.path.insert(0, str(HERE))
     import tv_bonds  # noqa: E402
     out: dict[str, str] = {}
+    asked = set(isins)
     for i in range(0, len(isins), 400):
         pl = tv_bonds.post(tv_bonds.BOND_URL, {"columns": ["isin", "bond_issuer"],
                                                "filter": [{"left": "isin", "operation": "in_range",
                                                            "right": isins[i:i + 400]}], "range": [0, 4000]})
         for d in pl.get("data", []):
-            if d["d"][0] and d["d"][1]:
+            if d["d"][0] in asked and d["d"][1]:    # the gated screener answers any filter with a fixed teaser
                 out[d["d"][0]] = d["d"][1]
     return out
 
@@ -1209,6 +1216,7 @@ class Crawler:
         self.giants: dict[str, str] = giant_registry(store)
         self.suspects = {s for s, v in learnt_giants().items() if v.get("suspect") and not v.get("giant")}
         self.live_claims = live_claims_by_ck()
+        self.prior_fam = live_isins_by_family(today=today)
         self.unclaim = read_json(STATE / "unclaim.json", {}) or {}
         self.stats: Counter = Counter()
 
@@ -1231,6 +1239,15 @@ class Crawler:
 
     def is_financial(self, ck: str | None) -> bool:
         return ck is not None and self.u.rows.get(ck, {}).get("sector") == "Financials"
+
+    def collapsed(self, ck: str, prev: dict | None) -> bool:
+        """Its IB families now keep < FAMILY_KEEP of the live lines the promoted file shows for it (IB re-keyed the
+        issuer symbol, 11-21) -> re-resolve now instead of reusing the resolution for REVERIFY_DAYS."""
+        if not prev or prev.get("status") != "ok":
+            return False
+        syms = prev.get("syms") or []
+        had = sum(len(self.prior_fam.get(s, ())) for s in syms)
+        return had >= 2 and sum(self.s.families.get(s, {}).get("n_kept", 0) for s in syms) < FAMILY_KEEP * had
 
     def prior_syms(self, ck: str, prev: dict | None) -> list[str]:
         """IB symbols this company already owned (last ok resolution + the promoted ibkr.json) whose
@@ -1425,7 +1442,8 @@ class Crawler:
             self.s.put_resolve(ck, {"status": "giant_skip", "why": why, "checked": self.today, "seed_hash": shash})
             return "giant_skip"
         if prev and self._age_days(prev.get("checked")) <= self.reverify_days and prev.get("seed_hash") == shash \
-                and prev.get("status") not in ("deferred", "error") and prev.get("status") not in self.retry:
+                and prev.get("status") not in ("deferred", "error") and prev.get("status") not in self.retry \
+                and not self.collapsed(ck, prev):
             if prev["status"] == "ok":
                 for sym in prev["syms"]:
                     await self.ensure_family(sym, ck)
@@ -1467,6 +1485,14 @@ class Crawler:
                 lines = self.raw_cache.get(sym)
                 if lines is None:
                     lines = self.s.load_lines(sym) if self._fresh_family(sym) else await self.raw_family(sym, ck)
+                had = set().union(*(self.prior_fam.get(p, set()) for p in prior)) | {
+                    ln[L_ISIN] for p in prior for ln in self.s.load_lines(p) or [] if ln[L_ISIN]}
+                common = sorted({ln[L_ISIN] for ln in lines or [] if ln[L_ISIN]} & had)
+                if common:
+                    accepted[sym] = ("isin_seed+rekey", accepted[sym][1] + f" rekey:{common[0]}+{len(common) - 1}")
+                    log.info("%s: new seed symbol %s carries %d of its earlier IB lines -> accepted (IB re-key)",
+                             ck, sym, len(common))
+                    continue
                 ok, why = (False, "") if not self.tv_names else await asyncio.to_thread(
                     verify_by_names, lines or [], self.u.rows[ck].get("name", ""), sym, self.tv_names)
                 self.stats["tv_name_checks"] += 1
@@ -1710,6 +1736,76 @@ def live_claims_by_ck(path: Path | None = None) -> dict[str, set]:
     return out
 
 
+def live_isins_by_family(path: Path | None = None, today: str | None = None) -> dict[str, set]:
+    """issuer_key -> ISINs of the promoted ibkr.json rows of that IB family still live on `today`."""
+    d = read_json(path or (SRC_DIR / "ibkr.json"), {}) or {}
+    out: dict[str, set] = defaultdict(set)
+    for r in d.get("rows", []):
+        if not r.get("isin") or not r.get("issuer_key") or (today and r.get("maturity")
+                                                             and str(r["maturity"])[:10] <= today):
+            continue
+        out[r["issuer_key"]].add(r["isin"])
+    return out
+
+
+def hold_collapsed(rows: list[dict], stats: dict, live_rows: list[dict], today: str, cks_ok=None,
+                   also_have=(), prior_since: dict | None = None) -> int:
+    """A family that answered with < FAMILY_KEEP of the live lines the promoted file shows for it (IB re-keyed the
+    issuer symbol) keeps those promoted rows - live, and listed under no other family of this export - for HOLD_DAYS
+    after the collapse was first seen (held.since, kept across exports via the promoted rows and prior_since = the
+    staged file this export replaces). Held rows carry held = {family, had, got, since}; a held row keeps its price
+    only while that bar is <= TV_PX_MAX_AGE_DAYS old (the hold keeps the bond, not a stale quote). After HOLD_DAYS
+    the loss reaches the promote QA as dropped:ibkr_family_collapsed."""
+    have = {r.get("isin") for r in rows} | {r.get("conid") for r in rows} | set(also_have)
+    prior_since = prior_since or {}
+    by_sym: dict[str, list] = defaultdict(list)
+    for r in live_rows:
+        if r.get("issuer_key") and (r.get("maturity") is None or str(r["maturity"])[:10] > today):
+            by_sym[r["issuer_key"]].append(r)
+    t = dt.date.fromisoformat(today)
+    n = 0
+    for sym, prev in sorted(by_sym.items()):
+        st = stats.get(sym)
+        if not st or st.get("giant") or len(prev) < 2 or (st.get("rows") or 0) >= FAMILY_KEEP * len(prev):
+            continue
+        since = min([str((r.get("held") or {}).get("since") or st.get("fetched") or today) for r in prev]
+                    + ([str(prior_since[sym])] if prior_since.get(sym) else []))[:10]
+        try:
+            if (t - dt.date.fromisoformat(since)).days > HOLD_DAYS:
+                continue
+        except ValueError:
+            continue
+        k = 0
+        for r in prev:
+            if (r.get("isin") and r["isin"] in have) or (r.get("conid") and r["conid"] in have) \
+                    or (cks_ok is not None and r.get("ck") not in cks_ok):
+                continue
+            h = dict(r, held={"family": sym, "had": len(prev), "got": st.get("rows") or 0, "since": since})
+            try:
+                if h.get("price") and (t - dt.date.fromisoformat(str(h["price"].get("date"))[:10])).days > TV_PX_MAX_AGE_DAYS:
+                    h["price"] = None
+            except (TypeError, ValueError):
+                h["price"] = None
+            rows.append(h)
+            have |= {r.get("isin"), r.get("conid")}
+            k += 1
+        if k:
+            log.info("export: family %s answered %s of %d live lines (fetched %s, collapse since %s) -> %d promoted "
+                     "rows held", sym, st.get("rows") or 0, len(prev), st.get("fetched"), since, k)
+        n += k
+    return n
+
+
+def held_since(path: Path | None = None) -> dict[str, str]:
+    """family -> the earliest held.since in an ibkr.json (the staged file an export replaces)."""
+    out: dict[str, str] = {}
+    for r in (read_json(path or OUT, {}) or {}).get("rows", []):
+        h = r.get("held") or {}
+        if h.get("family") and h.get("since"):
+            out[h["family"]] = min(out.get(h["family"], h["since"]), h["since"])
+    return out
+
+
 def live_owners(path: Path | None = None) -> dict[str, str]:
     """issuer_key -> ck in the live (promoted) ibkr.json, so a re-export never moves a family between lines."""
     d = read_json(path or (SRC_DIR / "ibkr.json"), {}) or {}
@@ -1743,6 +1839,9 @@ def master_owners(path: Path | None = None) -> dict[str, str]:
             isin = (b or {}).get("isin") or (key if re.match(r"^[A-Z]{2}[A-Z0-9]{9}\d$", key or "") else None)
             if isin:
                 out.setdefault(isin, ck)
+            for alt in (b or {}).get("alt") or ():     # twins the master already merged into this bond: 1928.HK's
+                if isinstance(alt, str) and re.match(r"^[A-Z]{2}[A-Z0-9]{9}\d$", alt):   # Reg S USG7801RAD10
+                    out.setdefault(alt, ck)
     return out
 
 
@@ -1856,6 +1955,9 @@ def do_export() -> dict:
     rows = [r for r in all_rows if r["issuer_key"] not in giant_syms]
     giant_rows = [r for r in all_rows if r["issuer_key"] in giant_syms]
     del all_rows
+    n_hold = hold_collapsed(rows, stats, (read_json(SRC_DIR / "ibkr.json", {}) or {}).get("rows", []), today,
+                            set(uni_rows), {x for r in giant_rows for x in (r.get("isin"), r.get("conid")) if x},
+                            held_since())
     price_twins(rows, prices)
     n_held = hold_twins(rows, mown) + hold_twins(giant_rows, mown)
     us = {ck for ck, r in uni_rows.items() if r["region"] == "United States"}
@@ -1867,7 +1969,7 @@ def do_export() -> dict:
         "n_issuers": len(stats), "n_companies": len(ok),
         "n_companies_us": sum(1 for ck in ok if ck in us), "n_companies_nonus": sum(1 for ck in ok if ck not in us),
         "n_priced": sum(1 for r in rows if r["price"]),
-        "n_ck_from_master": sum(1 for r in rows if r.get("ck_ib")), "n_twin_held": n_held,
+        "n_ck_from_master": sum(1 for r in rows if r.get("ck_ib")), "n_twin_held": n_held, "n_held": n_hold,
         "n_priced_tv": sum(1 for r in rows if r["price"] and r["price"].get("src") == "tv"),
         "n_priced_ibkr": sum(1 for r in rows if r["price"] and r["price"].get("src") == "ibkr"),
         "n_giant_rows": len(giant_rows), "giant_issuers": sorted(giant_syms),
@@ -2218,7 +2320,8 @@ def plan_crawl(uni: Universe, store: Store, cks: list[str], retry: set, industri
         if cr.bank_suspect(ck):
             kind = "bank_snapshot" if prev and prev.get("status") == "ok" else "bank_skip"
         elif prev and cr._age_days(prev.get("checked")) <= reverify_days and prev.get("seed_hash") == ev.seed_hash() \
-                and prev.get("status") not in ("deferred", "error") and prev.get("status") not in retry:
+                and prev.get("status") not in ("deferred", "error") and prev.get("status") not in retry \
+                and not cr.collapsed(ck, prev):
             kind = "reuse_" + str(prev.get("status"))
         elif not uni.ticker_path(ck) and not ev.seeds:
             kind = "no_seed"

@@ -465,7 +465,8 @@ def alert(title: str, message: str, key: str) -> bool:
 
 def _fmt_loss(x):
     return (f"- {x['ck']} `{x['id']}` {x.get('desc') or ''}: **{x['reason']}**"
-            + (f" -> {x['to']} ({x.get('ck_by')})" if x.get("to") else ""))
+            + (f" -> {x['to']} ({x.get('ck_by')})" if x.get("to") else "")
+            + (f" — {x['evidence']}" if x.get("evidence") else ""))
 
 
 def report_md(day: str, base_info: dict, control: dict, results: dict) -> str:
@@ -500,6 +501,9 @@ def report_md(day: str, base_info: dict, control: dict, results: dict) -> str:
                      f"{rep['rows']['after']:,}; losses "
                      f"{rep['losses']['n']} {rep['losses']['by_reason']}; FIRDS bonds {rep['attribution']['firds_bonds']:,},"
                      f" attribution errors {rep['attribution']['errors']} (control {r.get('control_attr_errors')}).\n")
+            ev = rep["losses"].get("explained_by_evidence")
+            if ev:
+                L.append(f"Named by evidence (bond_qa.explain; rows in promote_qa_{day}.json evidence_rows): {ev}\n")
             nu = r.get("new_unexplained") or []
             if nu:
                 L.append(f"### New unexplained losses ({len(nu)})\n")
@@ -528,6 +532,7 @@ def _lite(rep: dict | None) -> dict | None:
                                "spots", "moves") if k in rep}
     out["losses"] = {k: v for k, v in rep["losses"].items() if k != "rows"}
     out["losses"]["not_explained_rows"] = [x for x in rep["losses"]["rows"] if x["reason"] not in QA.EXPLAINED][:500]
+    out["losses"]["evidence_rows"] = [x for x in rep["losses"]["rows"] if x.get("evidence")][:1000]
     out["attribution"] = {k: v for k, v in rep["attribution"].items() if k not in ("override_rows", "tv_family_parent")}
     return out
 

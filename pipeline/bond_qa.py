@@ -19,6 +19,31 @@ nightly job or the website reads is touched. Pure file reads, no network.
                       one note collapsing onto one; the merged ids sit in bond.alt / bond.alt_ids)  explained
      moved            on another company for none of the reasons above                           UNEXPLAINED
      dropped:<why>    gone from the master (structured, under_usd50m, unjoined, ...)             UNEXPLAINED
+   Since 2026-12-17 (lane dq-bonds) explain() names the lifecycle events behind a bond that a refreshed source stopped
+   listing (left as dropped:missing / moved above), each only on evidence, and only from the pull the candidate came from:
+     matured          gone everywhere and its maturity date has passed (refreshed lists drop expired lines)   explained
+     redeemed         gone everywhere and its register says so: not on the ESMA/FCA FIRDS register any more,  explained
+                      terminated on every venue or CALLED (on a past date) in the FIRDS name
+                      (data/firds_work/firds.sqlite, only when it holds the candidate's own full file);
+                      TPEx outstanding 0 or not in TPEx's issue datasets (state/bond_coverage/apac_cache/taiwan,
+                      only when fetched the day the candidate was built).
+                      Void when more than MASS_GONE of the register's live rows vanish at once (a partial pull)
+     amount_cut       the register still lists it, with an issued amount cut below the USD 50M floor          explained
+                      (partial conversion / buy-back)
+     near_floor       dropped:under_usd50m: the live pack showed it at >= USD 50M and the same official amount  explained
+                      (not USD) is worth NEAR_FLOOR..1x of that and under the floor at today's FX - an FX move
+                      across the master's size rule, not a broken pull
+     reclassified     the register still lists it, now under a CFI class the FIRDS source never keeps         explained
+                      (DA asset-backed, DS/DE structured, ...: covered notes re-filed as DA on 12-12)
+     same_terms       gone everywhere; the candidate brings the company a NEW id (in no live copy of the      explained
+                      replaced files, not on the baseline row) with the same coupon, maturity and currency
+                      (exchange offer, 144A -> registered, re-issue under a new ISIN)
+     reattributed     moved to the company whose LEI group holds the FIRDS issuer LEI (not the old one's)     explained
+     line_retired     moved off a Cockpit line that stopped trading (gone / merged / moved in sp500-dashboard   explained
+                      line_status.json) to a trading line - its recorded successor when it has one
+     dual_line        also: moved between two lines with the same LEI                                         explained
+     dropped:ibkr_family_collapsed  the bond's IB issuer family kept < FAMILY_KEEP of its live lines (a     UNEXPLAINED
+                      broken IBKR pull, e.g. a re-keyed issuer symbol), labelled so the report shows the cause
 2. Attribution (FIRDS). Every bond the FIRDS register supplies: its issuer LEI must sit in the LEI group of the company
    that holds it (or of a same-company line) unless a TradingView family / registry decided the company first (listed
    as overrides, not errors); and no bond may sit with a listed parent when its issuer LEI (or a parent below the
@@ -33,6 +58,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import sqlite3
 import sys
 import tempfile
@@ -48,7 +74,20 @@ BASELINE = ROOT / "state" / "bond_coverage" / "company_bonds.published_2026-10-1
 COMPANY_LEI = ROOT / "data" / "company_lei.json"
 GROUPS = ROOT / "data" / "group_leis.json"
 FIRDS_DB = ROOT / "data" / "firds_work" / "firds.sqlite"
-EXPLAINED = ("matured", "dual_line", "listed_child", "capped", "merged_twin")
+EXPLAINED = ("matured", "dual_line", "listed_child", "capped", "merged_twin", "redeemed", "amount_cut", "same_terms",
+             "reattributed", "line_retired", "reclassified", "near_floor")
+KEEP_CFI = ("DB", "DC", "DT", "DW")       # the CFI classes firds_bonds.py keeps (bonds, convertibles, MTNs, warrants)
+TPEX_RAW = ROOT / "state" / "bond_coverage" / "apac_cache" / "taiwan"
+LINE_STATUS = ROOT.parent / "sp500-dashboard" / "data" / "run_state" / "line_status.json"
+NOT_TRADING = {"gone", "merged", "moved"}  # line_status states of a line that stopped trading ('halted' is a pause)
+NEAR_FLOOR = 0.9                          # under_usd50m after an FX move of <= 10% from the live pack's USD face
+OFFICIAL_FILES = ("firds", "taiwan", "india", "china", "hongkong", "japan", "singapore")   # sources with amounts
+MASS_GONE, MASS_GONE_MIN = 0.02, 40       # register removals above max(40, 2% of its live rows) at once = partial pull
+FAMILY_KEEP = 0.5                         # an IB issuer family keeping less than half its live lines = a broken pull
+FIRDS_ON_REGISTER = ("esma", "fca", "esma+fca")   # FIRDS gap-fill rows (src gleif+tv / gleif+ibkr) never were on it
+MONTHS = ("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC")
+DATE_RE = re.compile(r"\b(\d{1,2})-(" + "|".join(MONTHS) + r")-(\d{4})\b")
+CALLED_RE = re.compile(r"\bCALLED\b(?:\s+(\d{1,2})/(\d{1,2})/(\d{2,4}))?", re.I)
 SPOTS = ["CRWV", "F", "SUN", "ET", "373220.KS", "051910.KS", "H78.SI", "J36.SI", "VSNT", "CMCSA", "NGG", "7203.T",
          "BMW.DE", "HSBA.L", "SIE.DE", "AVB", "EQR", "600036.SS", "0133.HK", "ROL", "600029.SS"]
 
@@ -177,11 +216,294 @@ def losses(base_rows: dict, rows: dict, master: dict, trace: dict, pairs, lei_of
     return out
 
 
+def desc_maturity(desc) -> str | None:
+    """ISO date of the last DD-MON-YYYY in a pack description ('4.5% 15-JUL-2027', 'BperBanca FRN · 28-OCT-2028')."""
+    m = list(DATE_RE.finditer(str(desc or "").upper()))
+    if not m:
+        return None
+    d, mon, y = m[-1].groups()
+    try:
+        return dt.date(int(y), MONTHS.index(mon) + 1, int(d)).isoformat()
+    except ValueError:
+        return None
+
+
+def _num(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def called_on(name: str, as_of: str) -> str | None:
+    """'... CALLED 11/1/26 @100' -> the call date when it has passed (or carries no date); None = not called yet."""
+    m = CALLED_RE.search(name or "")
+    if not m:
+        return None
+    if not m.group(1):
+        return "undated"
+    mo, d, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    try:
+        day = dt.date(y + 2000 if y < 100 else y, mo, d).isoformat()
+    except ValueError:
+        return "undated"
+    return day if day <= as_of else None
+
+
+def row_ids(r: dict) -> list:
+    return [str(x) for x in (r.get("isin"), r.get("cusip"), r.get("local_code"), r.get("twin"),
+                             ("IB:" + str(r["conid"])) if r.get("conid") else None) if x]
+
+
+def live_lines(src_dir: Path, names, ids: set) -> tuple[dict, dict]:
+    """id -> [(file, row)] for ids in the live source files a candidate replaces (what the control reads), and the
+    row count of each of those files."""
+    out, n = defaultdict(list), {}
+    for name in names:
+        rows = (read_json(Path(src_dir) / f"{name}.json") or {}).get("rows") or []
+        n[name] = len(rows)
+        for r in rows:
+            for x in (r.get("isin"), r.get("cusip"), r.get("local_code"),
+                      ("IB:" + str(r["conid"])) if r.get("conid") else None):
+                if x and str(x) in ids:
+                    out[str(x)].append((name, r))
+    return out, n
+
+
+def file_ids(paths) -> set:
+    """every id (ISIN, CUSIP, exchange code, twin, IB:conid) the rows of these source files carry."""
+    out = set()
+    for p in paths:
+        for r in (read_json(p) or {}).get("rows") or []:
+            out.update(row_ids(r))
+    return out
+
+
+def official_amounts(paths: dict, ids: set) -> dict:
+    """id -> (amount, ccy, file) from the first official source file (OFFICIAL_FILES order) whose row carries it."""
+    out = {}
+    for name in OFFICIAL_FILES:
+        p = paths.get(name)
+        if not p or not ids - set(out):
+            continue
+        for r in (read_json(p) or {}).get("rows") or []:
+            a, c = _num(r.get("amount")), r.get("amount_ccy") or r.get("ccy")
+            if not a or not c:
+                continue
+            for x in row_ids(r):
+                if x in ids and x not in out:
+                    out[x] = (a, c, name)
+    return out
+
+
+def ib_families(path) -> Counter:
+    """lines per IB issuer family (issuer_key) in an ibkr.json."""
+    return Counter(r.get("issuer_key") for r in (read_json(path) or {}).get("rows") or [] if r.get("issuer_key"))
+
+
+def firds_register(isins, as_of: str, full_date, db: Path = FIRDS_DB) -> dict:
+    """ISIN -> (absent | terminated | called | listed, detail) from the parsed ESMA/FCA register - only when the DB holds
+    the candidate's own full file (its esma_full_date); {} otherwise."""
+    if not isins or not full_date or not Path(db).exists():
+        return {}
+    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    out = {}
+    try:
+        meta = dict(con.execute("SELECT k, v FROM meta"))
+        try:
+            have = json.loads(meta.get("esma_full_date") or "null")
+        except ValueError:
+            have = meta.get("esma_full_date")
+        if str(have) != str(full_date):
+            return {}
+        for i in sorted(isins):
+            recs = [r for r in (con.execute(f"SELECT name, amt, amt_ccy, ccy FROM inst_{s} WHERE isin=?", (i,)).fetchone()
+                                for s in ("esma", "fca")) if r]
+            if not recs:
+                out[i] = ("absent", f"no longer on the ESMA/FCA FIRDS register (full file {have})")
+                continue
+            terms = [t for s in ("esma", "fca") for (t,) in con.execute(f"SELECT term FROM venue_{s} WHERE isin=?", (i,))]
+            name = next((r[0] for r in recs if r[0]), "") or ""
+            if terms and all(t and t[:10] <= as_of for t in terms):
+                out[i] = ("terminated", f"FIRDS: trading terminated on every venue by {max(terms)[:10]}")
+            elif called_on(name, as_of):
+                out[i] = ("called", f"FIRDS name: {name[:80]}")
+            else:
+                amt = next((r[1] for r in recs if r[1]), None)
+                cfi = next((r[0] for r in (con.execute(f"SELECT cfi FROM inst_{s} WHERE isin=?", (i,)).fetchone()
+                                           for s in ("esma", "fca")) if r and r[0]), None)
+                out[i] = ("listed", {"amt": amt, "ccy": next(((r[2] or r[3]) for r in recs if r[1]), None), "cfi": cfi})
+    except sqlite3.OperationalError:
+        return {}
+    finally:
+        con.close()
+    return out
+
+
+def tpex_register(codes, generated, raw: Path = TPEX_RAW) -> dict:
+    """TPEx bond code -> (outstanding_zero | absent, detail) from the raw issue datasets of the candidate's own pull
+    (apac_cache/taiwan, every file fetched the day the candidate was generated); {} when the cache is another pull's."""
+    files = sorted(Path(raw).glob("*.json"))
+    day = str(generated or "")[:10]
+    if not codes or not files or not day:
+        return {}
+    seen, days = defaultdict(list), set()
+    for p in files:
+        d = read_json(p) or {}
+        days.add(str(d.get("fetched") or "")[:10])
+        for r in d.get("data") or []:
+            if isinstance(r, dict) and str(r.get("BondCode") or "").strip():
+                seen[str(r["BondCode"]).strip()].append(r)
+    if days != {day}:
+        return {}
+    out = {}
+    for c in codes:
+        hits = seen.get(c)
+        if not hits:
+            out[c] = ("absent", f"no longer in TPEx's bond issue datasets ({day})")
+            continue
+        outs = [_num(r.get("OutstandingAmount")) for r in hits if "OutstandingAmount" in r]
+        if outs and all(v is not None and v <= 0 for v in outs):
+            out[c] = ("outstanding_zero", f"TPEx outstanding 0 ({hits[0].get('Date') or day})")
+    return out
+
+
+def explain(lost: list, base_rows: dict, master: dict, as_of: str, src_dir: Path = BM.SRC_DIR, extra=(),
+            lei_of: dict | None = None, groups: dict | None = None, issuer: dict | None = None,
+            cand_meta: dict | None = None, firds_db: Path = FIRDS_DB, tpex_raw: Path = TPEX_RAW,
+            line_status: Path | None = LINE_STATUS) -> Counter:
+    """Name, in place, the lifecycle event behind losses() rows left as dropped:missing / moved - each only on the
+    evidence listed in the module docstring (rec['evidence'] says which). Returns the counts it changed."""
+    lei_of, groups, issuer, cand_meta = lei_of or {}, groups or {}, issuer or {}, cand_meta or {}
+    st = ((read_json(line_status) or {}).get("rows") or {}) if line_status and Path(line_status).exists() else {}
+    done = Counter()
+
+    def grp(ck):
+        return groups.get(lei_of.get(ck)) or {}
+    for x in lost:                                            # moves
+        if x["reason"] != "moved":
+            continue
+        frm, to = x["ck"], x.get("to")
+        s, lf, iss = st.get(frm) or {}, lei_of.get(frm), issuer.get(str(x["id"]))
+        if lf and lf == lei_of.get(to):
+            x.update(reason="dual_line", evidence=f"{frm} and {to} share LEI {lf}")
+        elif s.get("st") in NOT_TRADING and (st.get(to) or {}).get("st") not in NOT_TRADING \
+                and s.get("to") in (None, "", to):
+            x.update(reason="line_retired", evidence=f"{frm} stopped trading {s.get('last')} ({s['st']}"
+                                                     + (f" -> {s['to']}" if s.get("to") else "") + ")")
+        elif iss and iss in grp(to) and iss not in grp(frm):
+            x.update(reason="reattributed", evidence=f"FIRDS issuer LEI {iss} sits in {to}'s LEI group, not {frm}'s")
+        else:
+            continue
+        done[x["reason"]] += 1
+    files = {Path(p).name[:-5]: Path(p) for p in extra if str(p).endswith(".json")}
+    fx = {c: v[0] for c, v in ((master.get("meta") or {}).get("fx") or {}).items() if v}
+    small = [x for x in lost if x["reason"] == "dropped:under_usd50m"]
+    if small and fx:                                          # the master's size rule on FX noise
+        paths = {n: files.get(n) or Path(src_dir) / f"{n}.json" for n in OFFICIAL_FILES}
+        amts = official_amounts(paths, {str(x["id"]) for x in small})
+        for x in small:
+            a = amts.get(str(x["id"]))
+            face = next((_num(b[10]) for b in (base_rows.get(x["ck"]) or {}).get("bonds") or []
+                         if str(b[6]) == str(x["id"]) and len(b) > 10), None)      # slot 10 = out USD (live pack)
+            if not a or a[1] == "USD" or a[1] not in fx or not face:
+                continue
+            usd = a[0] * fx[a[1]]
+            if NEAR_FLOOR * face <= usd < BM.MIN_USD <= face:
+                x.update(reason="near_floor", evidence=f"{a[2]} amount {a[0]:,.0f} {a[1]}: USD {face / 1e6:,.2f}M in the "
+                                                       f"live pack, USD {usd / 1e6:,.2f}M at today's FX (floor "
+                                                       f"{BM.MIN_USD / 1e6:.0f}M)")
+                done["near_floor"] += 1
+    miss = [x for x in lost if x["reason"] == "dropped:missing"]
+    if not miss:
+        return done
+    lines, n_live = live_lines(src_dir, sorted(files), {str(x["id"]) for x in miss}) if files else ({}, {})
+    fam_live = ib_families(Path(src_dir) / "ibkr.json") if "ibkr" in files else Counter()
+    fam_cand = ib_families(files["ibkr"]) if "ibkr" in files else Counter()
+    new_ids = None                                            # ids the candidate files bring that no live copy has
+    want_firds, want_tpex = set(), set()
+    for x in miss:
+        for name, r in lines.get(str(x["id"])) or ():
+            if name == "firds" and r.get("src") in FIRDS_ON_REGISTER and r.get("isin"):
+                want_firds.add(r["isin"])
+            elif name == "taiwan" and (r.get("local_code") or r.get("isin")):
+                want_tpex.add(str(r.get("local_code") or r.get("isin")))
+    reg_f = firds_register(want_firds, as_of, (cand_meta.get("firds") or {}).get("esma_full_date"), firds_db) \
+        if "firds" in files else {}
+    reg_t = tpex_register(want_tpex, (cand_meta.get("taiwan") or {}).get("generated"), tpex_raw) \
+        if "taiwan" in files else {}
+    comp = master.get("companies") or {}
+    redeemed_by = defaultdict(list)
+    for x in miss:
+        ls = lines.get(str(x["id"])) or []
+        r0 = ls[0][1] if ls else {}
+        mat = next((r.get("maturity") for _, r in ls if r.get("maturity")), None) or desc_maturity(x.get("desc"))
+        if mat and str(mat)[:10] <= as_of:
+            x.update(reason="matured", evidence=f"matured {str(mat)[:10]}; the refreshed source no longer lists it")
+            done["matured"] += 1
+            continue
+        if not ls:
+            continue
+        why = None
+        for name, r in ls:
+            if name == "firds" and r.get("isin") in reg_f:
+                kind, det = reg_f[r["isin"]]
+                if kind in ("absent", "terminated", "called"):
+                    why = ("redeemed", det, "firds")
+                elif kind == "listed" and det.get("cfi") and det["cfi"][:2] not in KEEP_CFI:
+                    why = ("reclassified", f"FIRDS now classes it CFI {det['cfi']} (outside the kept bond classes "
+                                           f"{'/'.join(KEEP_CFI)})", "firds")
+                elif kind == "listed" and det.get("amt") and det.get("ccy") in fx:
+                    usd, was = det["amt"] * fx[det["ccy"]], _num(r.get("amount"))
+                    if usd < BM.MIN_USD and was and det["amt"] < was and det["ccy"] == (r.get("amount_ccy") or r.get("ccy")):
+                        why = ("amount_cut", f"FIRDS issued amount {was:,.0f} -> {det['amt']:,.0f} {det['ccy']} "
+                                             f"(USD {usd / 1e6:,.1f}M < {BM.MIN_USD / 1e6:.0f}M floor)", "firds")
+            elif name == "taiwan" and str(r.get("local_code") or r.get("isin")) in reg_t:
+                why = ("redeemed", reg_t[str(r.get("local_code") or r.get("isin"))][1], "taiwan")
+            elif name == "ibkr" and r.get("issuer_key"):
+                k = r["issuer_key"]
+                if fam_live[k] >= 2 and fam_cand[k] < FAMILY_KEEP * fam_live[k]:
+                    why = ("dropped:ibkr_family_collapsed", f"IB issuer family {k}: {fam_live[k]} -> {fam_cand[k]} lines", "ibkr")
+            if why:
+                break
+        if why is None:
+            cpn, ccy = _num(r0.get("coupon")), r0.get("ccy")
+            base_ids = {str(b[6]) for b in (base_rows.get(x["ck"]) or {}).get("bonds") or []}
+            if cpn is not None and mat and ccy:
+                if new_ids is None:
+                    new_ids = file_ids(files.values()) - file_ids(Path(src_dir) / f"{n}.json" for n in files)
+                for key, b in ((comp.get(x["ck"]) or {}).get("bonds") or {}).items():
+                    ids = BM.bond_ids(b, key)
+                    if b.get("coupon") is not None and round(b["coupon"], 4) == round(cpn, 4) and \
+                            str(b.get("maturity") or "")[:10] == str(mat)[:10] and b.get("ccy") == ccy and \
+                            not (ids & base_ids) and ids & new_ids:
+                        why = ("same_terms", f"the candidate brings {key}: {cpn:g}% {str(mat)[:10]} {ccy}, an id "
+                                             f"no live source file had", None)
+                        break
+        if why:
+            x.update(reason=why[0], evidence=why[1])
+            if why[0] == "redeemed":
+                redeemed_by[why[2]].append(x)
+            done[why[0]] += 1
+    for name, xs in redeemed_by.items():                     # a register losing this much at once is a partial pull
+        cap = max(MASS_GONE_MIN, MASS_GONE * n_live.get(name, 0))
+        if len(xs) > cap:
+            for x in xs:
+                x.update(reason="dropped:missing", evidence=f"register evidence void: {len(xs)} {name} removals at once "
+                                                            f"(> {cap:.0f}) looks like a partial pull")
+            done["redeemed"] -= len(xs)
+    return done
+
+
 def attribution(master: dict, firds_rows: list, lei_of: dict, groups: dict, pairs, up) -> dict:
     issuer = {}
     for r in firds_rows:
         if r.get("isin") and r.get("issuer_key"):
             issuer.setdefault(r["isin"], r["issuer_key"])
+    # match "carried" (firds_bonds.py, 12-17): a register bond whose issuer LEI GLEIF links to no listed group and no
+    # Level 2 parent keeps the company of the promoted file - outside the group by construction, so listed apart
+    carried = {r["isin"] for r in firds_rows if r.get("isin") and r.get("match") == "carried"}
+    kept_by_carry = []
     listed = defaultdict(set)
     for s, v in lei_of.items():
         listed[v].add(s)
@@ -217,9 +539,12 @@ def attribution(master: dict, firds_rows: list, lei_of: dict, groups: dict, pair
                 continue
             if by.startswith(("tv_family", "registry_code", "ibkr_family")):
                 overrides.append(rec)            # a higher-precedence source (or the pre-FIRDS line) decided the company
+            elif any(i in carried for i in [b.get("isin"), *(b.get("alt") or ())]):
+                kept_by_carry.append(rec)
             else:
                 errors.append(dict(rec, error="issuer_not_in_group"))
-    return {"firds_bonds": n, "errors": errors, "overrides": overrides, "tv_family_parent": tv_parent}
+    return {"firds_bonds": n, "errors": errors, "overrides": overrides, "tv_family_parent": tv_parent,
+            "carried": kept_by_carry}
 
 
 def coverage(rows: dict, base_rows: dict, uni: dict) -> dict:
@@ -244,11 +569,16 @@ def run(baseline: Path = BASELINE, extra=(), as_of=None, src_dir: Path = BM.SRC_
     groups = read_json(GROUPS) or {}
     up, down = load_rr()
     lost = losses(base_rows, rows, master, trace, pairs, lei_of, down, fam_ids)
-    firds_rows = []
+    firds_rows, firds_meta = [], {}
     for p in [Path(x) for x in extra] + [src_dir / "firds.json"]:
         if p.name == "firds.json" and p.exists():
-            firds_rows = (read_json(p) or {}).get("rows") or []
+            doc = read_json(p) or {}
+            firds_rows, firds_meta = doc.get("rows") or [], doc.get("meta") or {}
             break
+    srcs = master["meta"].get("sources") or {}
+    issuer = {r["isin"]: r["issuer_key"] for r in firds_rows if r.get("isin") and r.get("issuer_key")}
+    explained = explain(lost, base_rows, master, master["meta"]["as_of"], src_dir, extra, lei_of, groups, issuer,
+                        {"firds": firds_meta, "taiwan": srcs.get("taiwan") or {}})
     attr = attribution(master, firds_rows, lei_of, groups, pairs, up) if firds_rows else {
         "firds_bonds": 0, "errors": [], "overrides": [], "tv_family_parent": []}
     unexplained = [x for x in lost if x["reason"] not in EXPLAINED]
@@ -269,10 +599,11 @@ def run(baseline: Path = BASELINE, extra=(), as_of=None, src_dir: Path = BM.SRC_
             "rows": {"before": len(base_rows), "after": len(rows)},
             "losses": {"n": len(lost), "companies": len(by_co), "by_reason": dict(Counter(x["reason"] for x in lost)),
                        "unexplained": len(unexplained), "by_company": {k: dict(v) for k, v in sorted(by_co.items())},
-                       "rows": lost},
+                       "explained_by_evidence": dict(+explained), "rows": lost},
             "attribution": {"firds_bonds": attr["firds_bonds"], "errors": len(attr["errors"]),
                             "overrides": len(attr["overrides"]), "error_rows": attr["errors"][:200],
-                            "override_rows": attr["overrides"][:300], "tv_family_parent": attr["tv_family_parent"]},
+                            "override_rows": attr["overrides"][:300], "tv_family_parent": attr["tv_family_parent"],
+                            "carried": len(attr.get("carried") or ()), "carried_rows": (attr.get("carried") or [])[:200]},
             "coverage": coverage(rows, base_rows, uni), "spots": spots, "moves": trace.get("moved_n")}
 
 
@@ -285,7 +616,8 @@ def md(rep: dict) -> str:
          f"**{rep['losses']['unexplained']}** — {rep['losses']['by_reason']}\n"]
     for x in rep["losses"]["rows"]:
         L.append(f"- {x['ck']} `{x['id']}` {x.get('desc') or ''}: **{x['reason']}**"
-                 + (f" -> {x['to']} ({x.get('ck_by')})" if x.get("to") else ""))
+                 + (f" -> {x['to']} ({x.get('ck_by')})" if x.get("to") else "")
+                 + (f" — {x['evidence']}" if x.get("evidence") else ""))
     a = rep["attribution"]
     L.append(f"\n## FIRDS attribution: {a['firds_bonds']:,} FIRDS bonds, errors **{a['errors']}**, "
              f"overrides by a higher-precedence source {a['overrides']}\n")

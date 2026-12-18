@@ -76,6 +76,7 @@ COMPANY_LEI_F = DATA / "company_lei.json"
 GROUP_F = DATA / "group_leis.json"
 OVR_F = DATA / "lei_overrides.json"
 OUT_F = DATA / "bond_sources" / "firds.json"
+PROMOTED_F = DATA / "bond_sources" / "firds.json"      # the live (promoted) file, also under --staged
 IBKR_F = DATA / "bond_sources" / "ibkr.json"
 QA_F = ROOT / "state" / "bond_coverage" / "B3_firds_qa.json"
 COCKPIT = ROOT.parent / "sp500-dashboard"
@@ -109,6 +110,11 @@ NAME_RE = re.compile(r"^[A-Za-z0-9_.-]{1,160}$")
 KEEP_CFI = ("DB", "DC", "DT", "DW")           # bonds, convertibles, medium-term notes, bonds with warrants
 VENUE_CFI = KEEP_CFI + ("DM",)                # per-venue rows are stored for these classes
 MIN_USD = 50e6
+# A bond the promoted (live) file lists with the same native amount is not dropped as 'small' unless it is worth less
+# than EXPORT_FLOOR x MIN_USD at this file's FX: bond_master.py applies the USD 50M floor itself with the pack's
+# daily FX, and a weekly export reading another FX table must not take a live bond off the site on its own
+# (12-17: SMBC AUD 78M 2028 = USD 49.94M at this file's FX, 50.26M at the master's -> lost from the site).
+EXPORT_FLOOR = 0.9
 MIN_FREE_GB = 4.0
 MAX_DOWNLOAD = 1_500_000_000                  # bytes per file (sanity cap; largest approved file ~80 MB)
 MAX_MEMBER = 30_000_000_000                   # uncompressed bytes per zip member (zip-bomb guard)
@@ -1628,9 +1634,15 @@ def issuer_of(rec, vmics, bad=()):
     return (lei, lei in vmics or lei in bad) if lei else (None, False)
 
 
-def classify(rec, issuer_is_venue, brand_ok, fx, today=TODAY):
+def floor_usd(amt, ccy, live_amt=None) -> float:
+    """the export's size floor for a row: EXPORT_FLOOR x MIN_USD when the promoted file lists it with this very
+    (amount, currency) - live_amt - else MIN_USD."""
+    return EXPORT_FLOOR * MIN_USD if live_amt and amt and tuple(live_amt) == (amt, ccy) else MIN_USD
+
+
+def classify(rec, issuer_is_venue, brand_ok, fx, today=TODAY, live_amt=None):
     """None when the row is kept, else the rule that drops it (rules applied in this order; the venue rule is
-    last so its count is bonds that pass every other rule)."""
+    last so its count is bonds that pass every other rule). live_amt = (amount, ccy) the promoted file shows."""
     cfi = (rec.get("cfi") or "")[:2]
     if cfi not in KEEP_CFI:
         return f"cfi_{cfi or 'none'}"
@@ -1640,7 +1652,7 @@ def classify(rec, issuer_is_venue, brand_ok, fx, today=TODAY):
     if terms and all(t and t <= today for t in terms):
         return "terminated"
     usd = amount_usd(rec, fx)
-    if usd is not None and usd < MIN_USD:
+    if usd is not None and usd < floor_usd(rec.get("amt"), rec.get("amt_ccy") or rec.get("ccy"), live_amt):
         return "small"
     if STRUCT_RE.search(rec.get("name") or ""):
         return "structured_name"
@@ -1686,6 +1698,12 @@ def mark_144a_twins(rows):
 
 TV_COLS = ["isin", "current_coupon", "maturity_date", "fundamental_currency_code", "outstanding_amount",
            "description", "bond_issuer"]
+# A universe pull is accepted only when it returns >= 80% of TradingView's own totalCount lines and >= TV_UNIVERSE_MIN
+# ISINs (good pulls: 49,056 ISINs / 174,659 lines on 10-14, 39,498 / 169,556 on 11-08). Since 2026-11-19 the bond
+# screener sits behind a paid plan and answers every request with a fixed 10-row teaser; on 12-12 that teaser
+# (10 ISINs for totalCount 36,251) replaced the cached universe and the gap fill confirmed nothing (138 -> 0 rows).
+TV_UNIVERSE_MIN = 20000
+TV_STATE = {"universe": None}       # tv_confirm: True = fresh universe, False = pull failed/collapsed (fallback mode)
 
 
 def _tv_row(d):
@@ -1700,9 +1718,10 @@ def tv_universe(con, max_age_days=6, page=50000):
     False when the pull failed (callers fall back to isin in_range batches)."""
     at = meta_get(con, "tv_universe_at")
     cut = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=max_age_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    if at and at >= cut:
+    n_cached = con.execute("SELECT COUNT(*) FROM tv_bond WHERE found=1").fetchone()[0]
+    if at and at >= cut and n_cached >= TV_UNIVERSE_MIN:      # a collapsed cache (the 10-row teaser) is never fresh
         return True
-    got, start, total = {}, 0, None
+    got, start, total, n_rows = {}, 0, None, 0
     while total is None or start < total:
         pl = tv_post(TV_BOND, {"columns": TV_COLS, "sort": {"sortBy": "name", "sortOrder": "asc"},
                                "range": [start, start + page]}, timeout=180)
@@ -1710,11 +1729,16 @@ def tv_universe(con, max_age_days=6, page=50000):
             log("export: TradingView bond universe pull failed")
             return False
         total = pl.get("totalCount") or 0
+        n_rows += len(pl["data"])
         for r in pl["data"]:
             d = dict(zip(TV_COLS, r["d"]))
             if d.get("isin") and d["isin"] not in got:
                 got[d["isin"]] = _tv_row(d)
         start += page
+    if n_rows < 0.8 * total or len(got) < TV_UNIVERSE_MIN:
+        log(f"export: TradingView bond universe pull collapsed ({len(got):,} ISINs / {n_rows:,} rows for totalCount "
+            f"{total:,}; gated screener) - cached universe kept")
+        return False
     with con:
         con.execute("DELETE FROM tv_bond")
         con.executemany("INSERT OR REPLACE INTO tv_bond VALUES(?,?,?,?,?,?,?,?,?)",
@@ -1728,16 +1752,19 @@ def tv_confirm(con, isins, max_age_days=6, fallback_cap=20000):
     """TradingView bond scanner presence + terms for ISINs: local lookup in the cached scanner universe;
     if that pull fails, isin in_range batches of 500 (at most fallback_cap ISINs)."""
     isins = sorted(set(isins))
-    if not tv_universe(con, max_age_days):
+    TV_STATE["universe"] = tv_universe(con, max_age_days)
+    if not TV_STATE["universe"]:
         todo = isins[:fallback_cap]
         rows = []
         for i in range(0, len(todo), 500):
             ch = todo[i:i + 500]
+            asked = set(ch)
             pl = tv_post(TV_BOND, {"columns": TV_COLS, "range": [0, 5000],
                                    "filter": [{"left": "isin", "operation": "in_range", "right": ch}]})
             for r in (pl or {}).get("data", []):
                 d = dict(zip(TV_COLS, r["d"]))
-                rows.append((d["isin"], *_tv_row(d), now_utc()))
+                if d.get("isin") in asked:          # the gated screener answers any filter with the same teaser
+                    rows.append((d["isin"], *_tv_row(d), now_utc()))
         with con:
             con.executemany("INSERT OR REPLACE INTO tv_bond VALUES(?,?,?,?,?,?,?,?,?)", rows)
     out = {}
@@ -1786,6 +1813,8 @@ def cmd_export(args):
     drops = Counter()
     drops_by_ck = defaultdict(Counter)
     kept = []
+    live_amt = {r["isin"]: (r["amount"], r.get("amount_ccy") or r.get("ccy"))
+                for r in (read_json(PROMOTED_F, {}) or {}).get("rows") or [] if r.get("isin") and r.get("amount")}
     for k, isin in enumerate(sorted(cand)):
         if k and k % 100000 == 0:
             log(f"export: classified {k:,}/{len(cand):,}")
@@ -1800,13 +1829,43 @@ def cmd_export(args):
             nm = _norm(rec.get("name") or "")
             brand_ok = any((t := brand_tokens(comps.get(ck, {}).get("name") or "")) and t in nm.split()
                            for ck, _ in idx[issuer])
-        why = classify(rec, is_venue, brand_ok, fx)
+        why = classify(rec, is_venue, brand_ok, fx, live_amt=live_amt.get(isin))
         if why:
             drops[why] += 1
             for ck, _ in idx[issuer]:
                 drops_by_ck[ck][why] += 1
             continue
         kept.append((isin, rec, issuer))
+    # Register bonds the promoted file shows whose issuer LEI GLEIF no longer links to ANY listed group keep the
+    # company the promoted file gave them, while that LEI sits in no group and reports no Level 2 parent at all: a
+    # missing relationship is not a sale (12-12: GLEIF's file dropped illimity -> Banca Ifis and MasOrange's bond
+    # vehicles -> Orange, and FIRDS re-filed Discover's 4.1% 2027 note under Discover's own LEI). A new parent,
+    # another company's group, a venue issuer or any classify() rule still drops the bond. match = "carried".
+    carry_cks, prev_day = defaultdict(list), ""
+    if PROMOTED_F.exists():
+        _, _, has_parent = load_rr_maps(con)
+        have_isins = {isin for isin, _, _ in kept}
+        pdoc = read_json(PROMOTED_F, {}) or {}
+        prev_day = str((pdoc.get("meta") or {}).get("generated") or "")[:10]
+        prev_rows = defaultdict(list)
+        for r in pdoc.get("rows") or []:
+            if r.get("isin") and r["isin"] not in have_isins and r.get("ck") in comps \
+                    and "gleif" not in (r.get("src") or ""):
+                prev_rows[r["isin"]].append(r["ck"])
+        del pdoc
+        for isin, cks in sorted(prev_rows.items()):
+            rec = instrument(con, isin)
+            if not rec["srcs"]:
+                continue                       # off the register: redeemed / called (bond_qa names it)
+            issuer, is_venue = issuer_of(rec, vmics, bad)
+            if not issuer or is_venue or issuer in idx or issuer in has_parent:
+                continue
+            if classify(rec, False, True, fx, live_amt=live_amt.get(isin)):
+                continue
+            carry_cks[isin] = [(ck, "carried") for ck in dict.fromkeys(cks)]
+            kept.append((isin, rec, issuer))
+        log(f"export: carried {len(carry_cks)} register bonds whose issuer LEI GLEIF no longer links to any group "
+            f"(company from the promoted file of {prev_day})")
     # GLEIF ISIN-map gap fill: ISINs of group LEIs that neither register lists, confirmed by TV or IBKR
     gap = defaultdict(set)
     known = cand
@@ -1854,7 +1913,7 @@ def cmd_export(args):
             gap_drop["matured"] += 1
             continue
         usd = g["amt"] * fx[g["ccy"]] if g.get("amt") and g.get("ccy") in fx else None
-        if usd is not None and usd < MIN_USD:
+        if usd is not None and usd < floor_usd(g.get("amt"), g.get("ccy"), live_amt.get(isin)):
             gap_drop["small"] += 1
             continue
         issuer = sorted(leis)[0]
@@ -1862,6 +1921,40 @@ def cmd_export(args):
                                 "cpn": g.get("cpn"), "frn": None, "amt": g.get("amt"), "amt_ccy": g.get("ccy"),
                                 "sen": None, "srcs": [f"gleif+{src}"], "venues": []}, issuer))
     log(f"export: gap fill kept {len(gap_rows)} {dict(gap_drop)}")
+    # TradingView cannot confirm this run (universe pull failed / collapsed): keep the gap ISINs it confirmed on an
+    # earlier run (rows src gleif+tv of the promoted file, or of the staged file this run replaces) while GLEIF still
+    # maps them to a group LEI, FIRDS and IBKR still lack them, and they have not matured. tv_confirmed = that run's day.
+    carried, prev = 0, {}
+    if not args.no_tv and TV_STATE.get("universe") is False:
+        for pf in (PROMOTED_F, out_f):
+            doc = read_json(pf, {}) or {}
+            day = str((doc.get("meta") or {}).get("generated") or "")[:10]
+            for r in doc.get("rows") or []:
+                if r.get("src") == "gleif+tv" and r.get("isin") and r["isin"] not in prev:
+                    prev[r["isin"]] = dict(r, tv_confirmed=r.get("tv_confirmed") or day)
+        have = {isin for isin, _, _ in gap_rows}
+        for isin, r in sorted(prev.items()):
+            if isin in have:
+                continue
+            if isin not in gap or isin in ib:
+                gap_drop["carry_not_gap" if isin not in gap else "carry_in_ibkr"] += 1
+                continue
+            if r.get("maturity") and str(r["maturity"])[:10] <= TODAY:
+                gap_drop["carry_matured"] += 1
+                continue
+            usd = r["amount"] * fx[r["amount_ccy"]] if r.get("amount") and r.get("amount_ccy") in fx else None
+            if usd is not None and usd < floor_usd(r.get("amount"), r.get("amount_ccy"), live_amt.get(isin)):
+                gap_drop["carry_small"] += 1
+                continue
+            leis = gap[isin]
+            gap_rows.append((isin, {"cfi": None, "ccy": r.get("ccy"), "name": r.get("desc"), "mat": r.get("maturity"),
+                                    "cpn": r.get("coupon"), "frn": None, "amt": r.get("amount"),
+                                    "amt_ccy": r.get("amount_ccy"), "sen": None, "srcs": ["gleif+tv"], "venues": [],
+                                    "tv_confirmed": r["tv_confirmed"]},
+                             r["issuer_key"] if r.get("issuer_key") in leis else sorted(leis)[0]))
+            carried += 1
+        log(f"export: TradingView cannot confirm (gated screener) - carried {carried} gap ISINs it confirmed earlier "
+            f"(of {len(prev)} on the previous files) {dict(gap_drop)}")
     allk = kept + gap_rows
     names = gleif_names(con, {iss for _, _, iss in allk})
     rows = []
@@ -1875,8 +1968,12 @@ def cmd_export(args):
                 "amount_usd": round(usd) if usd else None, "type": rec.get("cfi"), "flags": flags_for(rec, isin),
                 "desc": rec.get("name"), "venues": venues[:12], "n_venues": len(venues), "frn": rec.get("frn"),
                 "seniority": rec.get("sen"), "src": "+".join(rec["srcs"]), "price": None}
+        if rec.get("tv_confirmed"):
+            base["tv_confirmed"] = rec["tv_confirmed"]
+        if isin in carry_cks:
+            base["carried_from"] = prev_day
         seen = set()
-        for ck, how in idx[issuer]:
+        for ck, how in (carry_cks[isin] if isin in carry_cks else idx[issuer]):
             if ck in seen:
                 continue
             seen.add(ck)
@@ -1893,9 +1990,11 @@ def cmd_export(args):
             "generated": now_utc(), "as_of": TODAY,
             "esma_full_date": meta_get(con, "esma_full_date"), "fca_full_date": meta_get(con, "fca_full_date"),
             "n": len(rows), "n_isins": len({r["isin"] for r in rows}), "n_companies": len(by_ck),
-            "n_gap_fill": len(gap_rows), "drops": dict(drops), "gap_drops": dict(gap_drop),
+            "n_gap_fill": len(gap_rows), "n_gap_carried": carried, "tv_universe": TV_STATE.get("universe"),
+            "n_carried": len(carry_cks),
+            "drops": dict(drops), "gap_drops": dict(gap_drop),
             "licence": "source: ESMA / FCA FIRDS; GLEIF CC0",
-            "notes": ("Reference data only (price null). ESMA FIRDS FULINS_D weekly full + DLTINS deltas, FCA FIRDS "
+            "notes": ("Reference data only (price null). Size floor USD 50M at this file's FX; a bond the promoted file lists with the same amount stays down to 0.9 x USD 50M (bond_master.py applies the floor with the pack's daily FX). ESMA FIRDS FULINS_D weekly full + DLTINS deltas, FCA FIRDS "
                       "FULINS_D weekly full, deduped by ISIN (ESMA attributes first). Issuer = most common non-venue "
                       "issuer LEI over venue records. Company join: equity ISIN -> LEI (GLEIF map / FIRDS equity "
                       "record / GLEIF name) -> GLEIF Level 2 children (match: self/direct/ultimate/desc) + name-family "
@@ -1906,7 +2005,11 @@ def cmd_export(args):
                       "when known (issue size at admission, not outstanding). flags: 144A/RegS from the FIRDS name, "
                       "CINS ISINs and CUSIP/CINS twins; conv = DC; FRN = floating rate; perp = no maturity. Rows with "
                       "src gleif+tv / gleif+ibkr are GLEIF ISIN-map ISINs of group LEIs that FIRDS lacks, confirmed "
-                      "and described by TradingView or IBKR (type null). amount_usd via the bonds raw pull fx map, "
+                      "and described by TradingView or IBKR (type null); while TradingView cannot confirm (gated "
+                      "screener) earlier TradingView confirmations are carried (tv_confirmed = that day). match "
+                      "carried = a register bond whose issuer LEI GLEIF no longer links to any listed group (no Level 2 "
+                      "parent at all) keeps the company of the promoted file (carried_from = its day). amount_usd "
+                      "via the bonds raw pull fx map, "
                       "Cockpit fx and TradingView FX.")}
     write_json(out_f, {"meta": meta, "rows": rows})
     log(f"export: {len(rows)} rows, {meta['n_isins']} ISINs, {len(by_ck)} companies; drops {dict(drops)} -> {out_f}")
