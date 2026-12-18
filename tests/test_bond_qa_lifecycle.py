@@ -375,6 +375,37 @@ class TestPromoteReport(unittest.TestCase):
         self.assertEqual(lite["losses"]["evidence_rows"], [x])
         self.assertNotIn("rows", lite["losses"])
 
+    def test_live_pack_fetch_bypasses_the_edge_cache(self):
+        seen = []
+
+        class Resp:
+            def __init__(self, body):
+                self.body = body
+
+            def read(self, n=-1):
+                return self.body
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        def fake_urlopen(req, timeout=None, context=None):
+            seen.append(req.full_url)
+            return Resp(json.dumps({"meta": {}, "rows": {"A": {"bonds": []}}}).encode())
+
+        saved = P.urllib.request.urlopen
+        P.urllib.request.urlopen = fake_urlopen
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                dest, info = P.fetch_live("https://example.test/data/company_bonds.json", Path(td) / "base.json")
+                self.assertTrue(dest.exists())
+        finally:
+            P.urllib.request.urlopen = saved
+        self.assertRegex(seen[0], r"company_bonds\.json\?h=gate\d+$")      # a new edge cache key each fetch
+        self.assertEqual(info["src"], "https://example.test/data/company_bonds.json")
+
 
 if __name__ == "__main__":
     unittest.main()

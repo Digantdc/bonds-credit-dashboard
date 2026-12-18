@@ -316,8 +316,12 @@ def sanity(unit: str, members: list) -> list[str]:
 def fetch_live(url: str = LIVE_URL, dest: Path = None, timeout: int = 120) -> tuple[Path, dict]:
     """GET the pack that is live on the website once; store it (atomic) and say whether web_public equals it."""
     dest = dest or BASE_F
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (bonds-dashboard bond_promote; QA gate)",
-                                               "Cache-Control": "no-cache"})
+    # The plain URL is immutable for a year at Cloudflare's edge (_headers: the site itself asks for data/x.json?h=<hash>),
+    # so a request without a query got the copy the edge cached days earlier (12-18: the 12-11 pack, age 3 days).
+    # A fresh ?h= is a new cache key: the edge fetches what Pages serves now.
+    live = f"{url}{'&' if '?' in url else '?'}h=gate{int(time.time())}"
+    req = urllib.request.Request(live, headers={"User-Agent": "Mozilla/5.0 (bonds-dashboard bond_promote; QA gate)",
+                                                "Cache-Control": "no-cache"})
     with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
         body = r.read(MAX_LIVE_BYTES + 1)
     if len(body) > MAX_LIVE_BYTES:
