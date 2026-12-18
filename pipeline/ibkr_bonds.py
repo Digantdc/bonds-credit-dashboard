@@ -154,8 +154,15 @@ FIN_CAUTIOUS_MCAP = 5e9            # other Financials at/above this run in the c
 CAUTIOUS_TIMEOUT = 60.0
 CAUTIOUS_PAUSE = 1.0
 BIG_ANSWER = 2000                  # a health check follows any answer this big
-RSS_START_MAX_MB = 3000            # Gateway JVM runs with -Xmx4096m; the 10-14 wedge sat at 4.8 GB RSS
+# Gateway RSS guard scaled to the heap (G2, owner 12-18): start while RSS < -Xmx - RSS_START_BELOW_XMX_MB, trip a run at
+# RSS >= -Xmx + RSS_ABORT_ABOVE_XMX_MB, -Xmx read from the Gateway's own command line (4096m: 3,696 / 4,696 MB; the
+# 10-14 wedge sat at 4.8 GB). A JVM's RSS runs above its heap (metaspace, threads, native buffers): the fixed 3,000 MB
+# start limit sat 1.1 GB under the 4,096 MB heap. RSS_START_MAX_MB / RSS_ABORT_MB apply when ps shows no -Xmx.
+RSS_START_MAX_MB = 3000
 RSS_ABORT_MB = 3600
+RSS_START_BELOW_XMX_MB = 400
+RSS_ABORT_ABOVE_XMX_MB = 600
+CRAWL_OK_F = "crawl_ok.json"       # STATE/<this>: the last full crawl that completed (crawl --once-a-week reads it)
 CPU_ABORT_PCT = 300.0              # the wedged Gateway ran at 450-560 % CPU
 MAX_CONSEC_TIMEOUTS = 3
 MAX_CONSEC_TIMEOUTS_PRICE = 6
@@ -738,8 +745,26 @@ def gateway_proc_stats() -> dict | None:
         except ValueError:
             continue
         if best is None or rss > best["rss_mb"]:
-            best = {"pid": int(parts[0]), "rss_mb": round(rss), "cpu": cpu}
+            best = {"pid": int(parts[0]), "rss_mb": round(rss), "cpu": cpu, "xmx_mb": gateway_xmx_mb(parts[3])}
     return best
+
+
+def gateway_xmx_mb(cmd: str | None) -> int | None:
+    """The -Xmx heap limit (MB) on a Gateway / TWS java command line ('-Xmx4096m' -> 4096), or None."""
+    m = re.search(r"-Xmx(\d+)([kKmMgG]?)(?!\w)", cmd or "")
+    if not m:
+        return None
+    n, unit = int(m.group(1)), m.group(2).lower()
+    return int({"k": n / 1024, "m": n, "g": n * 1024}.get(unit, n / 1048576)) or None
+
+
+def rss_limits(st: dict | None) -> tuple[int, int, str]:
+    """(start below, trip at) Gateway RSS in MB and their basis: scaled to the process's -Xmx (G2) when ps shows it,
+    else the fixed RSS_START_MAX_MB / RSS_ABORT_MB."""
+    x = (st or {}).get("xmx_mb")
+    if x:
+        return x - RSS_START_BELOW_XMX_MB, x + RSS_ABORT_ABOVE_XMX_MB, f"-Xmx{x}m"
+    return RSS_START_MAX_MB, RSS_ABORT_MB, "no -Xmx seen"
 
 
 def gateway_watch_verdict(tries: int = 2, wait: float = 20.0) -> tuple[bool, str]:
@@ -794,8 +819,9 @@ def preflight(force: bool = False, watch: bool = True) -> str | None:
         return f"Gateway port {PORT} not listening"
     st = gateway_proc_stats()
     log.info("gateway process: %s", st)
-    if st and st["rss_mb"] >= RSS_START_MAX_MB:
-        return f"Gateway RSS {st['rss_mb']} MB >= {RSS_START_MAX_MB} MB (heap pressure): not starting"
+    start_max, _, basis = rss_limits(st)
+    if st and st["rss_mb"] >= start_max:
+        return f"Gateway RSS {st['rss_mb']} MB >= {start_max} MB ({basis}; heap pressure): not starting"
     if watch:
         ok, line = gateway_watch_verdict()
         log.info("gateway_watch: %s", line)
@@ -876,8 +902,9 @@ class GatewayGuard:
     def proc_ok(self) -> bool:
         st = self.proc_stats()
         if st:
-            if st["rss_mb"] >= RSS_ABORT_MB:
-                self.trip(f"Gateway RSS {st['rss_mb']} MB >= {RSS_ABORT_MB} MB")
+            abort = rss_limits(st)[1]
+            if st["rss_mb"] >= abort:
+                self.trip(f"Gateway RSS {st['rss_mb']} MB >= {abort} MB")
             elif st["cpu"] >= CPU_ABORT_PCT:
                 self.hot += 1
                 if self.hot >= 2:
@@ -2359,6 +2386,25 @@ async def _connect_guarded(client: "IBClient", guard: GatewayGuard) -> bool:
     return True
 
 
+def week_start(day: str) -> str:
+    """The Saturday that opens day's crawl week (the crawl runs Sat 12:30 SGT; its retry slots run to Sunday 16:00)."""
+    d = dt.date.fromisoformat(day[:10])
+    return (d - dt.timedelta(days=(d.weekday() - 5) % 7)).isoformat()
+
+
+def crawl_done_this_week(today: str) -> str | None:
+    """The day of a full crawl that completed in today's crawl week (STATE/crawl_ok.json), else None."""
+    day = str((read_json(STATE / CRAWL_OK_F, {}) or {}).get("date") or "")[:10]
+    return day if day and day >= week_start(today) else None
+
+
+def full_crawl(args, ran: bool, stop_reason, tripped) -> bool:
+    """A crawl that counts for the week: it ran to the end (no stop, no guard trip) over every company and status."""
+    return bool(ran and not stop_reason and not tripped and getattr(args, "scope", None) == "all"
+                and not getattr(args, "retry", None) and not getattr(args, "only", None)
+                and not getattr(args, "limit", 0))
+
+
 async def cmd_crawl(args) -> int:
     if args.dry_run:
         uni = build_universe(fetch_ids=False)
@@ -2367,6 +2413,10 @@ async def cmd_crawl(args) -> int:
         plan = plan_crawl(uni, store, cks, set((args.retry or "").split(",")) - {""}, load_industries())
         log.info("dry run: %s", json.dumps(plan))
         print(json.dumps(plan, indent=1))
+        return 0
+    done = crawl_done_this_week(today_iso()) if getattr(args, "once_a_week", False) else None
+    if done:                        # S1 retry slots (Sat 16:00 / 18:30, Sun 12:30 / 16:00): no Gateway probe at all
+        log.info("not starting: a full crawl completed this week (%s); retry slot skipped", done)
         return 0
     why = preflight(force=args.force)
     if why:
@@ -2385,13 +2435,14 @@ async def cmd_crawl(args) -> int:
              args.retry, len(cks), sum(1 for c in cks if uni.is_us(c)), stop.stop_at, args.in_flight,
              len(crawler.giants))
     t0 = time.time()
-    mon = None
+    mon, ran = None, False
     try:
         if await _connect_guarded(client, guard):
             mon = asyncio.ensure_future(guard.monitor())
             await crawler.run(cks, workers=args.in_flight)
             if not args.no_giants and not stop.check():
                 await crawler.run_giants()
+            ran = True
     finally:
         if mon:
             mon.cancel()
@@ -2404,6 +2455,10 @@ async def cmd_crawl(args) -> int:
                     "stop": stop.reason, "secs": round(time.time() - t0), "guard": guard.tripped,
                     "peak_in_flight": client.peak})
     do_export()
+    if full_crawl(args, ran, stop.reason, guard.tripped):
+        atomic_write_json(STATE / CRAWL_OK_F, {"date": today_iso(), "at": now_sgt().isoformat(timespec="seconds"),
+                                               "secs": round(time.time() - t0), "requests": client.n_requests,
+                                               "stats": dict(crawler.stats)})
     return 3 if guard.tripped else 0
 
 
@@ -2484,6 +2539,8 @@ def main(argv=None) -> int:
     c.add_argument("--retry", help="comma list of statuses to re-check now (e.g. unverified), others skipped")
     c.add_argument("--dry-run", action="store_true", help="print what would be queried; no Gateway")
     c.add_argument("--force", action="store_true", help="ignore a recent guard trip (manual runs only)")
+    c.add_argument("--once-a-week", action="store_true",
+                   help="skip when a full crawl already completed since this week's Saturday (the retry slots)")
     c.add_argument("-v", action="store_true")
     p = sub.add_parser("price")
     p.add_argument("--cap", type=int, default=4000)

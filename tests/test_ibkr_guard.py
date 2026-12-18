@@ -4,6 +4,7 @@ import datetime as dt
 import json
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 
@@ -324,6 +325,43 @@ class GatewayGuardTests(unittest.TestCase):
         self.assertFalse(run(g4.heartbeat()))
         self.assertIn("connection lost", g4.tripped)
 
+    def test_rss_limits_follow_the_gateway_heap(self):
+        """G2 (12-18): start below -Xmx - 400 MB, trip at -Xmx + 600 MB; the fixed 3,000 / 3,600 MB without -Xmx"""
+        self.assertEqual(ib.gateway_xmx_mb("/Applications/IB Gateway 10.30/jre/bin/java -Xms512m -Xmx4096m -cp a"), 4096)
+        self.assertEqual(ib.gateway_xmx_mb("java -Xmx4g ibgateway"), 4096)
+        self.assertEqual(ib.gateway_xmx_mb("java -Xmx768m -jar x"), 768)
+        self.assertIsNone(ib.gateway_xmx_mb("java -Xms512m -XmxBAD"))
+        self.assertEqual(ib.rss_limits({"rss_mb": 1, "xmx_mb": 4096}), (3696, 4696, "-Xmx4096m"))
+        self.assertEqual(ib.rss_limits({"rss_mb": 1}), (ib.RSS_START_MAX_MB, ib.RSS_ABORT_MB, "no -Xmx seen"))
+        g, _ = self.guard(proc=lambda: {"rss_mb": 4550, "cpu": 50.0, "xmx_mb": 4096})
+        self.assertTrue(g.proc_ok())                       # 12-12's 4,550 MB is under the 4,696 MB trip
+        g2, _ = self.guard(proc=lambda: {"rss_mb": 4696, "cpu": 50.0, "xmx_mb": 4096})
+        self.assertFalse(g2.proc_ok())
+        self.assertIn("4696 MB", g2.tripped)
+
+    def test_preflight_rss_start_limit(self):
+        names = ("blackout_reason", "options_running", "recent_trip", "cockpit_status_lines", "port_open",
+                 "gateway_proc_stats", "gateway_watch_verdict")
+        saved = {k: getattr(ib, k) for k in names}
+        try:
+            ib.blackout_reason = lambda at=None, margin_min=0: None
+            ib.options_running = lambda ps_out=None: None
+            ib.recent_trip = lambda hours=0: None
+            ib.cockpit_status_lines = lambda: []
+            ib.port_open = lambda host=None, port=None: True
+            ib.gateway_watch_verdict = lambda tries=2, wait=20.0: (True, "GATEWAY OK")
+            for rss, xmx, want in ((3500, 4096, None), (3696, 4096, "3696 MB (-Xmx4096m"), (3100, None, "3000 MB"),
+                                   (900, 768, "368 MB (-Xmx768m")):
+                ib.gateway_proc_stats = lambda r=rss, x=xmx: {"pid": 1, "rss_mb": r, "cpu": 1.0, "xmx_mb": x}
+                why = ib.preflight()
+                if want is None:
+                    self.assertIsNone(why)
+                else:
+                    self.assertIn(want, why or "")
+        finally:
+            for k, v in saved.items():
+                setattr(ib, k, v)
+
     def test_overlapping_heartbeats_are_serialised(self):
         class OneAtATime(GuardClient):            # ib_async keeps one future per 'currentTime': overlap = lost reply
             async def ping(self, timeout=10.0):
@@ -383,6 +421,52 @@ class GatewayGuardTests(unittest.TestCase):
         res = run(c._call(lambda: calls.append(1), 1.0))
         self.assertEqual(res[2], "guard tripped")
         self.assertEqual(calls, [])
+
+
+class CrawlWeek(unittest.TestCase):
+    """S1 (12-18): the retry slots (Sat 16:00 / 18:30, Sun 12:30 / 16:00) do nothing once a full crawl completed this
+    week, and never probe the Gateway to find that out."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.saved = ib.STATE
+        ib.STATE = Path(self.tmp.name)
+
+    def tearDown(self):
+        ib.STATE = self.saved
+        self.tmp.cleanup()
+
+    def test_week_start(self):
+        self.assertEqual(ib.week_start("2026-12-19"), "2026-12-19")       # Saturday
+        self.assertEqual(ib.week_start("2026-12-20"), "2026-12-19")       # Sunday retry slots
+        self.assertEqual(ib.week_start("2026-12-25"), "2026-12-19")       # Friday
+        self.assertEqual(ib.week_start("2026-12-26"), "2026-12-26")
+
+    def test_done_this_week(self):
+        self.assertIsNone(ib.crawl_done_this_week("2026-12-19"))
+        (ib.STATE / ib.CRAWL_OK_F).write_text(json.dumps({"date": "2026-12-19"}))
+        self.assertEqual(ib.crawl_done_this_week("2026-12-19"), "2026-12-19")
+        self.assertEqual(ib.crawl_done_this_week("2026-12-20"), "2026-12-19")
+        self.assertIsNone(ib.crawl_done_this_week("2026-12-26"))          # the next Saturday crawls again
+
+    def test_only_a_complete_full_crawl_counts(self):
+        a = types.SimpleNamespace(scope="all", retry=None, only=None, limit=0)
+        self.assertTrue(ib.full_crawl(a, True, None, None))
+        self.assertFalse(ib.full_crawl(a, False, None, None))                         # never connected
+        self.assertFalse(ib.full_crawl(a, True, "stop-at 18:00 SGT reached", None))   # cut short: the next slot resumes
+        self.assertFalse(ib.full_crawl(a, True, None, "Gateway RSS 4700 MB >= 4696 MB"))
+        for k, v in (("scope", "us"), ("retry", "unverified"), ("only", "NVDA"), ("limit", 5)):
+            self.assertFalse(ib.full_crawl(types.SimpleNamespace(**{**vars(a), k: v}), True, None, None), k)
+
+    def test_retry_slot_skips_before_any_gateway_probe(self):
+        (ib.STATE / ib.CRAWL_OK_F).write_text(json.dumps({"date": ib.week_start(ib.today_iso())}))
+        saved = ib.preflight
+        ib.preflight = lambda force=False, watch=True: self.fail("preflight probed the Gateway")
+        try:
+            args = types.SimpleNamespace(dry_run=False, once_a_week=True, force=False)
+            self.assertEqual(asyncio.run(ib.cmd_crawl(args)), 0)
+        finally:
+            ib.preflight = saved
 
 
 class PricingS2(unittest.TestCase):
