@@ -1,10 +1,12 @@
 """Offline checks for bond-coverage lane B5: FIRDS listed-child groups (pipeline/firds_bonds.py), the bond master's
 company rules (pipeline/bond_master.py: listed-child correction, pre-FIRDS company kept, one line per company, no drop
-to no company, zero issue size = unknown, LEI veto on name-and-size pairs, cap order) and the QA gate's loss reasons
+to no company, zero issue size = unknown, identity-only line pairs, a bond stays on the line the site shows, cap
+order) and the QA gate's loss reasons (confirm_expired explained)
 (pipeline/bond_qa.py). No network: every input is a small synthetic file in a temp dir.
 
 Run: python3 -m pytest -q tests/test_bond_coverage_b5.py
 """
+import copy
 import json
 import sys
 import tempfile
@@ -118,6 +120,10 @@ class CompanyRules(unittest.TestCase):
         (td / "fx.json").write_text(json.dumps({"rows": [{"base": "USD", "quote": "EUR", "last": 0.86}]}))
         (td / "dup.json").write_text(json.dumps({"symbols": {"LINEA": "US"}, "split": {}}))
         (td / "eq.json").write_text(json.dumps({"ids": {}}))
+        # one company, two lines: LINEA and LINEB resolve to the same LEI (12-18: identity pairs only - the 1% market
+        # value gap and the shared first word 'Line' no longer pair anything)
+        (td / "company_lei.json").write_text(json.dumps({"LINEA": {"lei": "LEILINE"}, "LINEB": {"lei": "LEILINE"}}))
+        (td / "group_leis.json").write_text(json.dumps({"LEILINE": {"LEILINE": "self"}}))
         cls.trace = {}
         cls.doc, cls.conflicts = BM.build(src, web, td / "rotation.json", td / "fx.json", td / "eq.json",
                                           td / "dup.json", as_of=AS_OF, log=lambda *a: None, trace=cls.trace)
@@ -162,6 +168,20 @@ class CompanyRules(unittest.TestCase):
         self.assertIsNone(b["amount"])
         self.assertNotIn("under_usd50m", self.doc["meta"]["dropped"])
 
+    def test_bond_the_site_shows_stays_on_its_line(self):
+        """QFIN 12-18: the live pack shows a FIRDS-only bond on the second line; the Company view (2% rule) could not
+        follow it to the home line, so the previous master's line wins ties and the home-line step keeps it."""
+        td = Path(self.tmp.name)
+        prev = copy.deepcopy(self.doc)
+        g = prev["companies"]["LINEB"]["bonds"].pop("XS000000000G")
+        prev["companies"].setdefault("LINEA", {"name": "Line Co A", "n": 0, "bonds": {}})["bonds"]["XS000000000G"] = g
+        (td / "prev.json").write_text(json.dumps(prev))
+        doc, _ = BM.build(td / "src", td / "web", td / "rotation.json", td / "fx.json", td / "eq.json", td / "dup.json",
+                          as_of=AS_OF, log=lambda *a: None, prev_path=td / "prev.json")
+        where = {k: ck for ck, c in doc["companies"].items() for k in c["bonds"]}
+        self.assertEqual(where["XS000000000G"], "LINEA")
+        self.assertEqual(where["XS000000000F"], "LINEB")                 # bonds the site shows on LINEB stay there
+
     def test_trace_and_firds_free_rules_unchanged(self):
         self.assertIsInstance(self.trace.get("dropped", []), list)
         for k in ("XS000000000A", "XS000000000B", "XS000000000D", "XS000000000E"):
@@ -169,15 +189,42 @@ class CompanyRules(unittest.TestCase):
 
 
 class Pairs(unittest.TestCase):
-    def test_lei_veto_on_name_and_size_pairs(self):
-        uni = {"CNQX": {"name": "Canadian Natural Resources", "region": "Canada", "mcap": 1.0e11},
-               "CMX": {"name": "Canadian Imperial Bank", "region": "Canada", "mcap": 1.01e11}}
+    """bond_master.same_company(): lines of one company from identity only (12-18) - A+H twins, reviewed adr_home.json
+    pairs, a second line and the same-LEI line in its kept market - never market value or a shared first word."""
+    UNI = {s: {"name": n, "region": r, "mcap": m} for s, n, r, m in [
+        ("CNQX", "Canadian Natural Resources", "Canada", 1.0e11), ("CMX", "Canadian Imperial Bank", "Canada", 1.01e11),
+        ("BCS", "Barclays PLC", "United States", 4.0e10), ("BARC.L", "Barclays PLC", "United Kingdom", 4.15e10),
+        ("STAN.L", "Standard Chartered PLC", "United Kingdom", 3.0e10),
+        ("2888.HK", "Standard Chartered PLC", "Hong Kong", 3.11e10),
+        ("0939.HK", "China Construction Bank", "Hong Kong", 2.0e11), ("601939.SS", "China Construction Bank", "China", 2.1e11),
+        ("CCBX", "China Construction Bank ADR", "United States", 2.05e11)]}
+
+    def test_no_pair_from_name_and_size(self):
         dup = {"symbols": {"CMX": "Canada"}, "split": {}}
-        self.assertIn("CNQX", BM.same_company(uni, dup)["CMX"])                     # 'Canadian', 1% apart
-        leis = ({"CNQX": "L1", "CMX": "L2"}, {"L1": {"L1": "self"}, "L2": {"L2": "self"}})
-        self.assertNotIn("CNQX", BM.same_company(uni, dup, leis).get("CMX", set()))
-        related = ({"CNQX": "L1", "CMX": "L2"}, {"L1": {"L1": "self", "L2": "direct"}})
-        self.assertIn("CNQX", BM.same_company(uni, dup, related)["CMX"])           # an ADR on a child LEI stays
+        notes = []
+        self.assertNotIn("CMX", BM.same_company(self.UNI, dup, reviewed={}, report=notes))   # 'Canadian', 1% apart
+        self.assertTrue(any(n.startswith("CMX:") for n in notes))                             # reported for review
+
+    def test_reviewed_pair_survives_price_moves(self):
+        p = BM.same_company(self.UNI, {"symbols": {"BCS": "United Kingdom"}, "split": {}}, reviewed={"BCS": "BARC.L"})
+        self.assertEqual(p["BCS"], {"BARC.L"})                           # 3.7% apart on 12-18: still one company
+        self.assertEqual(p["BARC.L"], {"BCS"})
+
+    def test_same_lei_second_line(self):
+        dup = {"symbols": {"2888.HK": "United Kingdom"}, "split": {}}
+        same = {"STAN.L": "L-STAN", "2888.HK": "L-STAN"}
+        self.assertEqual(BM.same_company(self.UNI, dup, same, reviewed={})["2888.HK"], {"STAN.L"})
+        other = {"STAN.L": "L-STAN", "2888.HK": "L-OTHER"}
+        self.assertNotIn("2888.HK", BM.same_company(self.UNI, dup, other, reviewed={}))
+        self.assertNotIn("2888.HK", BM.same_company(self.UNI, {"symbols": {}, "split": {}}, same, reviewed={}))
+
+    def test_twins_and_closure(self):
+        dup = {"symbols": {}, "split": {"0939.HK": {"twin": ["601939.SS"]}}}
+        p = BM.same_company(self.UNI, dup, reviewed={"CCBX": "0939.HK"})
+        self.assertEqual(p["CCBX"], {"0939.HK", "601939.SS"})            # ADR ~ H share ~ A share: one company
+        self.assertEqual(p["601939.SS"], {"0939.HK", "CCBX"})
+        fb_dup = {"symbols": {}, "split": {}, "fallback": [{"h": "0939.HK", "a": "601939.SS"}]}
+        self.assertEqual(BM.same_company(self.UNI, fb_dup, reviewed={})["0939.HK"], {"601939.SS"})
 
 
 class CapOrder(unittest.TestCase):
@@ -207,6 +254,11 @@ class QaLosses(unittest.TestCase):
                                "XS5": "dropped:structured"})
         out = {x["id"]: x["reason"] for x in QA.losses(base, rows, master, trace, {"A": {"B"}}, {}, {})}
         self.assertEqual(out["XS2"], "dual_line")
+        trace["dropped"].append({"ids": ["XS1"], "reason": "confirm_expired"})
+        trace["dropped"].reverse()                                       # the first drop of an id names it
+        out = {x["id"]: x["reason"] for x in QA.losses(base, rows, master, trace, {}, {}, {})}
+        self.assertEqual(out["XS1"], "confirm_expired")
+        self.assertIn("confirm_expired", QA.EXPLAINED)
 
 
 if __name__ == "__main__":

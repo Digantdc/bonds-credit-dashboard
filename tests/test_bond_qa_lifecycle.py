@@ -218,6 +218,13 @@ class TestNearFloor(Tmp):
         self.assertEqual(self.run_case(500e6, "NOK", None)["reason"], "dropped:under_usd50m")     # amount newly known
         self.assertEqual(self.run_case(400e6, "NOK", 50.2e6)["reason"], "dropped:under_usd50m")   # 20% fall
 
+    def test_live_floor(self):
+        """hysteresis (12-18): the pack may show a bond at LIVE_FLOOR..1 x USD 50M; an FX fall from there is still an
+        FX move, a bond shown under the live floor or worth more than the pack's figure is not"""
+        self.assertEqual(self.run_case(440e6, "NOK", 47e6)["reason"], "near_floor")              # 47.0 -> 44.0M
+        self.assertEqual(self.run_case(440e6, "NOK", 44.5e6)["reason"], "dropped:under_usd50m")  # under 45M already
+        self.assertEqual(self.run_case(500e6, "NOK", 47e6)["reason"], "dropped:under_usd50m")    # 47.0 -> 50.0M: a rise
+
 
 class TestMoves(Tmp):
     def moved(self, frm="NWE", to="HZN", **kw):

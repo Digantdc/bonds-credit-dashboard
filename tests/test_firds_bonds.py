@@ -278,7 +278,9 @@ class TestExport(Base):
         self.saved = {k: getattr(fb, k) for k in ("DB_F", "COMPANY_LEI_F", "GROUP_F", "OUT_F", "QA_F", "ROTATION_F",
                                                   "BASELINE_F", "IBKR_F", "DATA", "PROGRESS_F", "OVR_F", "TODAY",
                                                   "gleif_names", "tv_equity", "firds_equity_leis", "name_search",
-                                                  "gleif_exception", "tv_confirm", "fx_table", "LOG_F")}
+                                                  "gleif_exception", "tv_confirm", "fx_table", "LOG_F",
+                                                  "IB_CONIDS_F", "IB_EXTRA_F")}
+        fb.IB_CONIDS_F, fb.IB_EXTRA_F = t / "conids.json", t / "extra_isins.json"
         fb.DB_F, fb.COMPANY_LEI_F, fb.GROUP_F = self.db, t / "company_lei.json", t / "group_leis.json"
         fb.OUT_F, fb.QA_F, fb.PROGRESS_F, fb.LOG_F = t / "firds.json", t / "qa.json", t / "progress.json", t / "x.log"
         fb.ROTATION_F, fb.BASELINE_F, fb.IBKR_F, fb.OVR_F = t / "rotation.json", t / "base.json", t / "ibkr.json", t / "ovr.json"
@@ -329,6 +331,8 @@ class TestExport(Base):
         self.assertEqual(rows["XS3333139288"]["match"], "direct")
         self.assertEqual(rows["XS3333139288"]["src"], "esma+fca")
         self.assertEqual(rows["US21873SZZ99"]["src"], "gleif+ibkr")
+        self.assertEqual((rows["US21873SZZ99"]["confirmed"], rows["US21873SZZ99"]["confirmed_by"]), (TODAY, "ibkr_crawl"))
+        self.assertEqual(json.loads(fb.IB_EXTRA_F.read_text())["isins"], [])     # IBKR-confirmed: no IB lookup due
         self.assertIsNone(r["price"])
         d = out["meta"]["drops"]
         self.assertEqual((d["cfi_DS"], d["cfi_DY"], d["matured"], d["small"], d["terminated"]), (1, 1, 1, 1, 1))
@@ -339,6 +343,60 @@ class TestExport(Base):
         self.assertEqual(out["meta"]["licence"], "source: ESMA / FCA FIRDS; GLEIF CC0")
         qa = json.loads(fb.QA_F.read_text())
         self.assertEqual(qa["export"]["by_market"]["United States"]["with_firds"], 1)
+
+
+class TestGapConfirm(unittest.TestCase):
+    """gap-fill confirmations age out of the carry; an IB contract definition re-confirms (12-18)."""
+
+    def setUp(self):
+        self.doc = {"meta": {"generated": "2026-10-15T09:00:00Z"}, "rows": [
+            {"isin": "US0000000AA1", "src": "gleif+tv", "issuer_key": "L1", "coupon": 5.0, "maturity": "2059-01-01",
+             "ccy": "USD", "amount": 100e6, "amount_ccy": "USD", "desc": "A 5% 2059"},
+            {"isin": "US0000000BB2", "src": "gleif+tv", "issuer_key": "L1", "coupon": 5.35, "maturity": "2066-01-01",
+             "ccy": "USD", "amount": 100e6, "amount_ccy": "USD", "desc": "B 5.35% 2066", "tv_confirmed": "2026-10-15"},
+            {"isin": "XS0000000CC3", "src": "esma", "issuer_key": "L1", "maturity": "2030-01-01"}]}
+        self.gap = {"US0000000AA1": {"L1"}, "US0000000BB2": {"L1"}}
+
+    def carry(self, today, ib_def=None):
+        drop = Counter()
+        out, n = fb.carry_gap_rows([self.doc], self.gap, {}, set(), {"USD": 1.0}, {}, ib_def or {}, drop, today=today)
+        return {i: rec for i, rec, _ in out}, drop, n
+
+    def test_carry_until_the_age_limit(self):
+        got, drop, n = self.carry("2026-12-19")
+        self.assertEqual((sorted(got), n, dict(drop)), (["US0000000AA1", "US0000000BB2"], 2, {}))
+        self.assertEqual((got["US0000000AA1"]["confirmed"], got["US0000000AA1"]["confirmed_by"]),
+                         ("2026-10-15", "tv_screener"))                  # no date of its own: the file's day
+        got, drop, _ = self.carry("2027-04-14")                           # 181 days after TradingView listed them
+        self.assertEqual((got, drop["carry_expired"]), ({}, 2))
+
+    def test_ib_definition_re_confirms(self):
+        got, _, _ = self.carry("2027-04-14", {"US0000000BB2": "2026-12-21"})
+        self.assertEqual(sorted(got), ["US0000000BB2"])
+        r = got["US0000000BB2"]
+        self.assertEqual((r["confirmed"], r["confirmed_by"], r["tv_confirmed"]),
+                         ("2026-12-21", "ib_definition", "2026-10-15"))
+        self.assertEqual(fb.gap_confirmation("2026-12-01", "tv_screener", "2026-11-19"), ("2026-12-01", "tv_screener"))
+
+    def test_carry_rules_unchanged(self):
+        self.gap.pop("US0000000AA1")                                      # GLEIF no longer maps it to a group LEI
+        got, drop, _ = self.carry("2026-12-19")
+        self.assertEqual((sorted(got), drop["carry_not_gap"]), (["US0000000BB2"], 1))
+        _, drop, _ = self.carry("2066-06-01")
+        self.assertEqual(drop["carry_matured"], 1)
+
+    def test_ib_definitions_and_extras(self):
+        with tempfile.TemporaryDirectory() as td:
+            c = Path(td) / "conids.json"
+            c.write_text(json.dumps({"isins": {"A": {"s": "ok", "c": 1, "at": "2026-11-19"},
+                                               "B": {"s": "none", "at": "2026-11-19"},
+                                               "C": {"s": "error", "e": "timeout", "at": "2026-11-19"}}}))
+            self.assertEqual(fb.ib_definitions(c), {"A": "2026-11-19"})
+            x = Path(td) / "extra_isins.json"
+            rows = [("A", {"confirmed_by": "tv_screener"}, "L"), ("B", {"confirmed_by": "ib_definition"}, "L"),
+                    ("C", {"confirmed_by": "ibkr_crawl"}, "L")]
+            self.assertEqual(fb.write_ib_extras(rows, x), 2)
+            self.assertEqual(json.loads(x.read_text())["isins"], ["A", "B"])
 
 
 class TestHeuristics(unittest.TestCase):

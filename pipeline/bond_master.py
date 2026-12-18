@@ -28,8 +28,12 @@ Rules (BOND_COVERAGE_STATE.md, Design):
              "other" (unseen CUSIP issuer: brokered CDs, note vehicles). Dropped for everyone: structured notes (CFI DS/DY,
              'structured' flags), matured bonds, and FIRDS/IBKR bonds whose amount is known and < USD 50M (TradingView
              bonds and exchange/regulator listings are exempt: priced or public; TSMC's TWD 0.7-1.6bn TPEx tranches).
+             Hysteresis (12-18): a bond the previous master lists with the same amount and currency stays down to
+             LIVE_FLOOR x USD 50M, so an FX move does not take it off the site and put it back the next day. FIRDS
+             gap-fill rows (GLEIF ISIN map, no register lists them) count while confirmed within GAP_CONFIRM_MAX_DAYS.
   filed under  a company with no TradingView family whose other line / A+H twin has one (2330.TW -> TSM, GOOGL ->
-             GOOG) gets its bonds on that family's row, which its Company view already falls back to.
+             GOOG) gets its bonds on that family's row, which its Company view already falls back to. Two lines are one
+             company only on identity (same_company): A+H twins, reviewed adr_home.json pairs, the same LEI.
   twins      (bonds tab fix 2026-10-19) after the above, inside one company, bonds with the same coupon, maturity, currency
              and issue amount (all known; perpetuals never) are ONE note listed under several ISINs (144A / Reg S /
              registered exchange): one record is kept (TradingView-priced > IBKR-priced > other), its ISIN stays, the
@@ -50,6 +54,7 @@ from __future__ import annotations
 import argparse
 import copy
 import datetime as dt
+import importlib.util
 import json
 import os
 import re
@@ -69,6 +74,17 @@ DUP_LINES = SP / "web" / "data" / "dup_lines.json"
 EQUITY_IDS = ROOT / "state" / "bond_coverage" / "ibkr_crawl" / "equity_ids.json"
 
 MIN_USD = 50e6            # size floor when the amount is known
+LIVE_FLOOR = 0.9          # hysteresis (12-18): a bond the previous master (data/bond_master.json = what the site shows) lists
+                          # with this very (amount, currency) stays down to LIVE_FLOOR x MIN_USD; a new bond enters at MIN_USD.
+                          # 63 NOK 500M notes (USD 49.99M) left and re-joined the site as NOK moved around 10 per USD.
+                          # firds_bonds.EXPORT_FLOOR gives the FIRDS export the same margin.
+GAP_CONFIRM_MAX_DAYS = 90 # a FIRDS gap-fill row (src gleif+tv / gleif+ibkr) counts while its last confirmation is at most
+                          # this old (gap_confirmed_on); firds_bonds.py re-confirms (TradingView, IBKR crawl, IB definitions)
+ADR_HOME_PY = SP / "pipeline" / "adr_home.py"   # reviewed ADR / dual-listing pairs (adr_home.json beside it)
+ALIAS_KEEP_ROWS = True    # 'filed under' never takes away a row the site shows (previous master): the Company view finds a
+                          # line's other line by market value (sp500-dashboard web/company.js cvSameCompany, within 2% of
+                          # mcap), so re-filing 2330.TW under TSM (0.965 apart on 12-18) would leave TSMC's home page with
+                          # no bonds. meta.alias_kept_apart lists the rows that consolidate once the page reads pairs.
 MAX_COUPON = 25.0         # a coupon outside 0-25% is a placeholder or a structured rate: shown as unknown, flagged
 BIG_FAMILY = 300          # IB issuer families with more live lines than this count only cross-confirmed lines
 MAX_BONDS = 80            # the pack's per-company cap (export_company_pack.MAX_BONDS)
@@ -273,6 +289,7 @@ def file_lines(path: Path, fname: str, keep=None):
     if not isinstance(d, dict) or not isinstance(d.get("rows"), list):
         return None, None
     out = []
+    gen = str((d.get("meta") or {}).get("generated") or "")[:10]
     for r in d["rows"]:
         if not isinstance(r, dict) or (keep is not None and not keep(r)):
             continue
@@ -286,8 +303,17 @@ def file_lines(path: Path, fname: str, keep=None):
                     "type": r.get("type"), "cfi": cfi, "flags": list(r.get("flags") or []), "desc": r.get("desc"),
                     "price": r.get("price") if isinstance(r.get("price"), dict) else None, "twin": r.get("twin"),
                     "entity": r.get("entity"), "lei": r.get("lei") or r.get("issuer_lei"), "match": r.get("match"),
-                    "child_of": r.get("child_of")})
+                    "child_of": r.get("child_of"), "gap_at": gap_confirmed_on(r, gen) if fname == "firds" else None})
     return out, d.get("meta") or {}
+
+
+def gap_confirmed_on(r: dict, generated: str = "") -> str | None:
+    """The day a FIRDS gap-fill row (src gleif+tv / gleif+ibkr) was last confirmed: row 'confirmed' (firds_bonds.py since
+    12-18), else 'tv_confirmed' (a carried TradingView confirmation), else its file's own day (confirmed in that export).
+    None for a register row."""
+    if not str(r.get("src") or "").startswith("gleif+"):
+        return None
+    return str(r.get("confirmed") or r.get("tv_confirmed") or generated or "")[:10] or None
 
 
 # ----------------------------------------------------------------------------- merge
@@ -391,41 +417,94 @@ def load_leis(lei_dir: Path) -> tuple[dict, dict] | None:
     return {s: v["lei"] for s, v in res.items() if isinstance(v, dict) and v.get("lei")}, grp
 
 
-def same_company(universe: dict, dup_doc, leis=None) -> dict:
-    """Cockpit symbols that are one company, as the Company view's cvSameCompany() finds them: A+H twins
-    (dup_lines.split[*].twin) and second lines (dup_lines.symbols = the market whose line was kept; partner = a row in
-    that market within 2% of mcap whose name starts with the same word or (when one line has no name, only
-    its ticker: TSM) whose sector_raw is the same - the view compares industries; rotation.json has sector_raw).
-    leis = load_leis(): a name-and-size pair whose two LEIs are known, differ and neither sits in the other's GLEIF
-    group is two companies (CNQ.TO / CM: 'Canadian', 1% apart) and is dropped; A+H twins are never dropped."""
+_ADR_HOME: list = []          # [module] once loaded, [None] when it cannot be
+
+
+def adr_home_module():
+    """sp500-dashboard/pipeline/adr_home.py: the Cockpit's one answer for which home listing is the same company as a
+    US line (stdlib only, our own repo; loaded by path so its folder never shadows a module here). None if unavailable."""
+    if not _ADR_HOME:
+        try:
+            spec = importlib.util.spec_from_file_location("cockpit_adr_home", ADR_HOME_PY)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            _ADR_HOME.append(mod)
+        except Exception:  # noqa: BLE001
+            _ADR_HOME.append(None)
+    return _ADR_HOME[0]
+
+
+def reviewed_pairs(universe: dict, report: list | None = None, reviewed: dict | None = None) -> dict:
+    """{US line: home line} from adr_home.json (every pair's two names read by hand), both lines carried, through
+    adr_home.home_of(): a reviewed pair whose market values differ by more than adr_home.VETO (a recycled ticker or a
+    unit error) is skipped and reported. Market value only ever vetoes a pair; it never makes one."""
+    ah = adr_home_module()
+    if ah is None:
+        if report is not None:
+            report.append(f"adr_home.py unavailable ({ADR_HOME_PY}): no reviewed ADR pairs this run")
+        return {}
+    rev = ah.load() if reviewed is None else dict(reviewed)
+    out = {}
+    for us in sorted(rev):
+        h = ah.home_of(us, universe, reviewed=rev, report=report)
+        if h:
+            out[us] = h
+    return out
+
+
+def same_company(universe: dict, dup_doc, leis=None, reviewed: dict | None = None, report: list | None = None) -> dict:
+    """Cockpit symbols that are lines of ONE company, from identity sources only:
+      1. A+H twins: dup_lines.split[*].twin and dup_lines.fallback (one company, two share classes);
+      2. reviewed ADR / dual-listing pairs: sp500-dashboard/pipeline/adr_home.json via adr_home.home_of();
+      3. a second line of dup_lines.symbols (value = the market whose line was kept) and every line in that market with
+         the SAME resolved LEI (leis = load_leis(), or {symbol: lei}): pairs adr_home.json does not hold (STAN.L /
+         2888.HK London + Hong Kong; share classes such as BRK-A / BRK-B, GOOG / GOOGL).
+    Never market value or a shared first word. Until 12-18 rule 3 was 'within 2% of mcap + the same first word': prices
+    moved, so BCS/BARC.L, STAN.L/2888.HK, QFIN/3660.HK and NIO/9866.HK fell apart on 12-18 (2.4-3.7% apart), 56 of
+    the 268 reviewed pairs were missed and LPL was paired with LG H&H, PONY with Hefei Kuxin, UMC with Asia Vital.
+    A second line none of the three pairs stays alone and is reported (review it into adr_home.json).
+    reviewed: {us: home} instead of adr_home.json (tests); report: a list that receives the notes."""
     pairs = defaultdict(set)
-    if not isinstance(dup_doc, dict):
-        return pairs
+    dup_doc = dup_doc if isinstance(dup_doc, dict) else {}
+
+    def link(a, b):
+        if a and b and a != b:
+            pairs[a].add(b)
+            pairs[b].add(a)
     for h, v in (dup_doc.get("split") or {}).items():
         for a in (v or {}).get("twin") or []:
-            pairs[h].add(a)
-            pairs[a].add(h)
-    w0 = lambda n: (re.sub(r"[^a-z0-9 ]", " ", str(n or "").lower()).split() or [""])[0]   # noqa: E731
-    by_region = defaultdict(list)
-    for s, r in universe.items():
-        if (r.get("mcap") or 0) > 0:
-            by_region[r.get("region") or "United States"].append(s)
-    for x, mkt in (dup_doc.get("symbols") or {}).items():
-        rx = universe.get(x)
-        if not rx or not (rx.get("mcap") or 0) > 0:
+            link(h, a)
+    for f in dup_doc.get("fallback") or []:
+        if isinstance(f, dict):
+            link(f.get("h"), f.get("a"))
+    rev = reviewed_pairs(universe, report, reviewed)
+    for us, h in rev.items():
+        link(us, h)
+    lei_of = (leis[0] if isinstance(leis, tuple) else leis) or {}
+    by_lei = defaultdict(list)
+    for s, a in lei_of.items():
+        if a and s in universe:
+            by_lei[a].append(s)
+    paired = set(rev) | set(rev.values())
+    for x, mkt in sorted((dup_doc.get("symbols") or {}).items()):
+        if x not in universe or x in paired:
             continue
-        for y in by_region.get({"US": "United States"}.get(mkt, mkt), []):
-            ry = universe[y]
-            if y == x or abs(ry["mcap"] / rx["mcap"] - 1) > 0.02:
-                continue
-            named = all(str(r.get("name") or "").upper() not in ("", s.upper()) for r, s in ((rx, x), (ry, y)))
-            if (w0(rx.get("name")) and w0(ry.get("name")) == w0(rx.get("name"))) or (
-                    not named and rx.get("sector_raw") and rx.get("sector_raw") == ry.get("sector_raw")):
-                if leis and two_companies(x, y, *leis):
-                    continue
-                pairs[x].add(y)
-                pairs[y].add(x)
-    return pairs
+        region = {"US": "United States"}.get(mkt, mkt)
+        mates = [y for y in by_lei.get(lei_of.get(x), ()) if y != x
+                 and (universe[y].get("region") or "United States") == region]
+        for y in mates:
+            link(x, y)
+        if not mates and not pairs.get(x) and report is not None:
+            report.append(f"{x}: second line (kept line in {mkt}) with no reviewed pair and no same-LEI line there")
+    # one company = every line linked to it, directly or through another line (RCI ~ RCI-B.TO ~ RCI-A.TO)
+    uf = UF()
+    for a, bs in pairs.items():
+        for b in bs:
+            uf.union(a, b)
+    comp = defaultdict(set)
+    for a in list(pairs):
+        comp[uf.find(a)].add(a)
+    return defaultdict(set, {a: comp[uf.find(a)] - {a} for a in pairs})
 
 
 def two_companies(x, y, lei_of, groups) -> bool:
@@ -433,11 +512,40 @@ def two_companies(x, y, lei_of, groups) -> bool:
     return bool(a and b and a != b and b not in (groups.get(a) or {}) and a not in (groups.get(b) or {}))
 
 
+def live_amounts(prev: dict | None) -> dict:
+    """id -> (amount, amount ccy) for every bond of a master, under every id the bond answers to (bond_ids)."""
+    out = {}
+    for c in ((prev or {}).get("companies") or {}).values():
+        for k, b in (c.get("bonds") or {}).items():
+            if b.get("amount") is not None:
+                v = (round(float(b["amount"]), 2), b.get("amount_ccy") or b.get("ccy"))
+                for i in bond_ids(b, k):
+                    out[i] = v
+    return out
+
+
+def was_live(g, amount, amount_ccy, live: dict) -> bool:
+    """the previous master lists this bond (under any of its ids) with this very amount and currency"""
+    if amount is None or not live:
+        return False
+    v = (round(float(amount), 2), amount_ccy)
+    return any(live.get(i) == v for i in line_ids(g))
+
+
+def days_between(a, b) -> int:
+    try:
+        return (dt.date.fromisoformat(str(b)[:10]) - dt.date.fromisoformat(str(a)[:10])).days
+    except ValueError:
+        return 0
+
+
 def build(src_dir: Path = SRC_DIR, webdata: Path = WEBDATA, universe_path: Path = UNIVERSE, fx_path: Path = FX_FILE,
           equity_ids_path: Path = EQUITY_IDS, dup_path: Path = DUP_LINES, as_of: str | None = None, log=print,
-          trace: dict | None = None, lei_dir: Path | None = None) -> tuple[dict, list]:
+          trace: dict | None = None, lei_dir: Path | None = None, prev_path: Path | None = None) -> tuple[dict, list]:
     """trace (optional dict, for the QA gate bond_qa.py) receives dropped = [{ids, reason, cks}]. lei_dir holds
-    company_lei.json + group_leis.json (default: src_dir's parent, i.e. data/), used to veto false same-company pairs."""
+    company_lei.json + group_leis.json (default: src_dir's parent, i.e. data/): the same LEI = one company (same_company).
+    prev_path = the master the site shows now (default: src_dir's parent / bond_master.json, i.e. OUT): its bonds keep
+    the size floor's hysteresis (LIVE_FLOOR)."""
     as_of = as_of or dt.date.today().isoformat()
     bonds_doc, issuers_doc = read_json(webdata / "bonds.json"), read_json(webdata / "issuers.json")
     as_of_tv = ((issuers_doc or {}).get("meta") or {}).get("as_of") if isinstance(issuers_doc, dict) else None
@@ -477,12 +585,23 @@ def build(src_dir: Path = SRC_DIR, webdata: Path = WEBDATA, universe_path: Path 
     tv_out = Counter()
     for ln in tvl:
         tv_out[ln["ck"]] += ln.get("amount_usd") or 0
-    pairs = same_company(universe, read_json(dup_path), load_leis(lei_dir or Path(src_dir).parent))
-    alias = {}
+    pair_notes: list = []
+    dup_doc = read_json(dup_path)
+    pairs = same_company(universe, dup_doc, load_leis(lei_dir or Path(src_dir).parent), report=pair_notes)
+    second = set((dup_doc or {}).get("symbols") or {}) if isinstance(dup_doc, dict) else set()   # second listings
+    prev_doc = read_json(Path(prev_path) if prev_path else Path(src_dir).parent / "bond_master.json")
+    prev_rows = set((prev_doc.get("companies") or {}) if isinstance(prev_doc, dict) else ())
+    prev_ck = {i: ck for ck, c in ((prev_doc or {}).get("companies") or {} if isinstance(prev_doc, dict) else {}).items()
+               for k, b in (c.get("bonds") or {}).items() for i in bond_ids(b, k)}       # where the site shows each bond
+    alias, kept_apart = {}, {}
     for x in {ln["ck"] for ln in lines if ln.get("ck") and ln["src"] != "tv"} - set(tv_out):
         p = [y for y in pairs.get(x, ()) if y in tv_out]
         if p:
-            alias[x] = max(p, key=lambda y: (tv_out[y], y))
+            y = max(p, key=lambda y: (tv_out[y], y))
+            if ALIAS_KEEP_ROWS and x in prev_rows:
+                kept_apart[x] = y                   # the site shows x's own row: kept (see ALIAS_KEEP_ROWS)
+                continue
+            alias[x] = y
     for ln in lines:
         ln["ck0"] = ln.get("ck")
         if ln.get("ck") in alias:
@@ -545,8 +664,12 @@ def build(src_dir: Path = SRC_DIR, webdata: Path = WEBDATA, universe_path: Path 
         rank = {}
         for ln in fl:
             rank[ln["ck"]] = min(rank.get(ln["ck"], 9), MATCH_RANK.get(ln.get("match"), 5))
-        # FIRDS's own pick: strongest LEI-group link, then the line already holding the company's bonds, then size
-        fck = min(rank, key=lambda c: (rank[c], -pre_n[c], -mcap.get(c, 0), c)) if rank else None
+        # FIRDS's own pick: strongest LEI-group link, then the line already holding the company's bonds, then the line the
+        # site shows it on now, then the line dup_lines keeps over a second listing, then size. (BCS/BARC.L tie at 48 lines
+        # each: market cap, 3.6% apart, decided alone and 31 Barclays bonds moved when the order flipped.)
+        was = next((prev_ck[i] for i in line_ids(g) if i in prev_ck), None) if rank else None
+        fck = min(rank, key=lambda c: (rank[c], -pre_n[c], mcap.get(c, 0) <= 0, c != was, c in second, -mcap.get(c, 0),
+                                       c)) if rank else None        # mcap <= 0: a line that stopped trading never wins
         pre = pre_choice(g)
         if pre and pre[0] == CK_TIER["tv"]:
             ck, by = pre[1], "tv_family"
@@ -561,8 +684,8 @@ def build(src_dir: Path = SRC_DIR, webdata: Path = WEBDATA, universe_path: Path 
         elif fck:
             ck, by = fck, "lei_group"
             home = max([ck, *(y for y in pairs.get(ck, ()) if known(y))], key=lambda y: (pre_n[y], y == ck, y))
-            if home != ck:
-                ck, by = home, "lei_group:home_line"
+            if home != ck and not (ALIAS_KEEP_ROWS and was == ck and mcap.get(ck, 0) > 0):
+                ck, by = home, "lei_group:home_line"                # (the site shows it on a trading ck: it stays)
         else:
             drop("ck_not_in_cockpit", g)
             continue
@@ -605,6 +728,8 @@ def build(src_dir: Path = SRC_DIR, webdata: Path = WEBDATA, universe_path: Path 
                 merged.extend(grp)
 
     # fields, triage, filters
+    live_amt = live_amounts(prev_doc)
+    held_floor = 0
     companies = defaultdict(dict)
     for b in merged:
         ck, g = b["ck"], b["lines"]
@@ -630,6 +755,10 @@ def build(src_dir: Path = SRC_DIR, webdata: Path = WEBDATA, universe_path: Path 
         if mat and str(mat)[:10] <= as_of:
             drop("matured", g)
             continue
+        gap = [ln.get("gap_at") for ln in g]
+        if srcs == {"firds"} and all(gap) and days_between(max(gap), as_of) > GAP_CONFIRM_MAX_DAYS:
+            drop("confirm_expired", g)              # a GLEIF-map ISIN no source re-confirmed (firds_bonds.py gap fill)
+            continue
         ccy = first(g, "ccy")
         ok = [ln for ln in g if ln.get("coupon") is not None and 0 <= ln["coupon"] <= MAX_COUPON]
         cpn = first(ok, "coupon")                    # placeholders (TPEx 999.999999) / structured rates: unknown
@@ -650,8 +779,10 @@ def build(src_dir: Path = SRC_DIR, webdata: Path = WEBDATA, universe_path: Path 
             if tvl_:
                 amount, amount_ccy, amount_usd = tvl_[0].get("amount"), tvl_[0].get("amount_ccy"), tvl_[0]["amount_usd"]
         if not (srcs & (REGISTRY_CODES | {"tv"})) and amount_usd is not None and amount_usd < MIN_USD:
-            drop("under_usd50m", g)
-            continue
+            if amount_usd < LIVE_FLOOR * MIN_USD or not was_live(g, amount, amount_ccy, live_amt):
+                drop("under_usd50m", g)
+                continue
+            held_floor += 1                          # on the site with this very amount: an FX move, not a new bond
         face_raw = None
         if amount_usd is not None and amount_usd > MAX_FACE_USD:
             tv_ok = [ln for ln in g if ln["src"] == "tv" and face_ok(ln.get("amount_usd"), ln.get("tv_sym"))]
@@ -717,7 +848,13 @@ def build(src_dir: Path = SRC_DIR, webdata: Path = WEBDATA, universe_path: Path 
             "coupon_register_zero": sum(1 for c in out.values() for b in c["bonds"].values()
                                         if "coupon_register_zero" in (b.get("flags") or ())),
             "filed_under": dict(sorted(alias.items())), "fx": {c: [round(rates[c], 8), fx_src[c]] for c in sorted(rates)},
-            "rules": {"min_usd": MIN_USD, "min_usd_applies_to": "FIRDS / IBKR bonds (not TradingView or exchange/regulator listings)", "big_family": BIG_FAMILY, "term_precedence": "official > tv > ibkr",
+            "floor_held": held_floor, "pair_notes": pair_notes[:60], "alias_kept_apart": dict(sorted(kept_apart.items())),
+            "rules": {"min_usd": MIN_USD, "min_usd_applies_to": "FIRDS / IBKR bonds (not TradingView or exchange/regulator listings)",
+                      "live_floor_usd": LIVE_FLOOR * MIN_USD,
+                      "live_floor_applies_to": "bonds the previous master lists with the same amount and currency",
+                      "gap_confirm_max_days": GAP_CONFIRM_MAX_DAYS,
+                      "same_company": "A+H twins, reviewed adr_home.json pairs, same LEI (never market value)",
+                      "big_family": BIG_FAMILY, "term_precedence": "official > tv > ibkr",
                       "price_precedence": "tv > ibkr > none", "ck_precedence": "tv_family > registry_code > ibkr_family; lei_group (FIRDS) re-files onto a listed "
                                        "child, else places only bonds no other source places"},
             "note": "companies[ck].bonds keyed by ISIN (else CUSIP:/LOCAL:/IB:/TV: key). bond.src = where its price comes "
@@ -993,7 +1130,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args(argv)
-    doc, conflicts = build(Path(a.src))
+    doc, conflicts = build(Path(a.src), prev_path=Path(a.out))
     size = write_json(Path(a.out), doc)
     write_json(CONFLICTS, {"generated": doc["meta"]["generated"], "n": len(conflicts),
                            "note": "ISINs that sources tie to different Cockpit symbols; 'chosen' wins by "

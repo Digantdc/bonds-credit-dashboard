@@ -326,6 +326,21 @@ class Cache(unittest.TestCase):
         doc["bars"]["B"] = {"bid": 98.0}
         self.assertEqual(F.backfill_targets(uni, cache, doc, "2026-11-19", cap=5), [])
 
+    def test_gap_fill_extras(self):
+        """FIRDS gap-fill ISINs (firds_bonds.py -> extra_isins.json): IB contract definitions only while GAP_RECONFIRM;
+        'ok' answers are looked up again after EXTRA_RECHECK_DAYS so the confirmation day stays fresh (12-18)."""
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "extra_isins.json"
+            p.write_text(json.dumps({"isins": ["N", "OK_OLD", "OK_NEW", "NONE_NEW", "NONE_OLD", "ERR", "DUP", "DUP", 7]}))
+            cache = {"OK_OLD": {"s": "ok", "c": 1, "at": "2026-11-19"}, "OK_NEW": {"s": "ok", "c": 2, "at": "2026-12-01"},
+                     "NONE_NEW": {"s": "none", "at": "2026-12-01"}, "NONE_OLD": {"s": "none", "at": "2026-11-01"},
+                     "ERR": {"s": "error", "at": "2026-12-20"}}
+            self.assertEqual(F.extra_targets(cache, "2026-12-21", path=p), [])               # off until the owner opts in
+            self.assertFalse(F.GAP_RECONFIRM)
+            got = F.extra_targets(cache, "2026-12-21", skip=["N"], path=p, on=True)
+            self.assertEqual(got, ["OK_OLD", "NONE_OLD", "ERR", "DUP"])
+            self.assertEqual(F.extra_targets(cache, "2026-12-21", path=Path(td) / "missing.json", on=True), [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -78,6 +78,13 @@ QUOTE_WAIT = 7.0                # seconds a line stays open when the quote is no
 BACKFILL_IN_FLIGHT = 8
 BACKFILL_CAP = 600
 NEG_RECHECK_DAYS = 30
+# FIRDS gap-fill re-confirmation (12-18 audit): firds_bonds.py export lists its gap-fill ISINs (GLEIF ISIN map, no
+# register; confirmed only by TradingView's bond screener, paid-only since 11-19) in EXTRA_ISINS. While GAP_RECONFIRM
+# is True the resolve pass also looks them up as IB contract definitions (secType BOND by ISIN: definition only, never
+# quoted; ~125 ISINs, each again after EXTRA_RECHECK_DAYS) and firds_bonds.py counts an 'ok' as the row's confirmation.
+GAP_RECONFIRM = False           # owner opt-in pending (sp500-dashboard/state/LANE_dq-bonds-followups.md)
+EXTRA_ISINS = STATE_DIR / "extra_isins.json"
+EXTRA_RECHECK_DAYS = 30
 BOND_HOURS = (dt.time(8, 0), dt.time(17, 0))      # ET, Mon-Fri (SIFMA core session)
 FATAL_MD = {101, 200, 300, 321, 354, 10089, 10091, 10168, 10197}   # a market-data line that will not quote
 WIDE_SPREAD = 0.10              # ask/bid wider than 10 % of mid: the mid is not a price; the bid is used (jump-checked)
@@ -797,6 +804,29 @@ def resolve_targets(uni: list[dict], cache: dict, today: str, limit: int | None 
     return out[:limit] if limit else out
 
 
+def extra_targets(cache: dict, today: str, skip=(), path: Path | None = None, on: bool | None = None,
+                  recheck_days: int = EXTRA_RECHECK_DAYS) -> list[str]:
+    """FIRDS gap-fill ISINs (EXTRA_ISINS) whose IB contract definition is due: new, a failed lookup, 'none' older than
+    NEG_RECHECK_DAYS, or 'ok' older than recheck_days (keeps the confirmation day fresh). [] unless GAP_RECONFIRM."""
+    if not (GAP_RECONFIRM if on is None else on):
+        return []
+    skip, out = set(skip), []
+    for isin in (read_json(path or EXTRA_ISINS, {}) or {}).get("isins") or []:
+        if not isinstance(isin, str) or isin in skip:
+            continue
+        skip.add(isin)
+        e = cache.get(isin)
+        due = needs_lookup(e, today)
+        if not due and e.get("s") == "ok":
+            try:
+                due = (dt.date.fromisoformat(today) - dt.date.fromisoformat(str(e.get("at", ""))[:10])).days >= recheck_days
+            except ValueError:
+                due = True
+        if due:
+            out.append(isin)
+    return out
+
+
 def quote_targets(uni: list[dict], cache: dict, doc: dict, session: str, resume: bool = True) -> list[tuple[str, int]]:
     out = []
     for u in uni:
@@ -881,12 +911,14 @@ async def cmd_ibkr(args) -> int:
                 break
             if mode == "resolve":
                 targets = resolve_targets(uni, cache, today_et, args.limit)
-                log.info("resolve: %d to look up (%d cached ok)", len(targets),
-                         sum(1 for v in cache.values() if v.get("s") == "ok"))
+                extra = extra_targets(cache, today_et, skip=targets)
+                targets = (targets + extra)[:args.limit] if args.limit else targets + extra
+                log.info("resolve: %d to look up (%d cached ok; %d FIRDS gap-fill ISINs, definition only)", len(targets),
+                         sum(1 for v in cache.values() if v.get("s") == "ok"), len(extra))
                 client.max_in_flight, client.sem, client.rate = RESOLVE_IN_FLIGHT, asyncio.Semaphore(RESOLVE_IN_FLIGHT), RESOLVE_RATE
                 res = await resolve_pass(client, guard, stop, targets, cache) if targets else {"looked_up": 0}
                 ok = sum(1 for u in uni if (cache.get(u["isin"]) or {}).get("s") == "ok")
-                res.update(cache_ok=ok, universe=len(uni), hit_rate=round(ok / max(len(uni), 1), 4))
+                res.update(cache_ok=ok, universe=len(uni), hit_rate=round(ok / max(len(uni), 1), 4), gap_extra=len(extra))
                 log.info("resolve done: %s", res)
             elif mode == "quote":
                 session, why = quote_session()

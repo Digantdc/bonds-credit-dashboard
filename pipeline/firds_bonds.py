@@ -1299,9 +1299,10 @@ def gleif_exception(con, lei):
     return reason or ""
 
 
-def same_company_pairs():
-    """Cockpit symbols that are lines of one company (second listings / A+H twins of sp500-dashboard dup_lines.json),
-    found the way bond_master.same_company() (and the Company view) finds them; {} when either file is missing."""
+def same_company_pairs(res=None):
+    """Cockpit symbols that are lines of one company, from bond_master.same_company(): A+H twins, the reviewed
+    sp500-dashboard adr_home.json pairs and second listings (dup_lines.json) with the same resolved LEI (res = this
+    resolve's {symbol: {lei, ...}}); never market value. {} when either file is missing."""
     dup = read_json(ROTATION_F.parent / "dup_lines.json")
     rot = read_json(ROTATION_F)
     if not isinstance(dup, dict) or not isinstance(rot, dict):
@@ -1313,7 +1314,8 @@ def same_company_pairs():
     except Exception as e:  # noqa: BLE001
         log(f"resolve: same-company lines unavailable ({e}) - listed children are excluded without exceptions")
         return {}
-    return BM.same_company({r["symbol"]: r for r in rot.get("rows", []) if r.get("symbol")}, dup)
+    leis = {s: v["lei"] for s, v in (res or {}).items() if isinstance(v, dict) and v.get("lei")} or None
+    return BM.same_company({r["symbol"]: r for r in rot.get("rows", []) if r.get("symbol")}, dup, leis)
 
 
 def exclude_listed_children(groups, res, direct, ult, pairs=None):
@@ -1457,7 +1459,7 @@ def cmd_resolve(args):
     meth = Counter(v["method"] for v in res.values())
     log(f"resolve: {len(res)}/{len(comps)} companies with an LEI {dict(meth)}")
     excl = {}
-    groups, fam = build_groups(con, res, comps, same_company_pairs(), excl)
+    groups, fam = build_groups(con, res, comps, same_company_pairs(res), excl)
     write_json(GROUP_F, {lei: g for lei, g in sorted(groups.items())})
     write_json(listed_children_file(), {"_doc": "parent group LEI -> {LEI removed from it: the listed child LEI whose "
                                                 "subtree it is} (firds_bonds.py exclude_listed_children)",
@@ -1704,6 +1706,15 @@ TV_COLS = ["isin", "current_coupon", "maturity_date", "fundamental_currency_code
 # (10 ISINs for totalCount 36,251) replaced the cached universe and the gap fill confirmed nothing (138 -> 0 rows).
 TV_UNIVERSE_MIN = 20000
 TV_STATE = {"universe": None}       # tv_confirm: True = fresh universe, False = pull failed/collapsed (fallback mode)
+# Gap-fill confirmations age (12-18 audit: 123 ISINs rode on 10-15 screener confirmations that never expired). A gap row
+# carries confirmed (the day a source last listed it) and confirmed_by (tv_screener | ibkr_crawl | ib_definition).
+# bond_master.py drops one older than its GAP_CONFIRM_MAX_DAYS (90, reason confirm_expired, explained in bond_qa); this
+# export stops carrying it after GAP_CARRY_MAX_DAYS. Re-confirm path while the TV bond screener is paid-only: an IB
+# contract definition by ISIN (finra_ibkr.py resolve -> state/finra_ibkr/conids.json) for the ISINs this export lists
+# in state/finra_ibkr/extra_isins.json (looked up only while finra_ibkr.GAP_RECONFIRM is True: owner opt-in).
+GAP_CARRY_MAX_DAYS = 180
+IB_CONIDS_F = ROOT / "state" / "finra_ibkr" / "conids.json"
+IB_EXTRA_F = ROOT / "state" / "finra_ibkr" / "extra_isins.json"
 
 
 def _tv_row(d):
@@ -1771,17 +1782,96 @@ def tv_confirm(con, isins, max_age_days=6, fallback_cap=20000):
     for i in range(0, len(isins), 900):
         ch = isins[i:i + 900]
         for r in con.execute(f"SELECT * FROM tv_bond WHERE found=1 AND isin IN ({','.join('?' * len(ch))})", ch):
-            out[r[0]] = {"cpn": r[2], "mat": r[3], "ccy": r[4], "amt": r[5], "descr": r[6], "issuer": r[7]}
+            out[r[0]] = {"cpn": r[2], "mat": r[3], "ccy": r[4], "amt": r[5], "descr": r[6], "issuer": r[7],
+                         "at": str(r[8] or "")[:10] or None}
     return out
+
+
+IBKR_META = {}      # ibkr_index(): the IBKR source file's meta (as_of = the day an IBKR gap confirmation carries)
 
 
 def ibkr_index():
     d = read_json(IBKR_F, {}) or {}
+    IBKR_META.clear()
+    IBKR_META.update(d.get("meta") or {})
     out = {}
     for r in d.get("rows", []):
         if r.get("isin"):
             out.setdefault(r["isin"], r)
     return out
+
+
+def ib_definitions(path=None) -> dict:
+    """{isin: day} of the IB contract definitions finra_ibkr.py's resolve pass cached (s == 'ok', at = the lookup day):
+    the gap-fill re-confirm source while the TradingView bond screener is paid-only."""
+    d = (read_json(path or IB_CONIDS_F, {}) or {}).get("isins") or {}
+    return {i: str(e["at"])[:10] for i, e in d.items() if isinstance(e, dict) and e.get("s") == "ok" and e.get("at")}
+
+
+def gap_confirmation(day, by, ib_day=None):
+    """(confirmed, confirmed_by) of a gap-fill row: its own source's day, or a newer IB contract definition."""
+    if ib_day and (not day or ib_day > day):
+        return ib_day, "ib_definition"
+    return day, by
+
+
+def days_old(day, today=None):
+    try:
+        return (dt.date.fromisoformat(today or TODAY) - dt.date.fromisoformat(str(day)[:10])).days
+    except (TypeError, ValueError):
+        return None
+
+
+def carry_gap_rows(docs, gap, ib, have, fx, live_amt, ib_def, drop, today=None):
+    """Gap ISINs TradingView confirmed on an earlier run (rows src gleif+tv of the promoted file, or of the staged file
+    this run replaces), kept while GLEIF still maps them to a group LEI, FIRDS and IBKR still lack them, they have not
+    matured and their last confirmation - TV's day (tv_confirmed) or a newer IB contract definition (ib_def) - is at
+    most GAP_CARRY_MAX_DAYS old. Returns ([(isin, rec, issuer)], rows on the previous files); drop counts the rest."""
+    today = today or TODAY
+    prev = {}
+    for doc in docs:
+        day = str((doc.get("meta") or {}).get("generated") or "")[:10]
+        for r in doc.get("rows") or []:
+            if r.get("src") == "gleif+tv" and r.get("isin") and r["isin"] not in prev:
+                prev[r["isin"]] = dict(r, tv_confirmed=r.get("tv_confirmed") or day)
+    out = []
+    for isin, r in sorted(prev.items()):
+        if isin in have:
+            continue
+        if isin not in gap or isin in ib:
+            drop["carry_not_gap" if isin not in gap else "carry_in_ibkr"] += 1
+            continue
+        if r.get("maturity") and str(r["maturity"])[:10] <= today:
+            drop["carry_matured"] += 1
+            continue
+        usd = r["amount"] * fx[r["amount_ccy"]] if r.get("amount") and r.get("amount_ccy") in fx else None
+        if usd is not None and usd < floor_usd(r.get("amount"), r.get("amount_ccy"), live_amt.get(isin)):
+            drop["carry_small"] += 1
+            continue
+        conf, by = gap_confirmation(r.get("confirmed") or r["tv_confirmed"], r.get("confirmed_by") or "tv_screener",
+                                    ib_def.get(isin))
+        age = days_old(conf, today)
+        if age is None or age > GAP_CARRY_MAX_DAYS:
+            drop["carry_expired"] += 1
+            continue
+        leis = gap[isin]
+        out.append((isin, {"cfi": None, "ccy": r.get("ccy"), "name": r.get("desc"), "mat": r.get("maturity"),
+                           "cpn": r.get("coupon"), "frn": None, "amt": r.get("amount"), "amt_ccy": r.get("amount_ccy"),
+                           "sen": None, "srcs": ["gleif+tv"], "venues": [], "tv_confirmed": r["tv_confirmed"],
+                           "confirmed": conf, "confirmed_by": by},
+                    r["issuer_key"] if r.get("issuer_key") in leis else sorted(leis)[0]))
+    return out, len(prev)
+
+
+def write_ib_extras(gap_rows, path=None) -> int:
+    """state/finra_ibkr/extra_isins.json: the gap-fill ISINs no IBKR crawl confirms, for finra_ibkr.py's resolve pass
+    to look up as IB contract definitions (definition only, never quoted; only while finra_ibkr.GAP_RECONFIRM)."""
+    isins = sorted({isin for isin, rec, _ in gap_rows if rec.get("confirmed_by") != "ibkr_crawl"})
+    write_json(path or IB_EXTRA_F, {"generated": now_utc(), "as_of": TODAY, "n": len(isins), "isins": isins,
+                                    "note": "FIRDS gap-fill ISINs (GLEIF ISIN map) confirmed by TradingView or an IB "
+                                            "contract definition: firds_bonds.py export writes it, finra_ibkr.py "
+                                            "resolve reads it"})
+    return len(isins)
 
 
 def cmd_export(args):
@@ -1884,6 +1974,7 @@ def cmd_export(args):
                 gap.pop(r[0], None)
     log(f"export: {len(gap)} GLEIF-map ISINs of group LEIs not in FIRDS -> confirming with IBKR + TradingView")
     ib = ibkr_index()
+    ib_def = ib_definitions()
     tvc = tv_confirm(con, [i for i in gap if i not in ib]) if not args.no_tv else {}
     gap_rows, gap_drop = [], Counter()
     cks_of = {lei: {ck for ck, _ in idx[lei]} for lei in idx}
@@ -1917,44 +2008,27 @@ def cmd_export(args):
             gap_drop["small"] += 1
             continue
         issuer = sorted(leis)[0]
+        day = str(IBKR_META.get("as_of") or TODAY)[:10] if src == "ibkr" else (g.get("at") or TODAY)
+        conf, by = gap_confirmation(day, "ibkr_crawl" if src == "ibkr" else "tv_screener", ib_def.get(isin))
         gap_rows.append((isin, {"cfi": None, "ccy": g.get("ccy"), "name": g.get("descr"), "mat": g.get("mat"),
                                 "cpn": g.get("cpn"), "frn": None, "amt": g.get("amt"), "amt_ccy": g.get("ccy"),
-                                "sen": None, "srcs": [f"gleif+{src}"], "venues": []}, issuer))
+                                "sen": None, "srcs": [f"gleif+{src}"], "venues": [], "confirmed": conf,
+                                "confirmed_by": by, **({"tv_confirmed": day} if src == "tv" else {})}, issuer))
     log(f"export: gap fill kept {len(gap_rows)} {dict(gap_drop)}")
-    # TradingView cannot confirm this run (universe pull failed / collapsed): keep the gap ISINs it confirmed on an
-    # earlier run (rows src gleif+tv of the promoted file, or of the staged file this run replaces) while GLEIF still
-    # maps them to a group LEI, FIRDS and IBKR still lack them, and they have not matured. tv_confirmed = that run's day.
-    carried, prev = 0, {}
+    # TradingView cannot confirm this run (universe pull failed / collapsed): carry the gap ISINs it confirmed on an
+    # earlier run while their last confirmation (TV's day, or a newer IB contract definition) is at most
+    # GAP_CARRY_MAX_DAYS old - carry_gap_rows(). bond_master.py drops them from the site after GAP_CONFIRM_MAX_DAYS.
+    carried, n_prev = 0, 0
     if not args.no_tv and TV_STATE.get("universe") is False:
-        for pf in (PROMOTED_F, out_f):
-            doc = read_json(pf, {}) or {}
-            day = str((doc.get("meta") or {}).get("generated") or "")[:10]
-            for r in doc.get("rows") or []:
-                if r.get("src") == "gleif+tv" and r.get("isin") and r["isin"] not in prev:
-                    prev[r["isin"]] = dict(r, tv_confirmed=r.get("tv_confirmed") or day)
-        have = {isin for isin, _, _ in gap_rows}
-        for isin, r in sorted(prev.items()):
-            if isin in have:
-                continue
-            if isin not in gap or isin in ib:
-                gap_drop["carry_not_gap" if isin not in gap else "carry_in_ibkr"] += 1
-                continue
-            if r.get("maturity") and str(r["maturity"])[:10] <= TODAY:
-                gap_drop["carry_matured"] += 1
-                continue
-            usd = r["amount"] * fx[r["amount_ccy"]] if r.get("amount") and r.get("amount_ccy") in fx else None
-            if usd is not None and usd < floor_usd(r.get("amount"), r.get("amount_ccy"), live_amt.get(isin)):
-                gap_drop["carry_small"] += 1
-                continue
-            leis = gap[isin]
-            gap_rows.append((isin, {"cfi": None, "ccy": r.get("ccy"), "name": r.get("desc"), "mat": r.get("maturity"),
-                                    "cpn": r.get("coupon"), "frn": None, "amt": r.get("amount"),
-                                    "amt_ccy": r.get("amount_ccy"), "sen": None, "srcs": ["gleif+tv"], "venues": [],
-                                    "tv_confirmed": r["tv_confirmed"]},
-                             r["issuer_key"] if r.get("issuer_key") in leis else sorted(leis)[0]))
-            carried += 1
+        add, n_prev = carry_gap_rows([read_json(pf, {}) or {} for pf in (PROMOTED_F, out_f)], gap, ib,
+                                     {isin for isin, _, _ in gap_rows}, fx, live_amt, ib_def, gap_drop)
+        gap_rows += add
+        carried = len(add)
+        n_ib = sum(1 for _, rec, _ in add if rec.get("confirmed_by") == "ib_definition")
         log(f"export: TradingView cannot confirm (gated screener) - carried {carried} gap ISINs it confirmed earlier "
-            f"(of {len(prev)} on the previous files) {dict(gap_drop)}")
+            f"({n_ib} re-confirmed by an IB contract definition; of {n_prev} on the previous files) {dict(gap_drop)}")
+    if out_f == OUT_F:
+        log(f"export: {write_ib_extras(gap_rows)} gap-fill ISINs listed for IB re-confirmation (state/finra_ibkr/extra_isins.json)")
     allk = kept + gap_rows
     names = gleif_names(con, {iss for _, _, iss in allk})
     rows = []
@@ -1968,8 +2042,9 @@ def cmd_export(args):
                 "amount_usd": round(usd) if usd else None, "type": rec.get("cfi"), "flags": flags_for(rec, isin),
                 "desc": rec.get("name"), "venues": venues[:12], "n_venues": len(venues), "frn": rec.get("frn"),
                 "seniority": rec.get("sen"), "src": "+".join(rec["srcs"]), "price": None}
-        if rec.get("tv_confirmed"):
-            base["tv_confirmed"] = rec["tv_confirmed"]
+        for k in ("tv_confirmed", "confirmed", "confirmed_by"):
+            if rec.get(k):
+                base[k] = rec[k]
         if isin in carry_cks:
             base["carried_from"] = prev_day
         seen = set()
@@ -1991,6 +2066,8 @@ def cmd_export(args):
             "esma_full_date": meta_get(con, "esma_full_date"), "fca_full_date": meta_get(con, "fca_full_date"),
             "n": len(rows), "n_isins": len({r["isin"] for r in rows}), "n_companies": len(by_ck),
             "n_gap_fill": len(gap_rows), "n_gap_carried": carried, "tv_universe": TV_STATE.get("universe"),
+            "n_gap_ib_confirmed": sum(1 for _, rec, _ in gap_rows if rec.get("confirmed_by") == "ib_definition"),
+            "gap_carry_max_days": GAP_CARRY_MAX_DAYS,
             "n_carried": len(carry_cks),
             "drops": dict(drops), "gap_drops": dict(gap_drop),
             "licence": "source: ESMA / FCA FIRDS; GLEIF CC0",
@@ -2006,7 +2083,10 @@ def cmd_export(args):
                       "CINS ISINs and CUSIP/CINS twins; conv = DC; FRN = floating rate; perp = no maturity. Rows with "
                       "src gleif+tv / gleif+ibkr are GLEIF ISIN-map ISINs of group LEIs that FIRDS lacks, confirmed "
                       "and described by TradingView or IBKR (type null); while TradingView cannot confirm (gated "
-                      "screener) earlier TradingView confirmations are carried (tv_confirmed = that day). match "
+                      "screener) earlier TradingView confirmations are carried (tv_confirmed = that day) while the "
+                      "last confirmation (confirmed / confirmed_by: tv_screener, ibkr_crawl or ib_definition = an IB "
+                      f"contract definition by ISIN) is at most {GAP_CARRY_MAX_DAYS} days old; bond_master.py drops a "
+                      "gap row from the site once its confirmation is older than 90 days. match "
                       "carried = a register bond whose issuer LEI GLEIF no longer links to any listed group (no Level 2 "
                       "parent at all) keeps the company of the promoted file (carried_from = its day). amount_usd "
                       "via the bonds raw pull fx map, "

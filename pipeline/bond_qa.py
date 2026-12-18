@@ -30,9 +30,11 @@ nightly job or the website reads is touched. Pure file reads, no network.
                       Void when more than MASS_GONE of the register's live rows vanish at once (a partial pull)
      amount_cut       the register still lists it, with an issued amount cut below the USD 50M floor          explained
                       (partial conversion / buy-back)
-     near_floor       dropped:under_usd50m: the live pack showed it at >= USD 50M and the same official amount  explained
-                      (not USD) is worth NEAR_FLOOR..1x of that and under the floor at today's FX - an FX move
-                      across the master's size rule, not a broken pull
+     near_floor       dropped:under_usd50m: the live pack showed it at >= the master's live floor (LIVE_FLOOR x  explained
+                      USD 50M, hysteresis since 12-18) and the same official amount (not USD) is worth NEAR_FLOOR..1x
+                      of that and under the floor at today's FX - an FX move across the size rule, not a broken pull
+     confirm_expired  a FIRDS gap-fill row (GLEIF ISIN map, no register lists it) no source re-confirmed within   explained
+                      bond_master.GAP_CONFIRM_MAX_DAYS (12-18: confirmations used to ride forever)
      reclassified     the register still lists it, now under a CFI class the FIRDS source never keeps         explained
                       (DA asset-backed, DS/DE structured, ...: covered notes re-filed as DA on 12-12)
      same_terms       gone everywhere; the candidate brings the company a NEW id (in no live copy of the      explained
@@ -75,7 +77,7 @@ COMPANY_LEI = ROOT / "data" / "company_lei.json"
 GROUPS = ROOT / "data" / "group_leis.json"
 FIRDS_DB = ROOT / "data" / "firds_work" / "firds.sqlite"
 EXPLAINED = ("matured", "dual_line", "listed_child", "capped", "merged_twin", "redeemed", "amount_cut", "same_terms",
-             "reattributed", "line_retired", "reclassified", "near_floor")
+             "reattributed", "line_retired", "reclassified", "near_floor", "confirm_expired")
 KEEP_CFI = ("DB", "DC", "DT", "DW")       # the CFI classes firds_bonds.py keeps (bonds, convertibles, MTNs, warrants)
 TPEX_RAW = ROOT / "state" / "bond_coverage" / "apac_cache" / "taiwan"
 LINE_STATUS = ROOT.parent / "sp500-dashboard" / "data" / "run_state" / "line_status.json"
@@ -125,7 +127,8 @@ def candidate(src_dir: Path = BM.SRC_DIR, extra=(), as_of: str | None = None):
             if dst.is_symlink() or dst.exists():
                 dst.unlink()
             dst.symlink_to(p.resolve())
-        master, conflicts = BM.build(d, as_of=as_of, log=lambda *a: None, trace=trace, lei_dir=COMPANY_LEI.parent)
+        master, conflicts = BM.build(d, as_of=as_of, log=lambda *a: None, trace=trace, lei_dir=COMPANY_LEI.parent,
+                                     prev_path=BM.OUT)       # the floor's hysteresis follows the master the site shows
     rows, fam_ids = pack_rows(master)
     return master, conflicts, trace, rows, fam_ids
 
@@ -209,7 +212,8 @@ def losses(base_rows: dict, rows: dict, master: dict, trace: dict, pairs, lei_of
                     rec["reason"] = "moved"
             elif str(x) in dropped:
                 d = dropped[str(x)]
-                rec.update(reason="matured" if d["reason"] == "matured" else "dropped:" + d["reason"], cks=d.get("cks"))
+                rec.update(reason=d["reason"] if d["reason"] in ("matured", "confirm_expired") else "dropped:" + d["reason"],
+                           cks=d.get("cks"))
             else:
                 rec["reason"] = "dropped:missing"
             out.append(rec)
@@ -409,7 +413,7 @@ def explain(lost: list, base_rows: dict, master: dict, as_of: str, src_dir: Path
             if not a or a[1] == "USD" or a[1] not in fx or not face:
                 continue
             usd = a[0] * fx[a[1]]
-            if NEAR_FLOOR * face <= usd < BM.MIN_USD <= face:
+            if NEAR_FLOOR * face <= usd < min(face, BM.MIN_USD) and face >= BM.LIVE_FLOOR * BM.MIN_USD:
                 x.update(reason="near_floor", evidence=f"{a[2]} amount {a[0]:,.0f} {a[1]}: USD {face / 1e6:,.2f}M in the "
                                                        f"live pack, USD {usd / 1e6:,.2f}M at today's FX (floor "
                                                        f"{BM.MIN_USD / 1e6:.0f}M)")

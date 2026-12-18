@@ -280,5 +280,96 @@ class ExportHook(unittest.TestCase):
             E.BOND_MASTER = old
 
 
+class DqFollowups1218(unittest.TestCase):
+    """12-18 DQ follow-ups: the size floor's hysteresis (LIVE_FLOOR), the gap-fill confirmation age (confirm_expired)
+    and 'filed under' never taking away a row the site shows (ALIAS_KEEP_ROWS)."""
+
+    def build(self, fx, eur=0.86, prev=None, as_of=AS_OF):
+        (fx.td / "fx.json").write_text(json.dumps({"rows": [{"base": "USD", "quote": "TWD", "last": 32.0},
+                                                            {"base": "USD", "quote": "EUR", "last": eur}]}))
+        p = None
+        if prev is not None:
+            p = fx.td / "prev.json"
+            p.write_text(json.dumps(prev))
+        trace = {}
+        doc, _ = BM.build(fx.src, fx.web, fx.td / "rotation.json", fx.td / "fx.json", fx.td / "eq.json",
+                          fx.td / "dup.json", as_of=as_of, log=lambda *a: None, trace=trace, prev_path=p)
+        return doc, {i: d["reason"] for d in trace.get("dropped", []) for i in d["ids"]}
+
+    def add_firds(self, fx, rows, meta=None):
+        doc = json.loads((fx.src / "firds.json").read_text())
+        doc["rows"] += rows
+        if meta is not None:
+            doc["meta"] = meta
+        (fx.src / "firds.json").write_text(json.dumps(doc))
+
+    def test_floor_hysteresis(self):
+        """NOK 500M notes flickered on and off the site as NOK moved around USD 50M: a bond the site shows keeps its
+        place down to LIVE_FLOOR x USD 50M while its official amount and currency are unchanged; new bonds need 50M."""
+        with tempfile.TemporaryDirectory() as td:
+            fx = Fixture(Path(td))
+            self.add_firds(fx, [reg("XS00000000H1", "F", 4.5, "2032-02-01", 41e6, "EUR"),    # USD 51.3M / 47.7M
+                                reg("XS00000000H2", "F", 4.6, "2033-02-01", 38e6, "EUR")])   # USD 47.5M / 44.2M
+            up, _ = self.build(fx, eur=0.80)
+            self.assertIn("XS00000000H1", up["companies"]["F"]["bonds"])
+            self.assertNotIn("XS00000000H2", up["companies"]["F"]["bonds"])
+            cold, why = self.build(fx)                                    # EUR weaker, no previous master
+            self.assertNotIn("XS00000000H1", cold["companies"]["F"]["bonds"])
+            self.assertEqual(why["XS00000000H1"], "under_usd50m")
+            held, _ = self.build(fx, prev=up)                             # the site shows H1: it stays
+            self.assertIn("XS00000000H1", held["companies"]["F"]["bonds"])
+            self.assertNotIn("XS00000000H2", held["companies"]["F"]["bonds"])
+            self.assertEqual(held["meta"]["floor_held"], 1)
+            self.assertEqual(held["meta"]["rules"]["live_floor_usd"], BM.LIVE_FLOOR * BM.MIN_USD)
+            low, _ = self.build(fx, eur=0.95, prev=up)                    # USD 43.2M: under the live floor too
+            self.assertNotIn("XS00000000H1", low["companies"]["F"]["bonds"])
+            cut = copy.deepcopy(up)                                       # another official amount = a new size
+            cut["companies"]["F"]["bonds"]["XS00000000H1"]["amount"] = 45e6
+            amt, _ = self.build(fx, prev=cut)
+            self.assertNotIn("XS00000000H1", amt["companies"]["F"]["bonds"])
+
+    def test_gap_fill_confirmation_expires(self):
+        """123 gap-fill bonds rested on 10-15 screener confirmations that never expired."""
+        with tempfile.TemporaryDirectory() as td:
+            fx = Fixture(Path(td))
+            gap = lambda isin, mat, **kw: dict(reg(isin, "F", 5.0, mat, 100e6, "USD"), src="gleif+tv", **kw)  # noqa: E731
+            self.add_firds(fx, [gap("US0000000G11", "2035-01-01", tv_confirmed="2026-07-01"),   # distinct CUSIPs and
+                                gap("US0000000G29", "2036-01-01", tv_confirmed="2026-07-01",    # terms: twins merge and
+                                    confirmed="2026-09-20", confirmed_by="ib_definition"),     # share the newest day
+                                gap("US0000000G37", "2037-01-01")], meta={"generated": "2026-10-10T12:00:00Z"})
+            doc, why = self.build(fx)
+            b = doc["companies"]["F"]["bonds"]
+            self.assertEqual(why.get("US0000000G11"), "confirm_expired")  # 105 days since TradingView listed it
+            self.assertIn("US0000000G29", b)                              # an IB contract definition 24 days ago
+            self.assertIn("US0000000G37", b)                              # no date of its own: the file's day
+            self.assertIn("XS0000000029", b)                              # register rows never expire
+            self.assertEqual(doc["meta"]["rules"]["gap_confirm_max_days"], BM.GAP_CONFIRM_MAX_DAYS)
+            self.assertIsNone(BM.gap_confirmed_on({"src": "esma+fca", "tv_confirmed": "2026-01-01"}))
+            self.assertEqual(BM.gap_confirmed_on({"src": "gleif+tv"}, "2026-10-10"), "2026-10-10")
+
+    def test_filed_under_keeps_rows_the_site_shows(self):
+        """identity pairs filed whole home lines under ADRs (2330.TW under TSM) while the Company view, still on the
+        2% rule, could not follow: a row the previous master shows is kept apart and listed for later."""
+        with tempfile.TemporaryDirectory() as td:
+            fx = Fixture(Path(td))
+            first, _ = self.build(fx)
+            self.assertEqual(first["meta"]["filed_under"], {"2330.TW": "TSM"})        # no row of its own yet
+            prev = copy.deepcopy(first)
+            b = prev["companies"]["TSM"]["bonds"]["TW000B618D47"]
+            prev["companies"]["2330.TW"] = {"name": "TAIWAN SEMICONDUCTOR", "n": 1, "bonds": {"TW000B618D47": b}}
+            doc, _ = self.build(fx, prev=prev)
+            self.assertIn("TW000B618D47", doc["companies"]["2330.TW"]["bonds"])
+            self.assertEqual(doc["meta"]["alias_kept_apart"], {"2330.TW": "TSM"})
+            self.assertEqual(doc["meta"]["filed_under"], {})
+
+    def test_was_live_ids(self):
+        prev = {"companies": {"F": {"bonds": {"XS1": {"isin": "XS1", "cusip": "C1", "amount": 41e6, "amount_ccy": "EUR"}}}}}
+        live = BM.live_amounts(prev)
+        self.assertTrue(BM.was_live([{"isin": "XS9", "cusip": "C1"}], 41e6, "EUR", live))   # found by its CUSIP
+        self.assertFalse(BM.was_live([{"isin": "XS1"}], 41e6, "NOK", live))
+        self.assertFalse(BM.was_live([{"isin": "XS1"}], None, "EUR", live))
+        self.assertFalse(BM.was_live([{"isin": "XS1"}], 41e6, "EUR", {}))
+
+
 if __name__ == "__main__":
     unittest.main()
