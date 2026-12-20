@@ -1,17 +1,11 @@
 {
  "baseline_failures": 0,
- "alerted": {
-  "firds": "56175376766f263669d55777e86937eb",
-  "taiwan": "2c83e8836915884050e99f780279917c",
-  "ibkr": "7b128ef3c24a443ac5016990dac5c66b"
- },
+ "alerted": {},
  "last_run": {
-  "at": "2026-12-12T10:32:15+08:00",
-  "baseline_md5": "820785ffcc119d16c1943bcf0df60a0e",
+  "at": "2026-12-19T10:37:41+08:00",
+  "baseline_md5": "c7c39ade7e05e67ca9a004733484977c",
   "results": {
-   "firds": "held",
-   "taiwan": "held",
-   "ibkr": "held"
+   "ibkr": "promoted"
   }
  }
 }

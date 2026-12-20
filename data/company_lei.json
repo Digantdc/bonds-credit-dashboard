@@ -493,7 +493,7 @@
 "lei":"3OIHUMDMI0Z4XVPQ8V78",
 "method":"gleif_isin",
 "name":"GUOCO GROUP LIMITED",
-"isin":"BMG420981224",
+"isin":"BMG420981307",
 "name_ok":true
 },
 "005380.KS":{
@@ -892,7 +892,7 @@
 "lei":"529900GE9653COPX1I86",
 "method":"firds_isin",
 "name":"Alibaba Health Information Technology Limited",
-"isin":"BMG0171K1018",
+"isin":"BMG0171K2008",
 "name_ok":true
 },
 "024110.KS":{
@@ -1399,6 +1399,13 @@
 "isin":"KR7051910008",
 "name_ok":true
 },
+"0521.HK":{
+"lei":"254900845VC6TIC1V306",
+"method":"firds_isin",
+"name":"CWT International Limited",
+"isin":"HK0521001989",
+"name_ok":true
+},
 "0522.HK":{
 "lei":"529900PYFA1HFYKPT360",
 "method":"gleif_isin",
@@ -1598,7 +1605,7 @@
 "0656.HK":{
 "lei":"213800Z99WQEXDF82F09",
 "method":"firds_isin",
-"name":"Fosun International Limited",
+"name":"復星國際有限公司",
 "isin":"HK0656038673",
 "name_ok":true
 },
@@ -3142,6 +3149,13 @@
 "isin":"KYG2006G1313",
 "name_ok":true
 },
+"1755.HK":{
+"lei":"655600VN9RYDUXGUSB67",
+"method":"firds_isin",
+"name":"新城悦服务集团有限公司",
+"isin":"KYG803251068",
+"name_ok":true
+},
 "1766.HK":{
 "lei":"30030099HATQH2XC0B72",
 "method":"firds_isin",
@@ -3639,6 +3653,13 @@
 "isin":"PLATAL000046",
 "name_ok":true
 },
+"1COV.DE":{
+"lei":"3912005AWHKLQ1CPLV11",
+"method":"gleif_name_rev",
+"name":"Covestro AG",
+"isin":null,
+"name_ok":true
+},
 "1INN.DE":{
 "lei":"894500BA6B025ZEF0T83",
 "method":"gleif_isin",
@@ -3742,13 +3763,6 @@
 "method":"gleif_isin",
 "name":"ANTA Sports Products Limited",
 "isin":"KYG040111059",
-"name_ok":true
-},
-"2020.OL":{
-"lei":"549300402C8KQEW78U64",
-"method":"gleif_isin",
-"name":"2020 BULKERS LTD.",
-"isin":"BMG9156K1018",
 "name_ok":true
 },
 "2023.TW":{
@@ -3940,6 +3954,13 @@
 "isin":"CNE100004JD2",
 "name_ok":true
 },
+"2191.HK":{
+"lei":"213800UGJNP2A1O21932",
+"method":"firds_isin",
+"name":"順豐房地產投資信託基金",
+"isin":"HK0000735800",
+"name_ok":true
+},
 "2192.HK":{
 "lei":"5299001HR0MHXA5UD697",
 "method":"firds_isin",
@@ -4019,7 +4040,7 @@
 },
 "2233.HK":{
 "lei":"529900MMG3NBTIWPPR63",
-"method":"firds_isin",
+"method":"gleif_isin",
 "name":"WEST CHINA CEMENT LIMITED",
 "isin":"JE00B3MW7P88",
 "name_ok":true
@@ -4034,7 +4055,7 @@
 "2256.HK":{
 "lei":"655600UAX2YV03PRXN31",
 "method":"gleif_isin",
-"name":"Abbisko Cayman Limited",
+"name":"Abbisko Medicine Co., Ltd.",
 "isin":"KYG0028A1085",
 "name_ok":true
 },
@@ -4195,7 +4216,7 @@
 "2319.HK":{
 "lei":"2549005Q343BSJ8RSS21",
 "method":"gleif_isin",
-"name":"China Mengniu Dairy Company Limited",
+"name":"CHINA MENGNIU DAIRY COMPANY LIMITED",
 "isin":"KYG210961051",
 "name_ok":true
 },
@@ -4436,6 +4457,13 @@
 "name":"廣達電腦股份有限公司",
 "isin":"TW0002382009",
 "name_ok":true
+},
+"2384.HK":{
+"lei":"300300PUYVPZAJYVAE50",
+"method":"firds_isin",
+"name":"苏州东山精密制造股份有限公司",
+"isin":"CNE1000081B8",
+"name_ok":false
 },
 "2385.TW":{
 "lei":"254900JBP5GB5B1IHS51",
@@ -5517,7 +5545,7 @@
 },
 "3036.TW":{
 "lei":"549300B9CGCS0W06W129",
-"method":"gleif_name",
+"method":"gleif_name_rev",
 "name":"文曄科技股份有限公司",
 "isin":"TW0003036000",
 "name_ok":true
@@ -6878,6 +6906,13 @@
 "method":"gleif_isin",
 "name":"株式会社ＪＭＤＣ",
 "isin":"JP3386690006",
+"name_ok":true
+},
+"4498.T":{
+"lei":"353800VESC9HMUVSHL67",
+"method":"firds_isin",
+"name":"サイバートラスト株式会社",
+"isin":"JP3311490001",
 "name_ok":true
 },
 "4502.T":{
@@ -8471,7 +8506,7 @@
 },
 "603083.SS":{
 "lei":"836800SM0UKMM8Z2YW89",
-"method":"gleif_name",
+"method":"gleif_name_rev",
 "name":"上海剑桥科技股份有限公司",
 "isin":"CNE100002TS3",
 "name_ok":true
@@ -8637,6 +8672,13 @@
 "isin":"CNE1000029Z6",
 "name_ok":true
 },
+"6099.T":{
+"lei":"529900ME30V6Y8RPTP62",
+"method":"gleif_isin",
+"name":"株式会社エラン",
+"isin":"JP3167680002",
+"name_ok":true
+},
 "6104.T":{
 "lei":"529900T7KEXD7VGOFO59",
 "method":"gleif_isin",
@@ -8722,11 +8764,11 @@
 "name_ok":true
 },
 "6160.HK":{
-"lei":"549300JFUK6FRD5MH739",
-"method":"firds_isin",
-"name":"BeiGene, Ltd.",
+"lei":"254900CWOJXF9NAQF791",
+"method":"gleif_isin",
+"name":"BeOne Medicines I GmBH",
 "isin":"CH1391448177",
-"name_ok":false
+"name_ok":true
 },
 "6166.HK":{
 "lei":"836800SM0UKMM8Z2YW89",
@@ -9017,7 +9059,7 @@
 },
 "6412.T":{
 "lei":"529900N1BTC5X6TU7W19",
-"method":"gleif_isin",
+"method":"firds_isin",
 "name":"株式会社平和",
 "isin":"JP3834200002",
 "name_ok":true
@@ -11236,7 +11278,7 @@
 },
 "8595.T":{
 "lei":"353800R7EWCVA2488G32",
-"method":"gleif_isin",
+"method":"firds_isin",
 "name":"ジャフコ グループ株式会社",
 "isin":"JP3389900006",
 "name_ok":true
@@ -11757,13 +11799,6 @@
 "method":"gleif_isin",
 "name":"日本航空株式会社",
 "isin":"JP3705200008",
-"name_ok":true
-},
-"92015.T":{
-"lei":"3538002MH5L1QZZ93477",
-"method":"gleif_isin",
-"name":"日本航空株式会社",
-"isin":"JP3705200107",
 "name_ok":true
 },
 "9202.T":{
@@ -12515,13 +12550,6 @@
 "isin":"AU0000049033",
 "name_ok":true
 },
-"A1OS.DE":{
-"lei":"529900GB6FMY3QJLBM61",
-"method":"gleif_isin",
-"name":"All for One Group SE",
-"isin":"DE0005110001",
-"name_ok":true
-},
 "A2A.MI":{
 "lei":"81560076E3944316DB24",
 "method":"gleif_isin",
@@ -12546,7 +12574,7 @@
 "A4N.AX":{
 "lei":"254900674LNVWNRXKB06",
 "method":"firds_isin",
-"name":"Alpha HPA Limited",
+"name":"ALPHA HPA LIMITED",
 "isin":"AU0000033060",
 "name_ok":true
 },
@@ -12865,6 +12893,13 @@
 "isin":"US0028241000",
 "name_ok":true
 },
+"ABT.L":{
+"lei":"959800WU8YLF30YMC879",
+"method":"gleif_isin",
+"name":"ABENOJAR TUNGSTEN S.A.",
+"isin":"ES0106088000",
+"name_ok":true
+},
 "ABUS":{
 "lei":"25490064CESONAUIAS23",
 "method":"firds_isin",
@@ -12930,9 +12965,9 @@
 },
 "ACA":{
 "lei":"549300WFHLTCZV7D6V29",
-"method":"gleif_isin",
+"method":"gleif_name_rev",
 "name":"Arcosa, Inc.",
-"isin":"US0396531008",
+"isin":null,
 "name_ok":true
 },
 "ACA.PA":{
@@ -12961,6 +12996,20 @@
 "method":"gleif_isin",
 "name":"Acast AB (publ)",
 "isin":"SE0015960935",
+"name_ok":true
+},
+"ACB":{
+"lei":"549300F6VHCLKCUWDT34",
+"method":"firds_isin",
+"name":"AURORA CANNABIS INC.",
+"isin":"CA05156X8504",
+"name_ok":true
+},
+"ACB.TO":{
+"lei":"549300F6VHCLKCUWDT34",
+"method":"firds_isin",
+"name":"AURORA CANNABIS INC.",
+"isin":"CA05156X8504",
 "name_ok":true
 },
 "ACCO":{
@@ -13017,13 +13066,6 @@
 "method":"firds_isin",
 "name":"ARCHER AVIATION INC.",
 "isin":"US03945R1023",
-"name_ok":true
-},
-"ACHV":{
-"lei":"549300V82ZKZDTAU0A46",
-"method":"gleif_isin",
-"name":"ACHIEVE LIFE SCIENCES, INC.",
-"isin":"US0044685008",
 "name_ok":true
 },
 "ACI":{
@@ -13429,7 +13471,7 @@
 "lei":"894500L0X4JEG45MK304",
 "method":"gleif_isin",
 "name":"ADVENTURE SPA",
-"isin":"IT0005607715",
+"isin":"IT0005735722",
 "name_ok":true
 },
 "ADVT.L":{
@@ -13588,9 +13630,9 @@
 },
 "AES":{
 "lei":"2NUNNB7D43COUIRE5295",
-"method":"gleif_isin",
+"method":"gleif_name_rev",
 "name":"THE AES CORPORATION",
-"isin":"US00130H1059",
+"isin":null,
 "name_ok":true
 },
 "AESI":{
@@ -13782,6 +13824,13 @@
 "isin":"AU000000AGL7",
 "name_ok":true
 },
+"AGLT":{
+"lei":"529900902GU93953IT19",
+"method":"gleif_isin",
+"name":"AGILITY ROBOTICS, INC.",
+"isin":"US0084701061",
+"name_ok":true
+},
 "AGM":{
 "lei":"549300MS654K78GYF580",
 "method":"gleif_isin",
@@ -13845,6 +13894,13 @@
 "isin":"US04010E1091",
 "name_ok":true
 },
+"AGXI":{
+"lei":"5493008CK2CE7TGDP465",
+"method":"gleif_isin",
+"name":"ATHENA TECHNOLOGY ACQUISITION CORP. II",
+"isin":"US04687C1053",
+"name_ok":false
+},
 "AGY.L":{
 "lei":"213800PQ7AHK7KGVOE23",
 "method":"gleif_isin",
@@ -13887,6 +13943,13 @@
 "isin":"US04208T1088",
 "name_ok":false
 },
+"AHTS.OL":{
+"lei":"549300402C8KQEW78U64",
+"method":"gleif_isin",
+"name":"2020 BULKERS LTD.",
+"isin":"BMG9156K1018",
+"name_ok":true
+},
 "AI":{
 "lei":"549300YDLK0YQO5B1V80",
 "method":"gleif_isin",
@@ -13922,6 +13985,13 @@
 "isin":"CA02215R1073",
 "name_ok":true
 },
+"AIFU":{
+"lei":"254900NUPTYHZ8HHTK43",
+"method":"gleif_isin",
+"name":"Fanhua Inc.",
+"isin":"KYG3314G1284",
+"name_ok":false
+},
 "AIG":{
 "lei":"ODVCVCQG2BP6VHV36M30",
 "method":"gleif_isin",
@@ -13947,7 +14017,7 @@
 "lei":"529900SL776X7EO95Q92",
 "method":"firds_isin",
 "name":"Robo.ai Inc.",
-"isin":"KYG6693P1220",
+"isin":"KYG6693P1303",
 "name_ok":true
 },
 "AIIR":{
@@ -14111,6 +14181,13 @@
 "isin":"NO0010234552",
 "name_ok":true
 },
+"AKN.L":{
+"lei":"213800Z1BU53AWR9J329",
+"method":"gleif_isin",
+"name":"ARKADIAN STRATEGIC METALS PLC",
+"isin":"GB00BVK4HD05",
+"name_ok":true
+},
 "AKO-A":{
 "lei":"254900NNPKP1J9XTSA53",
 "method":"gleif_isin",
@@ -14186,6 +14263,13 @@
 "method":"firds_isin",
 "name":"ASTERA LABS, INC.",
 "isin":"US04626A1034",
+"name_ok":true
+},
+"ALAGR.PA":{
+"lei":"969500RP2RIEGGPTPJ62",
+"method":"gleif_isin",
+"name":"AGROGENERATION",
+"isin":"FR001401BA75",
 "name_ok":true
 },
 "ALB":{
@@ -14506,7 +14590,7 @@
 "ALNT":{
 "lei":"549300I2LHAWYGNBPM97",
 "method":"gleif_isin",
-"name":"Allient Inc.",
+"name":"ALLIENT INC.",
 "isin":"US0193301092",
 "name_ok":true
 },
@@ -14657,6 +14741,13 @@
 "isin":"US0215131063",
 "name_ok":true
 },
+"ALTOO.PA":{
+"lei":"9695009BBZ5958ITOK21",
+"method":"gleif_isin",
+"name":"TOOSLA",
+"isin":"FR001401B9V8",
+"name_ok":true
+},
 "ALTRA.ST":{
 "lei":"5493000YR2B83SILCJ50",
 "method":"gleif_isin",
@@ -14795,6 +14886,13 @@
 "method":"gleif_isin",
 "name":"AMC ENTERTAINMENT HOLDINGS, INC.",
 "isin":"US00165C3025",
+"name_ok":true
+},
+"AMC.L":{
+"lei":"724500HGFFSR60569I52",
+"method":"gleif_isin",
+"name":"Airtel Mobile Commerce N.V.",
+"isin":"NL0015074C60",
 "name_ok":true
 },
 "AMCR":{
@@ -14944,6 +15042,13 @@
 "isin":"US0231114044",
 "name_ok":true
 },
+"AMRO":{
+"lei":"529900BSX6YIV6UY8M79",
+"method":"gleif_isin",
+"name":"Amaero Inc.",
+"isin":"US0226551044",
+"name_ok":true
+},
 "AMRQ.L":{
 "lei":"213800Q21S5JQ6WKCE70",
 "method":"firds_isin",
@@ -15018,7 +15123,7 @@
 "lei":"549300KHWPN26J8NTV43",
 "method":"gleif_isin",
 "name":"AMTD IDEA Group",
-"isin":"US00180G3048",
+"isin":"US00180G4038",
 "name_ok":true
 },
 "AMTM":{
@@ -15187,6 +15292,13 @@
 "method":"firds_isin",
 "name":"Anora Group Oyj",
 "isin":"FI4000292438",
+"name_ok":true
+},
+"ANT":{
+"lei":"984500B6DEB8CEBC4Z70",
+"method":"gleif_isin",
+"name":"ANTHROPIC, PBC",
+"isin":"US03703U1079",
 "name_ok":true
 },
 "ANTHEM.NS":{
@@ -15518,6 +15630,13 @@
 "isin":"FR0014003U94",
 "name_ok":true
 },
+"ARAY":{
+"lei":"549300G28LY4TZKZJG51",
+"method":"gleif_isin",
+"name":"ACCURAY INCORPORATED",
+"isin":"US0043973033",
+"name_ok":true
+},
 "ARB.AX":{
 "lei":"98450097B6B8GE0BAE73",
 "method":"firds_isin",
@@ -15632,9 +15751,9 @@
 },
 "ARI":{
 "lei":"549300E0AN7M2AQHSY29",
-"method":"gleif_isin",
+"method":"gleif_name_rev",
 "name":"APOLLO COMMERCIAL REAL ESTATE FINANCE, INC.",
-"isin":"US03762U1051",
+"isin":null,
 "name_ok":true
 },
 "ARIS":{
@@ -15726,6 +15845,13 @@
 "method":"firds_isin",
 "name":"ARQIT QUANTUM INC.",
 "isin":"KYG0567U1278",
+"name_ok":true
+},
+"ARQT":{
+"lei":"254900FQU7U1BQWHV768",
+"method":"gleif_isin",
+"name":"Arcutis Biotherapeutics, Inc.",
+"isin":"US03969K1088",
 "name_ok":true
 },
 "ARR":{
@@ -15852,6 +15978,13 @@
 "method":"firds_isin",
 "name":"ASBISC ENTERPRISES PLC",
 "isin":"CY1000031710",
+"name_ok":true
+},
+"ASBH":{
+"lei":"549300BES7HNVKCDIM50",
+"method":"firds_isin",
+"name":"AMERICAN SAVINGS BANK, NATIONAL ASSOCIATION",
+"isin":"US02940M1009",
 "name_ok":true
 },
 "ASC":{
@@ -16085,6 +16218,13 @@
 "isin":"US00217D1000",
 "name_ok":true
 },
+"ASUR":{
+"lei":"5493009CVEL0N4RHI059",
+"method":"firds_isin",
+"name":"AUREA SOFTWARE, LLC",
+"isin":"US04649U1025",
+"name_ok":false
+},
 "ASX":{
 "lei":"254900W5BZM5ILCPWL43",
 "method":"gleif_isin",
@@ -16197,13 +16337,6 @@
 "isin":"INE399L01023",
 "name_ok":true
 },
-"ATH.TO":{
-"lei":"549300STK2KBVO6WED71",
-"method":"firds_isin",
-"name":"Athabasca Oil Corporation",
-"isin":"CA04682R1073",
-"name_ok":true
-},
 "ATHERENERG.NS":{
 "lei":"335800SZ7EUDQVUICH52",
 "method":"gleif_name",
@@ -16223,13 +16356,6 @@
 "method":"gleif_isin",
 "name":"ATI INC.",
 "isin":"US01741R1023",
-"name_ok":true
-},
-"ATKR":{
-"lei":"52990002TI38AM4RPV48",
-"method":"gleif_isin",
-"name":"Atkore International Group Inc.",
-"isin":"US0476491081",
 "name_ok":true
 },
 "ATLC":{
@@ -16265,6 +16391,13 @@
 "method":"gleif_isin",
 "name":"Atos Group",
 "isin":"FR001400X2S4",
+"name_ok":true
+},
+"ATORX.ST":{
+"lei":"549300E15VI0MB7LXV19",
+"method":"gleif_isin",
+"name":"Alligator Bioscience AB",
+"isin":"SE0031315098",
 "name_ok":true
 },
 "ATR":{
@@ -16349,6 +16482,13 @@
 "method":"firds_isin",
 "name":"ATALAYA MINING PLC",
 "isin":"CY0106002112",
+"name_ok":true
+},
+"ATYR":{
+"lei":"529900ENQUXMC5EBKO36",
+"method":"gleif_isin",
+"name":"Atyr Pharma, Inc.",
+"isin":"US0021203015",
 "name_ok":true
 },
 "ATZ.TO":{
@@ -16624,18 +16764,18 @@
 "isin":"US0538071038",
 "name_ok":true
 },
+"AVTC.V":{
+"lei":"549300TSCVMK1W6GSK84",
+"method":"firds_isin",
+"name":"Aventus Capital Inc.",
+"isin":"US9569251013",
+"name_ok":true
+},
 "AVTR":{
 "lei":"5493003VM0XB4U8YD238",
 "method":"firds_isin",
 "name":"AVANTOR FUNDING, INC.",
 "isin":"US05352A1007",
-"name_ok":true
-},
-"AVTS.V":{
-"lei":"549300TSCVMK1W6GSK84",
-"method":"firds_isin",
-"name":"Aventus Capital Inc.",
-"isin":"US9569251013",
 "name_ok":true
 },
 "AVTX":{
@@ -16657,6 +16797,13 @@
 "method":"gleif_isin",
 "name":"AVERY DENNISON CORPORATION",
 "isin":"US0536111091",
+"name_ok":true
+},
+"AVZO":{
+"lei":"98450075512E81O84A38",
+"method":"gleif_isin",
+"name":"AVENZO THERAPEUTICS, INC.",
+"isin":"US0539281073",
 "name_ok":true
 },
 "AW9U.SI":{
@@ -16726,7 +16873,7 @@
 "lei":"391200NQUBGZZ1Y0SD27",
 "method":"firds_isin",
 "name":"Solowin Holdings",
-"isin":"KYG827591044",
+"isin":"KYG827591127",
 "name_ok":true
 },
 "AXGN":{
@@ -16965,6 +17112,13 @@
 "method":"gleif_isin",
 "name":"Julius Bär Gruppe AG",
 "isin":"CH0102484968",
+"name_ok":true
+},
+"BAERE.SW":{
+"lei":"5299007MF0604ZGJER92",
+"method":"gleif_isin",
+"name":"Julius Bär Gruppe AG",
+"isin":"CH0126645776",
 "name_ok":true
 },
 "BAG.L":{
@@ -17536,9 +17690,9 @@
 },
 "BDRX":{
 "lei":"549300GKR2G40H3QFY57",
-"method":"gleif_isin",
+"method":"firds_isin",
 "name":"BIODEXA PHARMACEUTICALS PLC",
-"isin":"US59564R8723",
+"isin":"US59564R8640",
 "name_ok":true
 },
 "BDT.TO":{
@@ -17721,6 +17875,13 @@
 "method":"gleif_name",
 "name":"BERGER PAINTS INDIA LIMITED",
 "isin":"INE463A01038",
+"name_ok":true
+},
+"BESI.AS":{
+"lei":"7245007A1YFLI2GNYX06",
+"method":"gleif_isin",
+"name":"BE Semiconductor Industries N.V.",
+"isin":"NL0012866412",
 "name_ok":true
 },
 "BESQAB.ST":{
@@ -17917,6 +18078,13 @@
 "method":"gleif_isin",
 "name":"BANCA GENERALI - SOCIETA' PER AZIONI O IN FORMA ABBREVIATA: GENERBANCA",
 "isin":"IT0001031084",
+"name_ok":true
+},
+"BGS":{
+"lei":"549300TRW1LZMDJZAQ78",
+"method":"gleif_isin",
+"name":"B&G Foods, Inc.",
+"isin":"US05508R1068",
 "name_ok":true
 },
 "BGSI":{
@@ -18157,27 +18325,6 @@
 "isin":"CH0038389992",
 "name_ok":true
 },
-"BIP":{
-"lei":"549300WEH5R2OODI7Y90",
-"method":"gleif_isin",
-"name":"BROOKFIELD INFRASTRUCTURE PARTNERS L.P.",
-"isin":"BMG162521014",
-"name_ok":true
-},
-"BIP-UN.TO":{
-"lei":"549300WEH5R2OODI7Y90",
-"method":"gleif_isin",
-"name":"BROOKFIELD INFRASTRUCTURE PARTNERS L.P.",
-"isin":"BMG162521014",
-"name_ok":true
-},
-"BIPC.TO":{
-"lei":"254900YTMKBFJAKUBO55",
-"method":"firds_isin",
-"name":"BROOKFIELD INFRASTRUCTURE CORPORATION",
-"isin":"CA11276H1064",
-"name_ok":true
-},
 "BIR.TO":{
 "lei":"5493000BBN3EF2L0XW29",
 "method":"firds_isin",
@@ -18213,6 +18360,20 @@
 "isin":"US09180C1062",
 "name_ok":true
 },
+"BJY.AX":{
+"lei":"549300X5WFW6USQQ9U26",
+"method":"firds_isin",
+"name":"MAGELLAN FINANCIAL GROUP LTD",
+"isin":"AU0000497786",
+"name_ok":false
+},
+"BKC.DE":{
+"lei":"9845008812CF9567EU11",
+"method":"gleif_isin",
+"name":"BKG Property Group SE",
+"isin":"DE000A42MUH5",
+"name_ok":true
+},
 "BKD":{
 "lei":"LH7MQB13NWY7CJ9VC445",
 "method":"gleif_isin",
@@ -18236,9 +18397,9 @@
 },
 "BKH":{
 "lei":"3MGELCRSTNSAMJ962671",
-"method":"gleif_isin",
+"method":"gleif_name_rev",
 "name":"BLACK HILLS CORPORATION",
-"isin":"US0921131092",
+"isin":null,
 "name_ok":true
 },
 "BKNG":{
@@ -18250,7 +18411,7 @@
 },
 "BKR":{
 "lei":"549300XU3XH6F05YEQ93",
-"method":"gleif_isin",
+"method":"firds_isin",
 "name":"BAKER HUGHES HOLDINGS LLC",
 "isin":"US05722G1004",
 "name_ok":true
@@ -18376,7 +18537,7 @@
 },
 "BLZE":{
 "lei":"254900LYV2KUQQR4N606",
-"method":"firds_isin",
+"method":"gleif_isin",
 "name":"BACKBLAZE, INC.",
 "isin":"US05637B1052",
 "name_ok":true
@@ -18500,13 +18661,6 @@
 "isin":"GB0033147751",
 "name_ok":true
 },
-"BN":{
-"lei":"C6J3FGIWG6MBDGTE8F80",
-"method":"firds_isin",
-"name":"BROOKFIELD CORPORATION",
-"isin":"CA11271J1075",
-"name_ok":true
-},
 "BN.PA":{
 "lei":"969500KMUQ2B6CBAF162",
 "method":"gleif_isin",
@@ -18516,9 +18670,9 @@
 },
 "BN.TO":{
 "lei":"C6J3FGIWG6MBDGTE8F80",
-"method":"firds_isin",
+"method":"gleif_name_rev",
 "name":"BROOKFIELD CORPORATION",
-"isin":"CA11271J1075",
+"isin":"BMG162371022",
 "name_ok":true
 },
 "BN2.SI":{
@@ -18563,6 +18717,13 @@
 "isin":"US11135E2037",
 "name_ok":true
 },
+"BNL.AX":{
+"lei":"529900D7ABZF2FXXBP70",
+"method":"firds_isin",
+"name":"BLUE STAR HELIUM LIMITED",
+"isin":"AU0000014458",
+"name_ok":true
+},
 "BNOR.OL":{
 "lei":"5967007LIEEXZXGE3C16",
 "method":"gleif_isin",
@@ -18603,20 +18764,6 @@
 "method":"firds_isin",
 "name":"THE BANK OF NOVA SCOTIA",
 "isin":"CA0641491075",
-"name_ok":true
-},
-"BNT":{
-"lei":"9845004583U3B8E06924",
-"method":"gleif_isin",
-"name":"Brookfield Wealth Solutions Ltd.",
-"isin":"BMG174341047",
-"name_ok":true
-},
-"BNT.TO":{
-"lei":"9845004583U3B8E06924",
-"method":"gleif_isin",
-"name":"Brookfield Wealth Solutions Ltd.",
-"isin":"BMG174341047",
 "name_ok":true
 },
 "BNTC":{
@@ -18850,6 +18997,13 @@
 "isin":"PR7331747001",
 "name_ok":true
 },
+"BPRN":{
+"lei":"549300ZWKMVQ4WLNLQ57",
+"method":"gleif_isin",
+"name":"PRINCETON BANCORP, INC.",
+"isin":"US74179A1079",
+"name_ok":true
+},
 "BPT.AX":{
 "lei":"8Q9PJD25OKTQT5FHUF40",
 "method":"firds_isin",
@@ -18897,13 +19051,6 @@
 "method":"gleif_isin",
 "name":"BRADY CORPORATION",
 "isin":"US1046741062",
-"name_ok":true
-},
-"BRC.V":{
-"lei":"529900EI75MCI5GL7914",
-"method":"firds_isin",
-"name":"BLACKROCK SILVER CORP.",
-"isin":"CA09261Q1072",
 "name_ok":true
 },
 "BRE.AX":{
@@ -19571,6 +19718,13 @@
 "isin":"US08862E3071",
 "name_ok":true
 },
+"BYNN.DE":{
+"lei":"969500MGFIKUGLTC9742",
+"method":"gleif_isin",
+"name":"RUBIS",
+"isin":"FR0013269123",
+"name_ok":true
+},
 "BYS.SW":{
 "lei":"529900OG85OX10GRW920",
 "method":"gleif_isin",
@@ -19601,9 +19755,9 @@
 },
 "BZH":{
 "lei":"549300DUPYT2T0F60I45",
-"method":"gleif_isin",
+"method":"gleif_name_rev",
 "name":"Beazer Homes USA, Inc.",
-"isin":"US07556Q8814",
+"isin":null,
 "name_ok":true
 },
 "BZU.MI":{
@@ -19718,13 +19872,6 @@
 "isin":"CA1956151098",
 "name_ok":true
 },
-"CADLR.OL":{
-"lei":"9845008439EUED140282",
-"method":"gleif_isin",
-"name":"CADELER A/S",
-"isin":"DK0061412772",
-"name_ok":true
-},
 "CAE":{
 "lei":"549300FFM2BEH2GF1E44",
 "method":"firds_isin",
@@ -19837,6 +19984,13 @@
 "isin":"GB00B67KBV28",
 "name_ok":true
 },
+"CAML.TO":{
+"lei":"213800EYQBJZIT64NH43",
+"method":"gleif_isin",
+"name":"CENTRAL ASIA METALS PLC",
+"isin":"GB00B67KBV28",
+"name_ok":true
+},
 "CAMT":{
 "lei":"5493000H80W07HCKGS43",
 "method":"firds_isin",
@@ -19855,7 +20009,7 @@
 "lei":"254900OEOGK9ALNMUN24",
 "method":"firds_isin",
 "name":"Canaan Inc.",
-"isin":"US1347481020",
+"isin":"US1347482010",
 "name_ok":true
 },
 "CAN.L":{
@@ -20026,6 +20180,13 @@
 "isin":"ES0105229001",
 "name_ok":true
 },
+"CASK":{
+"lei":"2549006OMHFVZ4MS8538",
+"method":"gleif_isin",
+"name":"MGP INGREDIENTS, INC.",
+"isin":"US55303J1060",
+"name_ok":true
+},
 "CASS":{
 "lei":"549300G7XPIPR7SJ2F38",
 "method":"gleif_isin",
@@ -20154,7 +20315,7 @@
 },
 "CBLL":{
 "lei":"254900XFP5492GQXKO05",
-"method":"firds_isin",
+"method":"gleif_isin",
 "name":"CeriBell, Inc.",
 "isin":"US15678C1027",
 "name_ok":true
@@ -20194,6 +20355,13 @@
 "isin":"CA1271061022",
 "name_ok":true
 },
+"CBRAIN.CO":{
+"lei":"529900E1K2W6SBYF8W02",
+"method":"gleif_isin",
+"name":"CBRAIN A/S",
+"isin":"DK0060030286",
+"name_ok":true
+},
 "CBRE":{
 "lei":"52990016II9MJ2OSWA10",
 "method":"gleif_isin",
@@ -20229,13 +20397,6 @@
 "isin":"US2036071064",
 "name_ok":true
 },
-"CBZ":{
-"lei":"529900D5X8CFM8O1N813",
-"method":"gleif_isin",
-"name":"CBIZ, INC.",
-"isin":"US1248051021",
-"name_ok":true
-},
 "CC":{
 "lei":"549300M1BOLNXL8DOV14",
 "method":"gleif_isin",
@@ -20268,7 +20429,7 @@
 "lei":"254900TMP0656LN8IW04",
 "method":"gleif_name",
 "name":"AVENUESAI LIMITED",
-"isin":"INE483S01020",
+"isin":"INE483S01038",
 "name_ok":true
 },
 "CCB":{
@@ -20475,10 +20636,10 @@
 "name_ok":true
 },
 "CDLR":{
-"lei":"9845008439EUED140282",
-"method":"firds_isin",
-"name":"CADELER A/S",
-"isin":"US12738K1097",
+"lei":"213800IG54URWEOWN718",
+"method":"gleif_isin",
+"name":"CADELER PLC",
+"isin":"GB00BN49H029",
 "name_ok":true
 },
 "CDNA":{
@@ -20936,6 +21097,13 @@
 "isin":"US16359R1032",
 "name_ok":true
 },
+"CHE-UN.TO":{
+"lei":"254900UOUPEC6HRUR935",
+"method":"gleif_name_rev",
+"name":"CHEMTRADE LOGISTICS INCOME FUND",
+"isin":"CA16387P1036",
+"name_ok":true
+},
 "CHEF":{
 "lei":"549300JYEDC8C547E980",
 "method":"gleif_isin",
@@ -21018,6 +21186,13 @@
 "method":"firds_isin",
 "name":"Choice Properties Real Estate Investment Trust",
 "isin":"CA17039A1066",
+"name_ok":true
+},
+"CHPT":{
+"lei":"254900DVN9TAC2GIPG25",
+"method":"gleif_isin",
+"name":"ChargePoint Holdings, Inc.",
+"isin":"US15961R3030",
 "name_ok":true
 },
 "CHR.TO":{
@@ -21541,7 +21716,7 @@
 "CMHC.SW":{
 "lei":"724500OX0EBQRYTVV639",
 "method":"gleif_isin",
-"name":"COSMO Pharmaceuticals N.V.",
+"name":"Cosmo N.V.",
 "isin":"NL0011832936",
 "name_ok":true
 },
@@ -22590,7 +22765,7 @@
 },
 "CRWV":{
 "lei":"984500511DP2B6186053",
-"method":"firds_isin",
+"method":"gleif_isin",
 "name":"COREWEAVE, INC.",
 "isin":"US21873S1087",
 "name_ok":true
@@ -22742,6 +22917,13 @@
 "isin":"CA1366811034",
 "name_ok":true
 },
+"CTD.AX":{
+"lei":"529900NSAKXFXS5XED26",
+"method":"firds_isin",
+"name":"CORPORATE TRAVEL MANAGEMENT LIMITED",
+"isin":"AU000000CTD3",
+"name_ok":true
+},
 "CTEC.L":{
 "lei":"213800LS272L4FIDOH92",
 "method":"gleif_isin",
@@ -22831,6 +23013,13 @@
 "method":"gleif_isin",
 "name":"CytoSorbents Corporation",
 "isin":"US23283X3052",
+"name_ok":true
+},
+"CTUS.OL":{
+"lei":"98450015EBD8CD646A16",
+"method":"firds_isin",
+"name":"CETUS MARITIME HOLDINGS LIMITED",
+"isin":"KYG203121077",
 "name_ok":true
 },
 "CTVA":{
@@ -23092,6 +23281,13 @@
 "isin":"KYG237731073",
 "name_ok":true
 },
+"CWEN":{
+"lei":"549300LHAZ9HA9G3XC48",
+"method":"firds_isin",
+"name":"CLEARWAY ENERGY, INC.",
+"isin":"US18539C2044",
+"name_ok":true
+},
 "CWH":{
 "lei":"549300E828QQI7MWI432",
 "method":"gleif_isin",
@@ -23222,7 +23418,7 @@
 "lei":"549300T31SMMJ2DDLI13",
 "method":"gleif_isin",
 "name":"Leap Therapeutics, Inc.",
-"isin":"US52187K2006",
+"isin":"US52187K3095",
 "name_ok":false
 },
 "CYRX":{
@@ -24471,13 +24667,6 @@
 "isin":"CA2499061083",
 "name_ok":true
 },
-"DSGR":{
-"lei":"549300H1YXSE5TXMGL51",
-"method":"gleif_isin",
-"name":"Lawson Products, Inc.",
-"isin":"US5207761058",
-"name_ok":false
-},
 "DSGX":{
 "lei":"875500NEPA7JI5EOMN45",
 "method":"firds_isin",
@@ -24546,6 +24735,13 @@
 "method":"gleif_isin",
 "name":"Daimler Truck Holding AG",
 "isin":"DE000DTR0CK8",
+"name_ok":true
+},
+"DTIL":{
+"lei":"549300I5QGRS3BLHZH41",
+"method":"gleif_isin",
+"name":"PRECISION BIOSCIENCES, INC.",
+"isin":"US74019P2074",
 "name_ok":true
 },
 "DTL.AX":{
@@ -24737,6 +24933,13 @@
 "isin":null,
 "name_ok":true
 },
+"EAF":{
+"lei":"549300GY32W00XP57351",
+"method":"gleif_isin",
+"name":"GRAFTECH INTERNATIONAL LTD.",
+"isin":"US3843136074",
+"name_ok":true
+},
 "EAST.ST":{
 "lei":"2138009N2FO2BZTVYS76",
 "method":"gleif_isin",
@@ -24803,7 +25006,7 @@
 "EBRO.MC":{
 "lei":"959800NW6DLQT89M3240",
 "method":"gleif_isin",
-"name":"EBRO FOODS, S.A.",
+"name":"EBRO FOODS SA",
 "isin":"ES0112501012",
 "name_ok":true
 },
@@ -25008,13 +25211,6 @@
 "method":"gleif_isin",
 "name":"Ellington Financial Inc.",
 "isin":"US28852N1090",
-"name_ok":true
-},
-"EFG.PA":{
-"lei":"969500YG7U0UQDEHBD60",
-"method":"gleif_isin",
-"name":"EAGLE FOOTBALL GROUP",
-"isin":"FR0010428771",
 "name_ok":true
 },
 "EFGN.SW":{
@@ -25332,13 +25528,6 @@
 "isin":"CH0005319162",
 "name_ok":true
 },
-"ELMRA.OL":{
-"lei":"2138006BSHJVCD9SR489",
-"method":"gleif_isin",
-"name":"ELMERA GROUP ASA",
-"isin":"NO0010815673",
-"name_ok":true
-},
 "ELMT":{
 "lei":"529900ZQHIANZSL9B179",
 "method":"firds_isin",
@@ -25489,7 +25678,7 @@
 "EMG.L":{
 "lei":"2549003YWC1DW6LALB09",
 "method":"gleif_isin",
-"name":"Man Group PLC",
+"name":"MAN GROUP PLC",
 "isin":"JE00BJ1DLW90",
 "name_ok":true
 },
@@ -25658,7 +25847,7 @@
 "lei":"9845003DD85465D9E843",
 "method":"firds_isin",
 "name":"ENHANCED GROUP INC.",
-"isin":"US29333R1077",
+"isin":"US29333R2067",
 "name_ok":true
 },
 "ENI.MI":{
@@ -25999,7 +26188,7 @@
 },
 "EQPT":{
 "lei":"254900PWJK48CGPKPI80",
-"method":"firds_isin",
+"method":"gleif_isin",
 "name":"EQUIPMENTSHARE.COM INC",
 "isin":"US29445S1006",
 "name_ok":true
@@ -26340,13 +26529,6 @@
 "isin":"US29786A1060",
 "name_ok":true
 },
-"EUR.AX":{
-"lei":"529900CXY50A8Q4OBQ93",
-"method":"gleif_isin",
-"name":"European Lithium Limited",
-"isin":"AU000000EUR7",
-"name_ok":true
-},
 "EUZ.DE":{
 "lei":"391200EUDABLUKXCKG48",
 "method":"gleif_isin",
@@ -26380,6 +26562,13 @@
 "method":"gleif_isin",
 "name":"EVOLENT HEALTH, INC.",
 "isin":"US30050B1017",
+"name_ok":true
+},
+"EVI":{
+"lei":"549300RU296J63VW0297",
+"method":"gleif_isin",
+"name":"EVI INDUSTRIES, INC.",
+"isin":"US26929N1028",
 "name_ok":true
 },
 "EVK.DE":{
@@ -26476,7 +26665,7 @@
 "EWG.L":{
 "lei":"213800HU63CWV5J8YK95",
 "method":"gleif_isin",
-"name":"W.A.G PAYMENT SOLUTIONS PLC",
+"name":"EUROWAG GROUP PLC",
 "isin":"GB00BLGXWY71",
 "name_ok":true
 },
@@ -26851,13 +27040,6 @@
 "isin":"GB00BG0TPX62",
 "name_ok":true
 },
-"FCMC.PA":{
-"lei":"969500L4X4UUYJSPC384",
-"method":"gleif_isin",
-"name":"FERMIERE DU CASINO MUNICIPAL CANNES",
-"isin":"FR0000062101",
-"name_ok":true
-},
 "FCN":{
 "lei":"549300K17GM8EQD0FQ48",
 "method":"gleif_isin",
@@ -27182,7 +27364,7 @@
 },
 "FIG":{
 "lei":"254900273Q0J4Z65HU28",
-"method":"firds_isin",
+"method":"gleif_isin",
 "name":"FIGMA, INC.",
 "isin":"US3168411052",
 "name_ok":true
@@ -27220,6 +27402,13 @@
 "method":"gleif_isin",
 "name":"FinVolution Group",
 "isin":"US31810T1016",
+"name_ok":true
+},
+"FIRY":{
+"lei":"5299006JYSCXOG2KD798",
+"method":"firds_isin",
+"name":"FIRY INC.",
+"isin":"US83067L2088",
 "name_ok":true
 },
 "FIS":{
@@ -27740,6 +27929,13 @@
 "isin":"DE0005773303",
 "name_ok":true
 },
+"FRAF":{
+"lei":"5493008E3WZYM5146L29",
+"method":"gleif_isin",
+"name":"Farmers and Merchants Trust Company of Chambersburg",
+"isin":"US3535251082",
+"name_ok":false
+},
 "FRAMERY.HE":{
 "lei":"743700U35NCXG9YGJO12",
 "method":"firds_isin",
@@ -27787,6 +27983,13 @@
 "method":"gleif_isin",
 "name":"Fresenius SE & Co. KGaA",
 "isin":"DE000FRE5EN2",
+"name_ok":true
+},
+"FREDUN.NS":{
+"lei":"984500A2DC584976AC60",
+"method":"gleif_name_rev",
+"name":"FREDUN PHARMACEUTICALS LTD",
+"isin":"INE194R01017",
 "name_ok":true
 },
 "FREN.SW":{
@@ -28100,9 +28303,9 @@
 "FTW":{
 "lei":"529900C0EQYW26HVBF07",
 "method":"gleif_isin",
-"name":"Presidio PubCo Inc.",
+"name":"PRESIDIO PRODUCTION COMPANY",
 "isin":"US74102N1019",
-"name_ok":false
+"name_ok":true
 },
 "FUBO":{
 "lei":"529900Z0YH1VZ6QTWP27",
@@ -28130,6 +28333,13 @@
 "method":"gleif_isin",
 "name":"SIX FLAGS ENTERTAINMENT CORPORATION",
 "isin":"US83001C1080",
+"name_ok":true
+},
+"FUNC":{
+"lei":"549300G54QPXQLB4KN58",
+"method":"gleif_isin",
+"name":"FIRST UNITED CORPORATION",
+"isin":"US33741H1077",
 "name_ok":true
 },
 "FUR.AS":{
@@ -28202,7 +28412,7 @@
 "isin":"US34986A1043",
 "name_ok":true
 },
-"FWZ.V":{
+"FWZ.TO":{
 "lei":"254900JZC4H658GXFF75",
 "method":"firds_isin",
 "name":"Fireweed Metals Corp.",
@@ -28384,6 +28594,13 @@
 "isin":"GB0003718474",
 "name_ok":true
 },
+"GBC":{
+"lei":"5299006XY2A1QZVO6J37",
+"method":"gleif_isin",
+"name":"Georgia Banking Company, Inc.",
+"isin":"US37312R2040",
+"name_ok":true
+},
 "GBCI":{
 "lei":"549300SMJAUKZB5D7V74",
 "method":"gleif_isin",
@@ -28424,6 +28641,13 @@
 "method":"gleif_isin",
 "name":"GBLI HOLDINGS, LLC",
 "isin":"US37959R1032",
+"name_ok":true
+},
+"GBM.AX":{
+"lei":"894500CZAVZULLEHSE93",
+"method":"firds_isin",
+"name":"GBM Resources Limited",
+"isin":"AU0000443905",
 "name_ok":true
 },
 "GBX":{
@@ -28783,13 +29007,6 @@
 "isin":"IT0005345233",
 "name_ok":true
 },
-"GHH.L":{
-"lei":"213800DO3DOOKYOPA952",
-"method":"gleif_isin",
-"name":"GOOCH & HOUSEGO PLC",
-"isin":"GB0002259116",
-"name_ok":true
-},
 "GHM":{
 "lei":"254900EI9P4LTY524J77",
 "method":"gleif_isin",
@@ -29112,6 +29329,13 @@
 "isin":"INE776C01039",
 "name_ok":true
 },
+"GMS.L":{
+"lei":"213800IGS2QE89SAJF77",
+"method":"gleif_isin",
+"name":"GULF MARINE SERVICES PLC",
+"isin":"GB00BJVWTM27",
+"name_ok":true
+},
 "GMTL":{
 "lei":"213800J4SKZAMUEPGW34",
 "method":"firds_isin",
@@ -29280,6 +29504,20 @@
 "isin":"US02079K3059",
 "name_ok":true
 },
+"GOOGM":{
+"lei":"5493006MHB84DD0ZWV18",
+"method":"gleif_isin",
+"name":"ALPHABET INC.",
+"isin":"US02079K4040",
+"name_ok":true
+},
+"GOOGN":{
+"lei":"5493006MHB84DD0ZWV18",
+"method":"gleif_isin",
+"name":"ALPHABET INC.",
+"isin":"US02079K6029",
+"name_ok":true
+},
 "GOOS":{
 "lei":"529900891XBE6RV8JR07",
 "method":"firds_isin",
@@ -29297,14 +29535,14 @@
 "GORO":{
 "lei":"529900QALICQ2QZHNG70",
 "method":"firds_isin",
-"name":"Goldgroup Mining Inc.",
+"name":"GOLDGROUP MINING INC.",
 "isin":"CA38141A6025",
 "name_ok":true
 },
 "GORO.V":{
 "lei":"529900QALICQ2QZHNG70",
 "method":"firds_isin",
-"name":"Goldgroup Mining Inc.",
+"name":"GOLDGROUP MINING INC.",
 "isin":"CA38141A6025",
 "name_ok":true
 },
@@ -29791,6 +30029,13 @@
 "isin":"INE844O01030",
 "name_ok":true
 },
+"GURN.SW":{
+"lei":"529900VOD3V5IBEW8G44",
+"method":"gleif_isin",
+"name":"Gurit Holding AG",
+"isin":"CH1173567111",
+"name_ok":true
+},
 "GVA":{
 "lei":"549300OM4BWMCIXVCZ39",
 "method":"gleif_isin",
@@ -29948,14 +30193,14 @@
 "HAFN":{
 "lei":"5493001KCFT0SCGJ2647",
 "method":"firds_isin",
-"name":"Hafnia Limited",
+"name":"HAFNIA LIMITED",
 "isin":"SGXZ53070850",
 "name_ok":true
 },
 "HAFNI.OL":{
 "lei":"5493001KCFT0SCGJ2647",
 "method":"firds_isin",
-"name":"Hafnia Limited",
+"name":"HAFNIA LIMITED",
 "isin":"SGXZ53070850",
 "name_ok":true
 },
@@ -29974,10 +30219,10 @@
 "name_ok":true
 },
 "HAL.AS":{
-"lei":"5493000O3IE3DNOY3R07",
-"method":"gleif_isin",
-"name":"HAL Trust",
-"isin":"BMG455841020",
+"lei":"5493007MG9TMOC3STQ68",
+"method":"firds_isin",
+"name":"HAL Holding N.V.",
+"isin":"CWN3916K1077",
 "name_ok":true
 },
 "HAL.NS":{
@@ -30043,6 +30288,13 @@
 "isin":"US41068X1000",
 "name_ok":true
 },
+"HASKO-B.ST":{
+"lei":"984500DBD5A37N479533",
+"method":"gleif_isin",
+"name":"Hasko Invest AB (publ)",
+"isin":"SE0021308566",
+"name_ok":true
+},
 "HATSUN.NS":{
 "lei":"335800DEI3NT11TDIZ17",
 "method":"gleif_name",
@@ -30073,7 +30325,7 @@
 },
 "HAWK":{
 "lei":"529900R74HHFZ4O05G52",
-"method":"firds_isin",
+"method":"gleif_isin",
 "name":"HAWKEYE 360, INC.",
 "isin":"US4202011056",
 "name_ok":true
@@ -30188,6 +30440,13 @@
 "method":"gleif_isin",
 "name":"HCI Group, Inc.",
 "isin":"US40416E1038",
+"name_ok":true
+},
+"HCKT":{
+"lei":"5K016KLIRB6156644289",
+"method":"gleif_isin",
+"name":"THE HACKETT GROUP, INC.",
+"isin":"US4046091090",
 "name_ok":true
 },
 "HCLTECH.NS":{
@@ -30426,13 +30685,6 @@
 "method":"gleif_isin",
 "name":"Hilton Grand Vacations Inc.",
 "isin":"US43283X1054",
-"name_ok":true
-},
-"HHFA.DE":{
-"lei":"52990003RXKZ9J9ERW70",
-"method":"gleif_isin",
-"name":"Hamburger Hafen und Logistik Aktiengesellschaft",
-"isin":"DE000A0S8488",
 "name_ok":true
 },
 "HHH":{
@@ -31240,11 +31492,11 @@
 "isin":"US4448591028",
 "name_ok":true
 },
-"HUM.ST":{
-"lei":"549300A5X3MXUDS67N81",
+"HUMBLE.ST":{
+"lei":"54930067DYL82EKQR937",
 "method":"gleif_isin",
-"name":"Humana AB",
-"isin":"SE0008040653",
+"name":"Humble Group AB",
+"isin":"SE0006261046",
 "name_ok":true
 },
 "HUN":{
@@ -31252,6 +31504,13 @@
 "method":"gleif_isin",
 "name":"HUNTSMAN CORPORATION",
 "isin":"US4470111075",
+"name_ok":true
+},
+"HUNT.OL":{
+"lei":"5967007LIEEXZXHLAW34",
+"method":"gleif_isin",
+"name":"HUNTER GROUP ASA",
+"isin":"NO0012953720",
 "name_ok":true
 },
 "HURN":{
@@ -31317,13 +31576,6 @@
 "isin":"GB0005576813",
 "name_ok":true
 },
-"HWG.L":{
-"lei":"213800R8JSSGK2KPFG21",
-"method":"gleif_isin",
-"name":"HARWORTH GROUP PLC",
-"isin":"GB00BYZJ7G42",
-"name_ok":true
-},
 "HWKN":{
 "lei":"549300VL3IJ23OWX1Y34",
 "method":"gleif_isin",
@@ -31336,13 +31588,6 @@
 "method":"gleif_isin",
 "name":"HOWMET AEROSPACE INC.",
 "isin":"US4432011082",
-"name_ok":true
-},
-"HWX.TO":{
-"lei":"549300XIU4JQ0GKLRG88",
-"method":"firds_isin",
-"name":"HEADWATER EXPLORATION INC.",
-"isin":"CA4220961078",
 "name_ok":true
 },
 "HXL":{
@@ -31392,13 +31637,6 @@
 "method":"gleif_name",
 "name":"HYUNDAI MOTOR INDIA LIMITED",
 "isin":"INE0V6F01027",
-"name_ok":true
-},
-"HZO":{
-"lei":"254900TIXTN8WY3FNN63",
-"method":"gleif_isin",
-"name":"MarineMax, Inc.",
-"isin":"US5679081084",
 "name_ok":true
 },
 "I07.SI":{
@@ -31583,13 +31821,6 @@
 "isin":"INE765G01017",
 "name_ok":true
 },
-"ICICIPRULI.NS":{
-"lei":"2138006W2MGOSH69C607",
-"method":"gleif_name",
-"name":"ICICI PRUDENTIAL LIFE INSURANCE COMPANY LIMITED",
-"isin":"INE726G01019",
-"name_ok":true
-},
 "ICL":{
 "lei":"529900FQVQD88SHIGM04",
 "method":"firds_isin",
@@ -31616,6 +31847,13 @@
 "method":"gleif_isin",
 "name":"INTERCOS S.P.A.",
 "isin":"IT0005455875",
+"name_ok":true
+},
+"ICP1V.HE":{
+"lei":"7437004GENTTQHMNQ407",
+"method":"firds_isin",
+"name":"Incap Oyj",
+"isin":"FI0009006407",
 "name_ok":true
 },
 "ICUI":{
@@ -31857,10 +32095,10 @@
 "name_ok":true
 },
 "IGG.L":{
-"lei":"2138003A5Q1M7ANOUD76",
+"lei":"2138007ULK8TOC93CC62",
 "method":"gleif_isin",
 "name":"IG GROUP HOLDINGS PLC",
-"isin":"GB00B06QFB75",
+"isin":"JE00C08DXT95",
 "name_ok":true
 },
 "IGL.NS":{
@@ -31891,6 +32129,13 @@
 "isin":"US45857P8068",
 "name_ok":true
 },
+"IHP.L":{
+"lei":"213800CYIZKXK9PQYE87",
+"method":"gleif_isin",
+"name":"INTEGRAFIN HOLDINGS PLC",
+"isin":"GB00BD45SH49",
+"name_ok":true
+},
 "IHS":{
 "lei":"213800CLGMKL63VKTD94",
 "method":"firds_isin",
@@ -31903,6 +32148,13 @@
 "method":"gleif_name_rev",
 "name":"IIFL FINANCE LIMITED",
 "isin":"INE530B01024",
+"name_ok":true
+},
+"III":{
+"lei":"549300ZUNI6DQ0G8Q273",
+"method":"gleif_isin",
+"name":"INFORMATION SERVICES GROUP, INC.",
+"isin":"US45675Y1047",
 "name_ok":true
 },
 "III.TO":{
@@ -32173,9 +32425,9 @@
 },
 "INDV":{
 "lei":"254900MKFFZZSS7N1I14",
-"method":"firds_isin",
+"method":"gleif_name_rev",
 "name":"INDIVIOR PHARMACEUTICALS, INC.",
-"isin":"US45579U1097",
+"isin":null,
 "name_ok":true
 },
 "INEA.PA":{
@@ -32197,6 +32449,20 @@
 "method":"gleif_isin",
 "name":"INFOTEL",
 "isin":"FR0000071797",
+"name_ok":true
+},
+"INFO.SW":{
+"lei":"529900ZII23DTVHP9E90",
+"method":"gleif_isin",
+"name":"Infomaniak SA",
+"isin":"CH1609605055",
+"name_ok":true
+},
+"INFU":{
+"lei":"549300F58N8PHJ4QUI59",
+"method":"gleif_isin",
+"name":"INFUSYSTEM HOLDINGS, INC.",
+"isin":"US45685K1025",
 "name_ok":true
 },
 "INFY":{
@@ -32276,6 +32542,13 @@
 "isin":"US8660821005",
 "name_ok":true
 },
+"INO":{
+"lei":"529900B9W875XDZXTM97",
+"method":"gleif_isin",
+"name":"Inovio Pharmaceuticals, Inc.",
+"isin":"US45773H4092",
+"name_ok":true
+},
 "INOD":{
 "lei":"L9O7MPYIT56T6KBE0R95",
 "method":"gleif_isin",
@@ -32290,19 +32563,12 @@
 "isin":"INE616N01034",
 "name_ok":true
 },
-"INPST.AS":{
-"lei":"2221003M23QLERR89585",
-"method":"firds_isin",
-"name":"INPOST S.A.",
-"isin":"LU2290522684",
-"name_ok":true
-},
 "INR":{
-"lei":"54930021094IFVB5ND43",
-"method":"firds_isin",
-"name":"INFINITY NATURAL RESOURCES, LLC",
-"isin":"US4569411030",
-"name_ok":true
+"lei":"529900SLKCZ7T3FAXR05",
+"method":"gleif_isin",
+"name":"INR NewCo, Inc.",
+"isin":"US45784V1089",
+"name_ok":false
 },
 "INRN.SW":{
 "lei":"529900MU4QAEI94TB543",
@@ -32859,9 +33125,9 @@
 },
 "ITGR":{
 "lei":"549300SUD2ED5XG6X569",
-"method":"gleif_isin",
-"name":"Integer Holdings Corporation",
-"isin":"US45826H1095",
+"method":"gleif_name_rev",
+"name":"INTEGER HOLDINGS CORPORATION",
+"isin":null,
 "name_ok":true
 },
 "ITH.L":{
@@ -33266,7 +33532,7 @@
 "JHX":{
 "lei":"635400NSGXKTVOO7JU45",
 "method":"gleif_isin",
-"name":"James Hardie Industries Plc",
+"name":"JAMES HARDIE INDUSTRIES PUBLIC LIMITED COMPANY",
 "isin":"IE000R94NGM2",
 "name_ok":true
 },
@@ -33375,6 +33641,13 @@
 "isin":"US4781601046",
 "name_ok":true
 },
+"JOB":{
+"lei":"549300FHWV21VESO1Y46",
+"method":"gleif_isin",
+"name":"Gee Group Inc.",
+"isin":"US36165A5083",
+"name_ok":true
+},
 "JOBY":{
 "lei":"549300QIQN6SHXRKVE03",
 "method":"firds_isin",
@@ -33415,6 +33688,13 @@
 "method":"gleif_isin",
 "name":"JPMORGAN CHASE & CO.",
 "isin":"US46625H1005",
+"name_ok":true
+},
+"JSE.L":{
+"lei":"21380076GWJ8XDYKVQ37",
+"method":"gleif_isin",
+"name":"JADESTONE ENERGY PLC",
+"isin":"GB00BLR71299",
 "name_ok":true
 },
 "JSG.L":{
@@ -33480,6 +33760,13 @@
 "isin":"DE0006219934",
 "name_ok":false
 },
+"JUP.L":{
+"lei":"5493003DJ1G01IMQ7S28",
+"method":"gleif_isin",
+"name":"JUPITER FUND MANAGEMENT PLC",
+"isin":"GB00B53P2009",
+"name_ok":true
+},
 "JUVE.MI":{
 "lei":"815600A253A0AF58C166",
 "method":"gleif_isin",
@@ -33487,12 +33774,12 @@
 "isin":"IT0005572778",
 "name_ok":true
 },
-"JWEL.TO":{
-"lei":"254900EIXJ4NHQFFRO95",
-"method":"firds_isin",
-"name":"JAMIESON WELLNESS INC.",
-"isin":"CA4707481046",
-"name_ok":true
+"JXG":{
+"lei":"54930094TV6SSEXV2R56",
+"method":"gleif_isin",
+"name":"KBS FASHION GROUP LIMITED",
+"isin":"MHY460024018",
+"name_ok":false
 },
 "JXN":{
 "lei":"213800WXW2KG1N4CO374",
@@ -33900,6 +34187,13 @@
 "isin":"AU000000KGL6",
 "name_ok":true
 },
+"KGN.AX":{
+"lei":"529900EOAC36USKQV388",
+"method":"firds_isin",
+"name":"Kogan.Com Ltd",
+"isin":"AU000000KGN2",
+"name_ok":true
+},
 "KGN.WA":{
 "lei":"529900IIZX8UAI8MJ703",
 "method":"gleif_isin",
@@ -34075,6 +34369,13 @@
 "isin":"US4884011002",
 "name_ok":true
 },
+"KMR.L":{
+"lei":"635400ETHWP1EKJMDO16",
+"method":"gleif_isin",
+"name":"Kenmare Resources Public Limited Company",
+"isin":"IE00BDC5DG00",
+"name_ok":true
+},
 "KMT":{
 "lei":"549300GZDSG25XUV0Y08",
 "method":"gleif_isin",
@@ -34094,6 +34395,13 @@
 "method":"gleif_isin",
 "name":"KNOWLES CORPORATION",
 "isin":"US49926D1090",
+"name_ok":true
+},
+"KNDI":{
+"lei":"529900TXUELWMVI79005",
+"method":"gleif_isin",
+"name":"Kandi Technologies Group, Inc.",
+"isin":"VGG5214E1117",
 "name_ok":true
 },
 "KNEBV.HE":{
@@ -34122,6 +34430,13 @@
 "method":"gleif_isin",
 "name":"KAINOS GROUP PLC",
 "isin":"GB00BZ0D6727",
+"name_ok":true
+},
+"KNOW.ST":{
+"lei":"549300CM6KSG2GY3HV62",
+"method":"gleif_isin",
+"name":"Knowit Aktiebolag (publ)",
+"isin":"SE0000421273",
 "name_ok":true
 },
 "KNSL":{
@@ -34406,9 +34721,9 @@
 },
 "KVUE":{
 "lei":"5493008HSF8L4M2LIJ82",
-"method":"gleif_isin",
+"method":"gleif_name_rev",
 "name":"KENVUE INC.",
-"isin":"US49177J1025",
+"isin":null,
 "name_ok":true
 },
 "KWR":{
@@ -34458,13 +34773,6 @@
 "method":"firds_isin",
 "name":"Los Andes Copper Ltd.",
 "isin":"CA5443122000",
-"name_ok":true
-},
-"LAB":{
-"lei":"549300GX8Y96GSB6YP89",
-"method":"gleif_isin",
-"name":"STANDARD BIOTOOLS INC.",
-"isin":"US34385P1084",
 "name_ok":true
 },
 "LAC":{
@@ -34623,9 +34931,9 @@
 },
 "LB.TO":{
 "lei":"HO0K6ZULL3QE6S6SFW60",
-"method":"firds_isin",
+"method":"gleif_name_rev",
 "name":"LAURENTIAN BANK OF CANADA",
-"isin":"CA51925D1069",
+"isin":null,
 "name_ok":true
 },
 "LBIRD.PA":{
@@ -35069,6 +35377,13 @@
 "isin":"CH0010570759",
 "name_ok":true
 },
+"LISP.SW":{
+"lei":"529900JYJNNOKKAGK736",
+"method":"gleif_isin",
+"name":"Chocoladefabriken Lindt & Sprüngli AG",
+"isin":"CH0010570767",
+"name_ok":true
+},
 "LITE":{
 "lei":"549300JLWRRC38DWEF52",
 "method":"gleif_isin",
@@ -35349,6 +35664,13 @@
 "isin":"CH0013841017",
 "name_ok":true
 },
+"LONNE.SW":{
+"lei":"549300EFW4H2TCZ71055",
+"method":"gleif_isin",
+"name":"LONZA GROUP AG",
+"isin":"CH1255014495",
+"name_ok":true
+},
 "LOOMIS.ST":{
 "lei":"213800NS2XXVRYS7WP40",
 "method":"gleif_isin",
@@ -35618,7 +35940,7 @@
 "LTR.AX":{
 "lei":"529900LT0V2IEL7WZY56",
 "method":"firds_isin",
-"name":"LIONTOWN RESOURCES LIMITED",
+"name":"LIONTOWN LIMITED",
 "isin":"AU000000LTR4",
 "name_ok":true
 },
@@ -35633,7 +35955,7 @@
 "lei":"254900TYH7RTK8E9NH16",
 "method":"firds_isin",
 "name":"Lufax Holding Ltd",
-"isin":"US54975P2011",
+"isin":"US54975P3001",
 "name_ok":true
 },
 "LUCE.L":{
@@ -35755,18 +36077,11 @@
 "isin":"US5319141090",
 "name_ok":false
 },
-"LXFR":{
-"lei":"21380045UF5SJYZOXE41",
-"method":"gleif_isin",
-"name":"LUXFER HOLDINGS PLC",
-"isin":"GB00BNK03D49",
-"name_ok":true
-},
 "LXP":{
 "lei":"549300S4MH2ICXDBFV43",
-"method":"gleif_isin",
+"method":"gleif_name_rev",
 "name":"LXP INDUSTRIAL TRUST",
-"isin":"US5290434084",
+"isin":null,
 "name_ok":true
 },
 "LXS.DE":{
@@ -36315,6 +36630,13 @@
 "isin":"US57637H1032",
 "name_ok":true
 },
+"MCG.L":{
+"lei":"213800A8IQEMY8PA5X34",
+"method":"gleif_isin",
+"name":"MOBICO GROUP PLC",
+"isin":"GB0006215205",
+"name_ok":true
+},
 "MCHP":{
 "lei":"5493007PTFULNYZJ1R12",
 "method":"gleif_isin",
@@ -36402,7 +36724,7 @@
 "MDGL":{
 "lei":"549300CHIMT2EUSNJB60",
 "method":"gleif_isin",
-"name":"Madrigal Pharmaceuticals, Inc.",
+"name":"MADRIGAL PHARMACEUTICALS, INC.",
 "isin":"US5588681057",
 "name_ok":true
 },
@@ -36714,13 +37036,6 @@
 "isin":"US60687Y1091",
 "name_ok":true
 },
-"MFG.AX":{
-"lei":"549300X5WFW6USQQ9U26",
-"method":"firds_isin",
-"name":"MAGELLAN FINANCIAL GROUP LTD",
-"isin":"AU000000MFG4",
-"name_ok":true
-},
 "MFI.TO":{
 "lei":"549300LX07S5J8F76F37",
 "method":"firds_isin",
@@ -36807,9 +37122,9 @@
 },
 "MGPI":{
 "lei":"2549006OMHFVZ4MS8538",
-"method":"gleif_isin",
+"method":"gleif_name_rev",
 "name":"MGP INGREDIENTS, INC.",
-"isin":"US55303J1060",
+"isin":null,
 "name_ok":true
 },
 "MGR.AX":{
@@ -36848,9 +37163,9 @@
 "name_ok":true
 },
 "MH":{
-"lei":"Y6X4K52KMJMZE7I7MY94",
+"lei":"254900PBMNAWB054JD62",
 "method":"gleif_isin",
-"name":"S&P GLOBAL INC.",
+"name":"MCGRAW HILL, INC.",
 "isin":"US5809071039",
 "name_ok":true
 },
@@ -37099,6 +37414,13 @@
 "isin":"DE0006569908",
 "name_ok":true
 },
+"MLPLC.PA":{
+"lei":"529900GNXP3D2XUCWP57",
+"method":"gleif_isin",
+"name":"PLACOPLATRE",
+"isin":"FR0000030769",
+"name_ok":true
+},
 "MLR":{
 "lei":"549300F1O74SPUJ7UU94",
 "method":"gleif_isin",
@@ -37258,6 +37580,13 @@
 "method":"gleif_isin",
 "name":"Monopar Therapeutics Inc.",
 "isin":"US61023L2079",
+"name_ok":true
+},
+"MNR":{
+"lei":"254900WRTD4RTPK11Q27",
+"method":"gleif_isin",
+"name":"MACH NATURAL RESOURCES LP",
+"isin":"US55445L1008",
 "name_ok":true
 },
 "MNRO":{
@@ -37722,12 +38051,12 @@
 "isin":"US5582561032",
 "name_ok":true
 },
-"MSGS":{
+"MSGK":{
 "lei":"529900BQELIZ5ZQYB788",
 "method":"firds_isin",
 "name":"MADISON SQUARE GARDEN CORPORATION",
 "isin":"US55825T1034",
-"name_ok":true
+"name_ok":false
 },
 "MSI":{
 "lei":"6S552MUG6KGJVEBSEC55",
@@ -37903,6 +38232,13 @@
 "name":"MITIE GROUP PLC",
 "isin":"GB0004657408",
 "name_ok":true
+},
+"MTRI":{
+"lei":"549300VA5DNHEJGHG397",
+"method":"gleif_isin",
+"name":"INMED PHARMACEUTICALS INC.",
+"isin":"US5871571080",
+"name_ok":false
 },
 "MTRN":{
 "lei":"549300CJ5RI351SUYT02",
@@ -38191,6 +38527,13 @@
 "isin":"US55405W1045",
 "name_ok":true
 },
+"MYX.AX":{
+"lei":"549300VIRDEN0N4MJG59",
+"method":"firds_isin",
+"name":"MAYNE PHARMA GROUP LIMITED",
+"isin":"AU000000MYX0",
+"name_ok":true
+},
 "MZTI":{
 "lei":"529900X4O13HED1ZAS58",
 "method":"gleif_isin",
@@ -38303,13 +38646,6 @@
 "isin":"ES0171613005",
 "name_ok":true
 },
-"NATH":{
-"lei":"54930034SKNSF1JIE673",
-"method":"gleif_isin",
-"name":"Nathan's Famous, Inc.",
-"isin":"US6323471002",
-"name_ok":true
-},
 "NATIONALUM.NS":{
 "lei":"335800OM1V78CX7SSC72",
 "method":"gleif_name",
@@ -38335,7 +38671,7 @@
 "lei":"54930067J0ZNOEBRW338",
 "method":"gleif_isin",
 "name":"NAVIENT CORPORATION",
-"isin":"US63938C1080",
+"isin":"US63943R1086",
 "name_ok":true
 },
 "NAVINFLUOR.NS":{
@@ -38639,6 +38975,13 @@
 "isin":"US18915M1071",
 "name_ok":true
 },
+"NET.L":{
+"lei":"213800GZHEAA98QBJY98",
+"method":"gleif_isin",
+"name":"NETCALL PLC",
+"isin":"GB0000060532",
+"name_ok":true
+},
 "NETC.CO":{
 "lei":"5299006DEGAWX1Z1X779",
 "method":"gleif_isin",
@@ -38788,9 +39131,9 @@
 },
 "NG":{
 "lei":"529900587LVZTJ2BHS60",
-"method":"firds_isin",
+"method":"gleif_isin",
 "name":"NovaGold Resources Inc.",
-"isin":"CA66987E2069",
+"isin":"US66986U1025",
 "name_ok":true
 },
 "NG..L":{
@@ -38800,18 +39143,11 @@
 "isin":"GB00BDR05C01",
 "name_ok":true
 },
-"NG.TO":{
-"lei":"529900587LVZTJ2BHS60",
-"method":"firds_isin",
-"name":"NovaGold Resources Inc.",
-"isin":"CA66987E2069",
-"name_ok":true
-},
 "NGEX.TO":{
 "lei":"549300M2DU5ORAGOIG27",
 "method":"firds_isin",
 "name":"NGEx Minerals Ltd.",
-"isin":"CA62930A1021",
+"isin":"CA62930A2011",
 "name_ok":true
 },
 "NGG":{
@@ -38902,7 +39238,7 @@
 "lei":"549300Z2NSUGF5NF2Y30",
 "method":"gleif_isin",
 "name":"NATIONAL HEALTHCARE PROPERTIES, INC",
-"isin":"US42226B5012",
+"isin":"US42226B6002",
 "name_ok":true
 },
 "NHPC.NS":{
@@ -39050,6 +39386,13 @@
 "method":"gleif_name",
 "name":"NLC INDIA LIMITED",
 "isin":"INE589A01014",
+"name_ok":true
+},
+"NLST":{
+"lei":"529900MRND8QGXGO7Y47",
+"method":"gleif_isin",
+"name":"NETLIST, INC.",
+"isin":"US64118P1093",
 "name_ok":true
 },
 "NLY":{
@@ -39725,10 +40068,10 @@
 "name_ok":true
 },
 "NVGS":{
-"lei":"213800H7RVOFYARK2W19",
+"lei":"98450071DE5570B69122",
 "method":"gleif_isin",
-"name":"NAVIGATOR HOLDINGS LTD.",
-"isin":"MHY621321089",
+"name":"NAVIGATOR GAS PLC",
+"isin":"GB00C0JXZ473",
 "name_ok":true
 },
 "NVMI":{
@@ -39801,11 +40144,11 @@
 "isin":"CA6632782083",
 "name_ok":true
 },
-"NWE":{
-"lei":"3BPWMBHR1R9SHUN7J795",
+"NWCL":{
+"lei":"984500E97DFCC3823730",
 "method":"gleif_isin",
-"name":"NORTHWESTERN CORPORATION",
-"isin":"US6680743050",
+"name":"NEWCLEO PLC",
+"isin":"GB00BX835R35",
 "name_ok":true
 },
 "NWG":{
@@ -40153,9 +40496,9 @@
 },
 "OCI.AS":{
 "lei":"549300NCMRGIBJYUOE57",
-"method":"gleif_isin",
+"method":"gleif_name_rev",
 "name":"OCI N.V.",
-"isin":"NL0010558797",
+"isin":null,
 "name_ok":true
 },
 "OCS":{
@@ -40314,9 +40657,9 @@
 },
 "OGN":{
 "lei":"549300AMCKY57OK2CO56",
-"method":"gleif_isin",
+"method":"gleif_name_rev",
 "name":"ORGANON & CO.",
-"isin":"US68622V1061",
+"isin":null,
 "name_ok":true
 },
 "OGS":{
@@ -40376,8 +40719,8 @@
 "name_ok":true
 },
 "OKE":{
-"lei":"2T3D6M0JSY48PSZI1Q41",
-"method":"gleif_isin",
+"lei":"2549009766CUB8C5QG76",
+"method":"firds_isin",
 "name":"ONEOK, INC.",
 "isin":"US30609A1097",
 "name_ok":true
@@ -40408,6 +40751,13 @@
 "method":"firds_isin",
 "name":"UNIVERSAL DISPLAY & FIXTURES COMPANY",
 "isin":"US91347P1057",
+"name_ok":true
+},
+"OLG.PA":{
+"lei":"969500YG7U0UQDEHBD60",
+"method":"gleif_isin",
+"name":"OLYMPIQUE LYONNAIS GROUPE",
+"isin":"FR0010428771",
 "name_ok":true
 },
 "OLLI":{
@@ -40508,13 +40858,6 @@
 "isin":"CA6820431048",
 "name_ok":true
 },
-"OML.AX":{
-"lei":"5493001O17I497F7WM54",
-"method":"firds_isin",
-"name":"OOH!MEDIA OPERATIONS PTY LIMITED",
-"isin":"AU000000OML6",
-"name_ok":true
-},
 "ON":{
 "lei":"ZV20P4CNJVT8V1ZGJ064",
 "method":"gleif_isin",
@@ -40532,9 +40875,9 @@
 "ONC":{
 "lei":"549300JFUK6FRD5MH739",
 "method":"gleif_isin",
-"name":"BeiGene, Ltd.",
+"name":"BeOne Medicines AG",
 "isin":"US07725L1026",
-"name_ok":false
+"name_ok":true
 },
 "ONDS":{
 "lei":"549300JWLHDUB82V8607",
@@ -40659,7 +41002,7 @@
 "lei":"5493001ULS7KDNNZ3W51",
 "method":"gleif_isin",
 "name":"OPERA LIMITED",
-"isin":"US68373M1071",
+"isin":"KYG677001078",
 "name_ok":true
 },
 "OPRT":{
@@ -41546,9 +41889,9 @@
 },
 "PCRX":{
 "lei":"549300P56LERYBDHCF69",
-"method":"gleif_isin",
+"method":"gleif_name_rev",
 "name":"Pacira BioSciences, Inc.",
-"isin":"US6951271005",
+"isin":null,
 "name_ok":true
 },
 "PCT":{
@@ -41570,6 +41913,13 @@
 "method":"gleif_isin",
 "name":"PAYLOCITY HOLDING CORPORATION",
 "isin":"US70438V1061",
+"name_ok":true
+},
+"PCU.V":{
+"lei":"984500E4Z2A4EBECED27",
+"method":"firds_isin",
+"name":"PECOY COPPER CORP.",
+"isin":"CA70529A1021",
 "name_ok":true
 },
 "PCVX":{
@@ -41864,6 +42214,13 @@
 "method":"firds_isin",
 "name":"PROVIDENT FINANCIAL SERVICES, INC.",
 "isin":"US74386T1051",
+"name_ok":true
+},
+"PFS0.DE":{
+"lei":"529900APPYG9TGZYS639",
+"method":"gleif_isin",
+"name":"PFISTERER Holding SE",
+"isin":"DE000PFSE253",
 "name_ok":true
 },
 "PFSI":{
@@ -42657,6 +43014,13 @@
 "isin":"CA7392391016",
 "name_ok":true
 },
+"POWB":{
+"lei":"9845003BC9DC8EG01A86",
+"method":"firds_isin",
+"name":"POWERBANK CORPORATION",
+"isin":"CA73933V2093",
+"name_ok":true
+},
 "POWERGRID.NS":{
 "lei":"3358009SHWZ3DZEQ4Z56",
 "method":"gleif_name",
@@ -42684,6 +43048,13 @@
 "name":"POWELL INDUSTRIES, INC.",
 "isin":"US7391281067",
 "name_ok":true
+},
+"POWW":{
+"lei":"549300WUBAV2G8RICP63",
+"method":"gleif_isin",
+"name":"Ammo Inc.",
+"isin":"US00175J1079",
+"name_ok":false
 },
 "PPC":{
 "lei":"549300ZSLGV64ZL3HD75",
@@ -43035,13 +43406,6 @@
 "isin":"US74460D1090",
 "name_ok":true
 },
-"PSAN.DE":{
-"lei":"529900OS5AIRXC3T2J37",
-"method":"gleif_isin",
-"name":"PSI Software SE",
-"isin":"DE000A0Z1JH9",
-"name_ok":true
-},
 "PSFE":{
 "lei":"2138003K6PVDCI5TBN11",
 "method":"firds_isin",
@@ -43103,13 +43467,6 @@
 "method":"gleif_isin",
 "name":"PERSIMMON PUBLIC LIMITED COMPANY",
 "isin":"GB0006825383",
-"name_ok":true
-},
-"PSNL":{
-"lei":"549300EZ2NYFK7H0US48",
-"method":"gleif_isin",
-"name":"Personalis, Inc.",
-"isin":"US71535D1063",
 "name_ok":true
 },
 "PSNY":{
@@ -43308,6 +43665,13 @@
 "isin":"INE0LP301011",
 "name_ok":true
 },
+"PWN.AX":{
+"lei":"529900Q7CMIKW0S86N61",
+"method":"gleif_isin",
+"name":"PARKWAY CORPORATE LIMITED",
+"isin":"AU000000PWN8",
+"name_ok":true
+},
 "PWR":{
 "lei":"SHVRXXEACT60MMH07S24",
 "method":"gleif_isin",
@@ -43439,6 +43803,13 @@
 "method":"gleif_isin",
 "name":"QIAGEN N.V.",
 "isin":"NL0015002SN0",
+"name_ok":true
+},
+"QH":{
+"lei":"549300B52B3TLDJCHI64",
+"method":"firds_isin",
+"name":"QUHUO LIMITED",
+"isin":"KYG732641140",
 "name_ok":true
 },
 "QLT.L":{
@@ -43588,6 +43959,13 @@
 "isin":"US74766W1080",
 "name_ok":true
 },
+"QUIT":{
+"lei":"549300V82ZKZDTAU0A46",
+"method":"gleif_isin",
+"name":"ACHIEVE LIFE SCIENCES, INC.",
+"isin":"US0044685008",
+"name_ok":true
+},
 "QURE":{
 "lei":"724500RPCTZLFYJZ3S98",
 "method":"firds_isin",
@@ -43684,13 +44062,6 @@
 "method":"gleif_name",
 "name":"THE RAMCO CEMENTS LIMITED",
 "isin":"INE331A01037",
-"name_ok":true
-},
-"RAMP":{
-"lei":"254900GXS75LG1X7RF88",
-"method":"gleif_isin",
-"name":"LIveRamp Holdings, Inc",
-"isin":"US53815P1084",
 "name_ok":true
 },
 "RAND.AS":{
@@ -43809,7 +44180,7 @@
 "lei":"549300MYWGZUG7ZUYO87",
 "method":"gleif_isin",
 "name":"Ready Capital Corporation",
-"isin":"US75574U1016",
+"isin":"US75574U8201",
 "name_ok":true
 },
 "RCAT":{
@@ -43992,13 +44363,6 @@
 "method":"gleif_isin",
 "name":"THE REALREAL, INC.",
 "isin":"US88339P1012",
-"name_ok":true
-},
-"REC.MI":{
-"lei":"815600FBF92FD3531704",
-"method":"gleif_isin",
-"name":"RECORDATI INDUSTRIA CHIMICA E FARMACEUTICA S.P.A. IN BREVE RECORDATI S.P.A.",
-"isin":"IT0003828271",
 "name_ok":true
 },
 "RECLTD.NS":{
@@ -44729,13 +45093,6 @@
 "isin":"SE0023950795",
 "name_ok":true
 },
-"ROKU":{
-"lei":"549300KR6ITU0YIR1T71",
-"method":"gleif_isin",
-"name":"ROKU, INC.",
-"isin":"US77543R1023",
-"name_ok":true
-},
 "ROL":{
 "lei":"549300F2A0BXT4SGWD84",
 "method":"gleif_isin",
@@ -44774,7 +45131,7 @@
 "ROVI.MC":{
 "lei":"95980020140005936480",
 "method":"gleif_isin",
-"name":"LABORATORIOS FARMACEUTICOS ROVI S.A",
+"name":"LABORATORIOS FARMACEUTICOS ROVI SA",
 "isin":"ES0157261019",
 "name_ok":true
 },
@@ -45072,13 +45429,6 @@
 "isin":"US7580754023",
 "name_ok":true
 },
-"RWY.MI":{
-"lei":"815600996B27EB2AA103",
-"method":"gleif_isin",
-"name":"REWAY GROUP S.P.A.",
-"isin":"IT0005528069",
-"name_ok":true
-},
 "RXL.AX":{
 "lei":"5299001EMVZIKMJXB767",
 "method":"firds_isin",
@@ -45140,6 +45490,13 @@
 "method":"gleif_name_rev",
 "name":"RYAN SPECIALTY, LLC",
 "isin":"US78351F1075",
+"name_ok":true
+},
+"RYDE":{
+"lei":"875500VU79UFY3DY1662",
+"method":"firds_isin",
+"name":"Ryde Group Ltd",
+"isin":"KYG7733R1285",
 "name_ok":true
 },
 "RYN":{
@@ -45807,6 +46164,13 @@
 "isin":"FR0000039109",
 "name_ok":true
 },
+"SCHP.SW":{
+"lei":"5299007DRLI319H7Q933",
+"method":"gleif_isin",
+"name":"Schindler Holding AG",
+"isin":"CH0024638196",
+"name_ok":true
+},
 "SCHST.MC":{
 "lei":"984500A1AB7479A01242",
 "method":"gleif_isin",
@@ -45833,6 +46197,13 @@
 "method":"gleif_isin",
 "name":"STEPAN COMPANY",
 "isin":"US8585861003",
+"name_ok":true
+},
+"SCLP.L":{
+"lei":"2138008RXEG856SNP666",
+"method":"gleif_isin",
+"name":"SCANCELL HOLDINGS PLC",
+"isin":"GB00BX8KRW34",
 "name_ok":true
 },
 "SCMN.SW":{
@@ -46115,11 +46486,25 @@
 "isin":"CH0406705126",
 "name_ok":true
 },
+"SENSO.HE":{
+"lei":"7437000UYRI2YZJTC459",
+"method":"firds_isin",
+"name":"Sensofusion Oyj",
+"isin":"FI4000609672",
+"name_ok":true
+},
 "SEPL.L":{
 "lei":"029200711C4S4CB2E982",
 "method":"gleif_isin",
 "name":"SEPLAT ENERGY PLC",
 "isin":"NGSEPLAT0008",
+"name_ok":true
+},
+"SER.L":{
+"lei":"213800EZZOKA815VC426",
+"method":"gleif_isin",
+"name":"SERICA ENERGY PLC",
+"isin":"GB00B0CY5V57",
 "name_ok":true
 },
 "SES":{
@@ -46288,6 +46673,13 @@
 "method":"gleif_isin",
 "name":"THE SAGE GROUP PLC.",
 "isin":"GB00B8C3BL03",
+"name_ok":true
+},
+"SGF.MI":{
+"lei":"5493005HPJ40IY377O47",
+"method":"gleif_isin",
+"name":"SOGEFI S.P.A.",
+"isin":"IT0000076536",
 "name_ok":true
 },
 "SGH.AX":{
@@ -46628,7 +47020,7 @@
 },
 "SI":{
 "lei":"529900LTH37ALD2K7437",
-"method":"firds_isin",
+"method":"gleif_isin",
 "name":"SHOULDER INNOVATIONS, INC.",
 "isin":"US82537J1088",
 "name_ok":true
@@ -46799,6 +47191,13 @@
 "method":"firds_isin",
 "name":"SITIME CORPORATION",
 "isin":"US82982T1060",
+"name_ok":true
+},
+"SIVE.ST":{
+"lei":"254900UBKNY2EJ588J53",
+"method":"gleif_isin",
+"name":"Sivers Semiconductors AB",
+"isin":"SE0003917798",
 "name_ok":true
 },
 "SIX2.DE":{
@@ -47011,6 +47410,13 @@
 "isin":"US78440X8873",
 "name_ok":true
 },
+"SLGL":{
+"lei":"5493003J2SQF7YM0BK11",
+"method":"firds_isin",
+"name":"SOL-GEL TECHNOLOGIES LTD",
+"isin":"IL0011417206",
+"name_ok":true
+},
 "SLGN":{
 "lei":"KAF673KJXD92C8KSLU49",
 "method":"gleif_isin",
@@ -47172,6 +47578,20 @@
 "isin":"FR0013214145",
 "name_ok":true
 },
+"SMCRT.ST":{
+"lei":"636700AT40KQICYD6W91",
+"method":"gleif_isin",
+"name":"SmartCraft Group AB (publ)",
+"isin":"SE0027597691",
+"name_ok":true
+},
+"SMDS":{
+"lei":"39RSBE4RCI4M15BLWH36",
+"method":"gleif_isin",
+"name":"DS SMITH LIMITED",
+"isin":"US23335X2045",
+"name_ok":true
+},
 "SMFG":{
 "lei":"5U0XI89JRFVHWIBS4F54",
 "method":"gleif_isin",
@@ -47326,11 +47746,25 @@
 "isin":"US87164F1057",
 "name_ok":true
 },
+"SNDY.TO":{
+"lei":"529900673NYHGC8RMA88",
+"method":"firds_isin",
+"name":"Wallbridge Mining Company Limited",
+"isin":"CA8669721026",
+"name_ok":false
+},
 "SNEX":{
 "lei":"549300JUF07L8VF02M60",
 "method":"gleif_isin",
 "name":"STONEX GROUP INC.",
 "isin":"US8618961085",
+"name_ok":true
+},
+"SNG.DE":{
+"lei":"5299006FS69Q41A8KK44",
+"method":"gleif_isin",
+"name":"Singulus Technologies Aktiengesellschaft",
+"isin":"DE000A1681X5",
 "name_ok":true
 },
 "SNI.OL":{
@@ -47573,7 +48007,7 @@
 },
 "SOUN":{
 "lei":"529900ANMS9U35DSJX94",
-"method":"gleif_name",
+"method":"gleif_isin",
 "name":"SOUNDHOUND AI, INC.",
 "isin":"US8361001071",
 "name_ok":true
@@ -47653,13 +48087,6 @@
 "method":"firds_isin",
 "name":"Sphere Entertainment Co.",
 "isin":"US55826T1025",
-"name_ok":true
-},
-"SPI.L":{
-"lei":"213800IBJPW3SE2RA350",
-"method":"gleif_isin",
-"name":"SPIRE HEALTHCARE GROUP PLC",
-"isin":"GB00BNLPYF73",
 "name_ok":true
 },
 "SPIE.PA":{
@@ -47751,13 +48178,6 @@
 "method":"gleif_isin",
 "name":"SWISSQUOTE GROUP HOLDING SA",
 "isin":"CH1548235246",
-"name_ok":true
-},
-"SQZ.L":{
-"lei":"213800EZZOKA815VC426",
-"method":"gleif_isin",
-"name":"SERICA ENERGY PLC",
-"isin":"GB00B0CY5V57",
 "name_ok":true
 },
 "SR":{
@@ -48052,6 +48472,13 @@
 "method":"gleif_isin",
 "name":"STERIS LIMITED",
 "isin":"IE00BFY8C754",
+"name_ok":true
+},
+"STEADY.HE":{
+"lei":"743700KH96R1TUPDOB09",
+"method":"firds_isin",
+"name":"Steady Energy Oyj",
+"isin":"FI4000609714",
 "name_ok":true
 },
 "STEAV.HE":{
@@ -48446,13 +48873,6 @@
 "isin":"INE424H01027",
 "name_ok":true
 },
-"SUPN":{
-"lei":"549300GRM36VBKISYJ58",
-"method":"gleif_isin",
-"name":"SUPERNUS PHARMACEUTICALS, INC.",
-"isin":"US8684591089",
-"name_ok":true
-},
 "SUPR.L":{
 "lei":"2138007FOINJKAM7L537",
 "method":"gleif_isin",
@@ -48479,6 +48899,13 @@
 "method":"gleif_isin",
 "name":"S & U PLC",
 "isin":"GB0007655037",
+"name_ok":true
+},
+"SUS.ST":{
+"lei":"549300YROAI18G6JL885",
+"method":"gleif_isin",
+"name":"Surgical Science Sweden AB",
+"isin":"SE0014428512",
 "name_ok":true
 },
 "SUZ":{
@@ -48925,9 +49352,9 @@
 "TALA.TO":{
 "lei":"529900TQDM0BH3FAGJ98",
 "method":"firds_isin",
-"name":"FUERTE METALS CORPORATION",
+"name":"TALAMORE MINING CORP.",
 "isin":"CA8740851032",
-"name_ok":false
+"name_ok":true
 },
 "TALO":{
 "lei":"549300OKFHZ84SFJFT95",
@@ -49048,6 +49475,13 @@
 "isin":"GB00BYT18307",
 "name_ok":true
 },
+"TBCH":{
+"lei":"549300SZRV8U8PXSYI20",
+"method":"gleif_isin",
+"name":"Turtle Beach Corporation",
+"isin":"US9004502061",
+"name_ok":true
+},
 "TBLA":{
 "lei":"984500F5945AFAFFCB30",
 "method":"firds_isin",
@@ -49078,9 +49512,9 @@
 },
 "TCBI":{
 "lei":"549300466Q2SXRX0YM48",
-"method":"gleif_isin",
+"method":"gleif_name_rev",
 "name":"TEXAS CAPITAL BANCSHARES, INC.",
-"isin":"US88224Q1076",
+"isin":null,
 "name_ok":true
 },
 "TCBX":{
@@ -49251,13 +49685,6 @@
 "isin":"US0494681010",
 "name_ok":true
 },
-"TECH":{
-"lei":"54930073RLKQ51TILZ35",
-"method":"gleif_isin",
-"name":"Bio-Techne Corporation",
-"isin":"US09073M1045",
-"name_ok":true
-},
 "TECK":{
 "lei":"T8KI5SQ2JRWHL7XY0E11",
 "method":"firds_isin",
@@ -49330,7 +49757,7 @@
 },
 "TEM":{
 "lei":"2549009LA0KWRAGQBX50",
-"method":"firds_isin",
+"method":"gleif_isin",
 "name":"TEMPUS AI, INC.",
 "isin":"US88023B1035",
 "name_ok":true
@@ -49484,9 +49911,9 @@
 },
 "TFIN.MI":{
 "lei":"815600FE9E92D9D6C309",
-"method":"gleif_isin",
+"method":"gleif_name_rev",
 "name":"TREVI - FINANZIARIA INDUSTRIALE S.P.A.",
-"isin":"IT0005709909",
+"isin":null,
 "name_ok":true
 },
 "TFPM":{
@@ -49536,6 +49963,13 @@
 "method":"firds_isin",
 "name":"Trekor Metals Limited",
 "isin":"CA89472Y1079",
+"name_ok":true
+},
+"TGE":{
+"lei":"391200FAICBNPOIFB794",
+"method":"firds_isin",
+"name":"The Generation Essentials Group",
+"isin":"KYG382681271",
 "name_ok":true
 },
 "TGHN.DE":{
@@ -50323,9 +50757,9 @@
 "name_ok":true
 },
 "TREX":{
-"lei":"549300ER482WJT9UUX16",
-"method":"firds_isin",
-"name":"Trex Corp Inc.",
+"lei":"254900DNODJOR9AQZ879",
+"method":"gleif_isin",
+"name":"TREX COMPANY, INC.",
 "isin":"US89531P1057",
 "name_ok":true
 },
@@ -50384,6 +50818,13 @@
 "name":"TRAKCJA SPÓŁKA AKCYJNA",
 "isin":"PLTRKPL00014",
 "name_ok":true
+},
+"TRLN":{
+"lei":"549300GX8Y96GSB6YP89",
+"method":"gleif_isin",
+"name":"STANDARD BIOTOOLS INC.",
+"isin":"US89469J1051",
+"name_ok":false
 },
 "TRLV":{
 "lei":"549300122MBOJDGEZ014",
@@ -50509,6 +50950,13 @@
 "method":"gleif_isin",
 "name":"TRUSTPILOT GROUP PLC",
 "isin":"GB00BNK9TP58",
+"name_ok":true
+},
+"TRT":{
+"lei":"529900OT55IUEEZ0KB85",
+"method":"firds_isin",
+"name":"TRIO-TECH INTERNATIONAL",
+"isin":"US8967122057",
 "name_ok":true
 },
 "TRU":{
@@ -50785,10 +51233,10 @@
 "name_ok":true
 },
 "TVE.TO":{
-"lei":"549300TLKPX8BE14MH06",
+"lei":"894500Q1UHXHCWFTYW95",
 "method":"firds_isin",
-"name":"TAMARACK VALLEY ENERGY LTD.",
-"isin":"CA87505Y4094",
+"name":"Tamarack Valley Energy Ltd.",
+"isin":"CA87505Y8889",
 "name_ok":true
 },
 "TVK.TO":{
@@ -50882,18 +51330,18 @@
 "isin":"US8808901081",
 "name_ok":true
 },
+"TXCP":{
+"lei":"549300466Q2SXRX0YM48",
+"method":"gleif_isin",
+"name":"TEXAS CAPITAL BANCSHARES, INC.",
+"isin":"US88224Q1076",
+"name_ok":true
+},
 "TXG":{
 "lei":"5493003Z6741WNLG7H43",
 "method":"gleif_isin",
 "name":"10X GENOMICS, INC.",
 "isin":"US88025U1097",
-"name_ok":true
-},
-"TXG.TO":{
-"lei":"549300QL07027186GQ85",
-"method":"firds_isin",
-"name":"TOREX GOLD RESOURCES INC.",
-"isin":"CA8910546032",
 "name_ok":true
 },
 "TXGN.SW":{
@@ -50922,6 +51370,20 @@
 "method":"gleif_isin",
 "name":"TXO PARTNERS, L.P.",
 "isin":"US87313P1030",
+"name_ok":true
+},
+"TXR":{
+"lei":"549300QL07027186GQ85",
+"method":"firds_isin",
+"name":"TOREX GOLD RESOURCES INC.",
+"isin":"CA89105F1036",
+"name_ok":true
+},
+"TXR.TO":{
+"lei":"549300QL07027186GQ85",
+"method":"firds_isin",
+"name":"TOREX GOLD RESOURCES INC.",
+"isin":"CA89105F1036",
 "name_ok":true
 },
 "TXRH":{
@@ -51183,6 +51645,13 @@
 "isin":"CH0012255151",
 "name_ok":true
 },
+"UHRN.SW":{
+"lei":"529900NTES2LEON1JZ55",
+"method":"gleif_isin",
+"name":"The Swatch Group AG",
+"isin":"CH0012255144",
+"name_ok":true
+},
 "UHS":{
 "lei":"549300YGMGQDO0NMJD09",
 "method":"gleif_isin",
@@ -51404,7 +51873,7 @@
 "lei":"213800EC6PW5VU4J9U64",
 "method":"firds_isin",
 "name":"UPM-KYMMENE OYJ",
-"isin":"FI0009005987",
+"isin":"FI4000603337",
 "name_ok":true
 },
 "UPS":{
@@ -51512,6 +51981,13 @@
 "isin":"US9120081099",
 "name_ok":true
 },
+"USGO":{
+"lei":"391200A8WKGUPEUHMC68",
+"method":"firds_isin",
+"name":"U.S. GoldMining Inc.",
+"isin":"US90291W1080",
+"name_ok":true
+},
 "USL.AX":{
 "lei":"529900XDJQXMOQ7MT398",
 "method":"firds_isin",
@@ -51568,18 +52044,18 @@
 "isin":"US9139151040",
 "name_ok":true
 },
-"UTZ":{
-"lei":"5299009BHBU2NH5HRN16",
-"method":"firds_isin",
-"name":"UTZ BRANDS, INC.",
-"isin":"US9180901012",
-"name_ok":true
-},
 "UU..L":{
 "lei":"2138002IEYQAOC88ZJ59",
 "method":"gleif_isin",
 "name":"UNITED UTILITIES GROUP PLC",
 "isin":"GB00B39J2M42",
+"name_ok":true
+},
+"UUUU":{
+"lei":"529900P0GCATXMGK8I62",
+"method":"firds_isin",
+"name":"ENERGY FUELS INC.",
+"isin":"CA2926717083",
 "name_ok":true
 },
 "UVE":{
@@ -51673,13 +52149,6 @@
 "isin":"FI0009900682",
 "name_ok":true
 },
-"VAL":{
-"lei":"5299008BQ9IREYWBTS30",
-"method":"firds_isin",
-"name":"Valaris Limited",
-"isin":"BMG9460G1015",
-"name_ok":true
-},
 "VALE":{
 "lei":"254900SMTWBX7RU2SR20",
 "method":"gleif_isin",
@@ -51729,13 +52198,6 @@
 "isin":"CH0014786500",
 "name_ok":true
 },
-"VAU.AX":{
-"lei":"5299008TF8KHQ8CIQG34",
-"method":"firds_isin",
-"name":"VAULT MINERALS LIMITED",
-"isin":"AU0000355588",
-"name_ok":true
-},
 "VBG-B.ST":{
 "lei":"549300O1V2ZWY6W9GZ14",
 "method":"gleif_isin",
@@ -51757,18 +52219,11 @@
 "isin":"INE200M01039",
 "name_ok":true
 },
-"VBNK":{
-"lei":"549300RUBSDFVNCR7415",
-"method":"firds_isin",
-"name":"VersaBank",
-"isin":"CA92512J1066",
-"name_ok":true
-},
 "VBNK.TO":{
 "lei":"549300RUBSDFVNCR7415",
-"method":"firds_isin",
+"method":"gleif_name_rev",
 "name":"VersaBank",
-"isin":"CA92512J1066",
+"isin":null,
 "name_ok":true
 },
 "VBSN.SW":{
@@ -52212,6 +52667,13 @@
 "isin":"FR0004056851",
 "name_ok":true
 },
+"VLCC.OL":{
+"lei":"213800Y6QEMFTNTWKB48",
+"method":"firds_isin",
+"name":"VOLARE SHIPPING PTE. LTD.",
+"isin":"SGXZ33616145",
+"name_ok":true
+},
 "VLE.TO":{
 "lei":"2549003ZBCOPPO06GY48",
 "method":"firds_isin",
@@ -52548,6 +53010,13 @@
 "isin":"US92532F1003",
 "name_ok":true
 },
+"VRXA":{
+"lei":"984500E2BE6A6B529C41",
+"method":"gleif_isin",
+"name":"Veraxa Biotech AG",
+"isin":"CH1476899161",
+"name_ok":true
+},
 "VSAT":{
 "lei":"UFC8NYMNFSYIHNSM2I38",
 "method":"gleif_isin",
@@ -52700,6 +53169,13 @@
 "method":"gleif_isin",
 "name":"VESTAS WIND SYSTEMS A/S",
 "isin":"DK0061539921",
+"name_ok":true
+},
+"VYLR":{
+"lei":"254900EXZR34ZTDSAE28",
+"method":"firds_isin",
+"name":"Vylor Inc.",
+"isin":"US92892R1086",
 "name_ok":true
 },
 "VYX":{
@@ -52947,6 +53423,13 @@
 "isin":"CA94106B1013",
 "name_ok":true
 },
+"WCN.AX":{
+"lei":"529900F2LR18H5JFR813",
+"method":"firds_isin",
+"name":"WHITE CLIFF MINERALS LIMITED",
+"isin":"AU000000WCN6",
+"name_ok":true
+},
 "WCN.TO":{
 "lei":"549300HDLRTPBQU69P29",
 "method":"firds_isin",
@@ -53003,6 +53486,13 @@
 "isin":"CA95083R1001",
 "name_ok":true
 },
+"WDP.PA":{
+"lei":"549300HWDYC5JXC85138",
+"method":"gleif_isin",
+"name":"WAREHOUSES DE PAUW",
+"isin":"BE0974349814",
+"name_ok":true
+},
 "WDS":{
 "lei":"2549005ZC5RXAOO7FH41",
 "method":"gleif_isin",
@@ -53015,13 +53505,6 @@
 "method":"firds_isin",
 "name":"WOODSIDE ENERGY GROUP LTD",
 "isin":"AU0000224040",
-"name_ok":true
-},
-"WEAV":{
-"lei":"5299005I0YAEWF7TV289",
-"method":"firds_isin",
-"name":"WEAVE COMMUNICATIONS, INC.",
-"isin":"US94724R1086",
 "name_ok":true
 },
 "WEB.AX":{
@@ -53154,7 +53637,7 @@
 "lei":"529900LPBDSCQDJKHQ39",
 "method":"firds_isin",
 "name":"WEATHERFORD INTERNATIONAL PUBLIC LIMITED COMPANY",
-"isin":"IE00BLNN3691",
+"isin":"US94708K1034",
 "name_ok":true
 },
 "WGN.AX":{
@@ -53892,6 +54375,13 @@
 "isin":"DE000A421RZ9",
 "name_ok":true
 },
+"XLY.TO":{
+"lei":"549300Y0HPQ6B7DCNG82",
+"method":"firds_isin",
+"name":"Auxly Cannabis Group Inc.",
+"isin":"CA05335P7039",
+"name_ok":true
+},
 "XMAX":{
 "lei":"529900567T0XT4YBUB80",
 "method":"gleif_isin",
@@ -54007,9 +54497,9 @@
 "XRN":{
 "lei":"549300HFRIPQDYU3GU60",
 "method":"gleif_isin",
-"name":"GLOBAL MEDICAL REIT INC.",
+"name":"CHIRON REAL ESTATE INC.",
 "isin":"US37954A3032",
-"name_ok":false
+"name_ok":true
 },
 "XRO.AX":{
 "lei":"254900UG5D8YST164N14",
@@ -54207,6 +54697,13 @@
 "isin":"GB00B1VQ6H25",
 "name_ok":true
 },
+"YOUNI.PA":{
+"lei":"635400S8ULWD83POUJ40",
+"method":"gleif_isin",
+"name":"Younited Financial S.A.",
+"isin":"FR001401C6M2",
+"name_ok":true
+},
 "YPF":{
 "lei":"5493003N7447U18U5U53",
 "method":"gleif_isin",
@@ -54340,6 +54837,13 @@
 "isin":"DE000ZAL1111",
 "name_ok":true
 },
+"ZAL.OL":{
+"lei":"549300XBITM62HH7HW18",
+"method":"gleif_name_rev",
+"name":"ZALARIS ASA",
+"isin":null,
+"name_ok":true
+},
 "ZAP.OL":{
 "lei":"549300Y5EDWTJNTS8P96",
 "method":"gleif_isin",
@@ -54394,6 +54898,13 @@
 "method":"gleif_isin",
 "name":"Zehnder Group AG",
 "isin":"CH0276534614",
+"name_ok":true
+},
+"ZEP.WA":{
+"lei":"259400T6CRXYOG6H8U09",
+"method":"gleif_isin",
+"name":"ZE PAK SPÓŁKA AKCYJNA",
+"isin":"PLZEPAK00012",
 "name_ok":true
 },
 "ZETA":{
