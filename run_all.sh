@@ -45,6 +45,9 @@ bash "$SP/pipeline/sync_cvw.sh" --quiet 2>&1 | tee -a "$LOG" || true
 # Moody's / Fitch / S&P trails from the bond pages: only issuers whose scanner code moved or whose entry is
 # older than 30 days are fetched (a few dozen pages a day), then the feeds are rebuilt from the same raw pull.
 if [[ -z "$OFFLINE" ]]; then
+  # Last trades of the US bonds the build above has no two-sided IBKR quote for (2026-12-24, ~660 of them, seconds)
+  # -> data/raw_us/quotes.json; the --offline rebuild below lays them over the rows. Never fatal, like eu_quotes.py.
+  /usr/bin/perl -e 'alarm shift; exec @ARGV' 180 "$PY" "$DIR/pipeline/us_quotes.py" 2>&1 | tail -n 3 | tee -a "$LOG" || true
   "$PY" "$DIR/pipeline/rating_hist.py" --min-out 1e8 --max-age 30 2>&1 | tee -a "$LOG"
   "$PY" "$DIR/pipeline/build.py" --offline 2>&1 | tail -3 | tee -a "$LOG"
   # the Peers panel's Performance and Fundamentals faces: the cockpit's equity metrics cut to this universe

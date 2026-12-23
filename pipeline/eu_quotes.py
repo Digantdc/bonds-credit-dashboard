@@ -137,21 +137,21 @@ def pull(symbols, ask=_ask):
 
 
 # ----------------------------------------------------------------------------- one answer -> one stored quote
-def finished(v: dict, today: str) -> dict | None:
+def finished(v: dict, today: str, tz=BERLIN) -> dict | None:
     """The last finished session in one answer: the last price when it is from before today, else the previous close (both
     come with TradingView's yields at that price). None when neither is a dated price."""
     lp, t, pc, pt = num(v.get("lp")), v.get("lp_time"), num(v.get("regular_close")), v.get("regular_close_time")
     y = lambda k, at: num((v.get(k) or {}).get(at))                     # noqa: E731
-    if lp and t and day_of(t) < today:
-        gap = days_between(day_of(pt), day_of(t)) if pt else None
+    if lp and t and day_of(t, tz) < today:
+        gap = days_between(day_of(pt, tz), day_of(t, tz)) if pt else None
         q = {"px": lp, "t": int(t), "o": num(v.get("open_price")), "h": num(v.get("high_price")), "l": num(v.get("low_price")),
              "chg": num(v.get("chp")) if gap is not None and 0 < gap <= MAX_CHANGE_DAYS else None}
         at = "lp"
-    elif pc and pt and day_of(pt) < today:
+    elif pc and pt and day_of(pt, tz) < today:
         q, at = {"px": pc, "t": int(pt)}, "prev_close_price"
     else:
         return None
-    q.update(d=day_of(q["t"]), ytm=y("metric_ytm", at), ytw=y("metric_ytw", at), ytc=y("metric_ytc", at), isin=v.get("isin"))
+    q.update(d=day_of(q["t"], tz), ytm=y("metric_ytm", at), ytw=y("metric_ytw", at), ytc=y("metric_ytc", at), isin=v.get("isin"))
     return {k: x for k, x in q.items() if x is not None}
 
 
@@ -220,7 +220,7 @@ def merge_row(r: dict, q: dict, newest: str) -> dict | None:
         return None
     ytm, ytw, ytc = yields(r, q)
     cpn, mat, px, was = num(r.get("current_coupon")), ymd(r.get("maturity_date")), q["px"], num(r.get("close"))
-    if ytw is None and r.get("yield_to_worst") is not None and was and abs(px / was - 1) < BIG_MOVE:
+    if ytw is None and r.get("yield_to_worst") and was and abs(px / was - 1) < BIG_MOVE:      # (a stored 0 is no yield)
         return None
     out = dict(r)
     out.update(close=px, time=q["t"], open=q.get("o"), high=q.get("h"), low=q.get("l"), volume=None, change=q.get("chg"),

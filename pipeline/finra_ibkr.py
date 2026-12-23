@@ -546,7 +546,7 @@ def warn_text(summary: dict, why: str | None = None) -> str:
         parts.append(f"{s['bar']:,} from daily bars")
     rest = s["n"] - s["priced"]
     msg = (f"FINRA via IBKR quotes: {s['priced']:,} of {s['n']:,} priced for {s['session']} ({', '.join(parts)}; "
-           f"{rest:,} keep their last price and date) - TradingView bond screener now Ultimate-only")
+           f"the other {rest:,} show their last trade or an older price) - TradingView bond screener now Ultimate-only")
     return msg + (f" ({why})" if why else "")
 
 

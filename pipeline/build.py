@@ -27,6 +27,7 @@ import tv_bonds as TV       # noqa: E402
 import day_curves           # noqa: E402
 import eu_bonds             # noqa: E402
 import eu_quotes            # noqa: E402
+import us_quotes            # noqa: E402
 
 ET = ZoneInfo("America/New_York")
 NOW = dt.datetime.now(dt.timezone.utc)
@@ -1387,12 +1388,16 @@ def main():
     t0 = time.time()
     raw = fetch(args.offline)
     raw["eu_bonds"], eu = eu_quotes.apply(raw.get("eu_bonds") or [])      # the daily quote feed over the carried rows
+    raw["bonds"], us = us_quotes.apply(raw["bonds"])                      # last trades where IBKR has no two-sided quote
     fx = raw.get("fx") or {"USD": 1.0}
     bonds = parse_bonds(raw["bonds"], "US", fx) + parse_bonds(raw.get("eu_bonds") or [], "EU", fx)
     attach_rating_hist(bonds, load_rating_hist())
-    as_of = epoch_date(max((b["time"] or 0) for b in bonds if b.get("mkt", "US") == "US"))
+    as_of = us["as_of"]                                                   # the IBKR session: single trades never move it
     old_before = day_curves.old_before(as_of)
-    eu["old"] = sum(1 for b in bonds if b["mkt"] == "EU" and (b["px_date"] or "") < old_before)
+    for part, m in ((us, "US"), (eu, "EU")):
+        part["old"] = sum(1 for b in bonds if b["mkt"] == m and (b["px_date"] or "") < old_before)
+    print(f"us prices: {as_of} ({us['session']} of {us['n']} from that session, {us['trades']} at their last trade, newest "
+          f"{us['trade_date']}, {us['kept']} keep an earlier price, {us['old']} older than {old_before}; {us['matured']} matured bonds left out)")
     print(f"european prices: {eu['price_date']} ({eu['repriced']} of {eu['n']} from the quote feed, {eu['kept']} keep an earlier "
           f"price, {eu['old']} older than {old_before}; {eu['matured']} matured bonds left out)")
     spread_check(bonds, gov_curves(raw, as_of))
@@ -1443,7 +1448,7 @@ def main():
     json.dump(home, open(C.WEBDATA / "home.json", "w"), separators=(",", ":"))
     status = {"generated": NOW.isoformat(timespec="seconds"), "as_of": as_of, "bonds": len(bonds),
               "issuers": len(issuers), "actions": len(actions), "history_rows": n_hist,
-              "eu_as_of": eu["price_date"], "eu": eu, "secs": round(time.time() - t0, 1)}
+              "eu_as_of": eu["price_date"], "eu": eu, "us": us, "secs": round(time.time() - t0, 1)}
     flag = degraded_flag()
     if flag:
         status.update(warn=flag["warn"], fallback_raw=flag["fallback_raw"], degraded_since=flag["since"])

@@ -3,6 +3,9 @@
 Resume from here in a few thousand tokens. Owner: Digant. Started 2026-09-22.
 
 ## Status
+- **2026-12-24 US bonds without a two-sided IBKR quote show their last trade**: `pipeline/us_quotes.py` (same quote feed, pulled between
+  the two builds of run_all.sh). Old US prices 495 -> 114 (88 of them had matured and were dropped); 126 lone bids replaced. Rules and
+  measurements: `docs/DATA_NOTES.md` (US prices). OPEN: IBKR's yield of exactly 0 on about 415 floating-rate notes reads as a false spread.
 - **2026-12-23 European prices refresh daily again** (they stood at 2026-11-11): `pipeline/eu_quotes.py` (TradingView quote feed, first
   stage of run_all.sh) and `pipeline/day_curves.py` (each spread against the government curve of its own price date). First pull:
   6,320 of 6,385 bonds at 2026-12-22. "Old price" tags on Bonds, Issuer, Decide; `eu_as_of` in run_status.json, watched by the cockpit

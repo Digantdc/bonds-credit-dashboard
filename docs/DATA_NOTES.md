@@ -65,6 +65,21 @@ re-read into the cached trail, so every Moody's move from 2026-09-23 on becomes 
   bank paper and tender situations).
 - HY/IG medians are medians of *bonds*, not index OAS; they run tighter than ICE BofA index levels.
 
+## US prices (since 2026-12-24)
+Three sources, best first; `px_src` in bonds.json says which one a bond has.
+1. `ibkr_mid`: the middle of IBKR's bid and ask for the session (`pipeline/finra_ibkr.py`, about 95% of the list). Always stays.
+2. `last_trade`: TradingView's quote feed (`pipeline/us_quotes.py`, `data/raw_us/quotes.json`, pulled between the two builds of
+   run_all.sh, about 660 bonds in half a minute). Used when IBKR has no price for the session and the trade is later than the row's own
+   price, or when IBKR has only a bid and the trade is above it and at most 5 days old.
+3. `ibkr_bid`, or an older price: kept when neither applies.
+- Why a lone bid is not enough: on 55 bonds it sat a median 1.2 points below that day's last trade, an earlier trade 0.4 away. Too low a
+  price reads as extra yield. Why it is a floor: Farm Credit 4.125% traded once at 96.6 with a 99.5 bid, a false 9.4% yield.
+- How good one trade is: on 8,966 bonds with both, a median 0.08 points from IBKR's price of that day; about 3% are more than 1% away.
+- `as_of` stays the IBKR session, so a failed IBKR night still shows. `run_status.json` `us` = counts and `trade_date` (newest trade used);
+  the cockpit guardrail flags it once it is more than 3 sessions behind.
+- Trades are read about 4 hours late, so the 09:30 SGT run sees New York trades up to about 16:30. A day counts from 17:00 there.
+- Matured US bonds are dropped, as the European ones are.
+
 ## European bonds (2026-09-23)
 The cockpit's 12 European markets (1,799 names) are joined to the European venue listings (FWB, SWB, LUXSE,
 DUS, MUN, GETTEX, TRADEGATE, HAM, SIX, EURONEXT, LSE, VIE → 101,681 rows, 17,156 distinct corporate ISINs;

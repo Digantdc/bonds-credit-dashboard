@@ -344,6 +344,7 @@
     ["out", "Size", "Amount outstanding (USD) — a rough liquidity guide; traded volume is not in this tape", r => r.out],
     ["lock", "Lock-in", "From the data only — see the note under the table", r => r.lock],
   ];
+  const PX_SRC = { ibkr_mid: "middle of bid and ask", ibkr_bid: "bid only", ibkr_bar: "bid only", last_trade: "last trade" };
   function rowHTML(r) {
     const on = S.open === r.sym;
     const tr = `<tr class="${on ? "on" : ""}" data-sym="${esc(r.sym)}">
@@ -354,7 +355,7 @@
       <td title="${r.gov ? esc(`${CCY_GOV[r.ccy][1]} at ${n(r.years, 2)}y` + (r.gov.day ? ` on ${dLong(r.gov.day)}` : `: ${r.gov.how}; nearest quoted ${r.gov.near} ${r.gov.nearY.toFixed(3)}%`)) : ""}">${r.gov ? pct(r.gov.y) : NA}</td>
       <td class="sp ${fin(r.spr) ? (r.spr < 0 ? "neg" : "") : ""}">${fin(r.spr) ? sbp(r.spr) : NA}</td><td>${fin(r.cush) ? Math.round(r.cush).toLocaleString("en-US") : NA}</td><td class="dim">${fin(r.gs) ? sbp(r.gs) : NA}</td>
       <td>${bigM(r.out)}</td><td class="l"><span class="dz-lock ${r.lock}" title="${esc(LOCK[r.lock][1])}">${LOCK[r.lock][0]}</span></td></tr>`;
-    return on ? tr + `<tr class="dz-read-row"><td colspan="${COLS.length}"><div class="dz-readbox">${read(r)}<p class="dim">Descriptive only — not a recommendation or an order. Price ${n(r.price, 3)} (${esc(r.pxsrc || "")}, ${esc(r.pxdate || "")}) · ${esc(r.venue || "")} · ${esc(r.sym)}</p></div></td></tr>` : tr;
+    return on ? tr + `<tr class="dz-read-row"><td colspan="${COLS.length}"><div class="dz-readbox">${read(r)}<p class="dim">Descriptive only — not a recommendation or an order. Price ${n(r.price, 3)} (${esc(PX_SRC[r.pxsrc] || (r.venue === "FINRA" ? "last trade" : "exchange price"))}, ${dLong(r.pxdate)}) · ${esc(r.venue || "")} · ${esc(r.sym)}</p></div></td></tr>` : tr;
   }
   function table(rows) {
     const col = COLS.find(c => c[0] === S.sort) || COLS[5];

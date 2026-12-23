@@ -32,14 +32,14 @@
     <div class="hspacer"></div>
     <span class="badge" id="asofBadge">loading…</span>
     <span class="badge" id="builtBadge"></span>
-    <span class="badge" title="FINRA/TRACE prints via the TradingView bond screener, ~4 hours delayed; European exchange listings carry the last finished session's price">4h-delayed prints</span>
+    <span class="badge" title="US bonds: the middle of the bid and ask in the New York morning, or the last trade where there is no two-sided quote. European listings: the last finished session's price.">daily prices</span>
     <button class="themebtn" id="themeBtn" title="Theme: auto / light / dark"><span id="themeIcon">◐</span><span id="themeLabel">auto</span></button>
   </div>
   <nav id="nav"></nav>
 </header>
 <main id="main"><div class="loading">Loading…</div></main>
 <footer id="foot">
-  TradingView bond screener (FINRA/TRACE prints, 4h-delayed · European exchange quotes, last finished session) · TVC government benchmark yields by currency · issuer equity from the TradingView stock screener ·
+  US bond prices: middle of the bid and ask, or the last trade · European listings: last finished session · bond list from the TradingView bond screener · TVC government benchmark yields by currency · issuer equity from the TradingView stock screener ·
   local dashboard, no external libraries · Moody's and Fitch histories read from each issuer's bond page.
 </footer>
 <!-- secondary chart views (Curves · Heat map · 3D): chart_views.js + surface3d.js are copies of the Cockpit's (sp500-dashboard/pipeline/sync_cvw.sh) -->
@@ -49,13 +49,13 @@
 <!-- Decide tab (government vs corporate × tenor, spread vs same-maturity government yield, plain-English read): decision.js, hooked by renderDecide in app.js -->
 <!-- Rate path (BUILD-DEC2): fedpath.js draws data/fed_path.json (pipeline/fed_path.py) on Decide and on /macro/fed-path/ -->
 <script src="fedpath.js?v=1"></script>
-<script src="decision.js?v=5"></script>
+<script src="decision.js?v=6"></script>
 <link rel="stylesheet" href="sovereign.css?v=2">
 <script type="module" src="sovereign.js?v=7"></script>
 <!-- Invest tab (country by country: government vs company bonds, durations, payoff history, entry tests): invest.js + pipeline/invest/; public since 2026-12-23 (PUBLIC_ON in invest.js) -->
 <link rel="stylesheet" href="invest.css?v=4">
 <script type="module" src="invest.js?v=12"></script>
-<script type="module" src="app.js?v=29"></script>
+<script type="module" src="app.js?v=30"></script>
 <!-- Credit stress watch (Oracle + CoreWeave notes) on Home; hook-in, localhost-only until PUBLIC_ON. Delete to undo. -->
 <script src="stress_watch.js?v=3"></script>
 <!-- hover briefs as cards (shared with the Cockpit: sp500-dashboard/web/tip_cards.js is the source) -->

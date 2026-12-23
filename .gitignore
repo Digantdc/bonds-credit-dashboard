@@ -48,5 +48,6 @@ data/invest/*
 !data/invest/funds.json
 web/data/invest/
 
-# European quote store (pipeline/eu_quotes.py): TradingView prices, refreshed daily
+# Quote stores (pipeline/eu_quotes.py, us_quotes.py): TradingView prices, refreshed daily
 data/raw_eu/
+data/raw_us/
