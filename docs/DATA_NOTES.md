@@ -75,12 +75,31 @@ generic, partial matches must agree on country, all-generic names (Deutsche Bank
 prefix. Bond pages of European listings point at other bond venues, not the stock, so no page map is possible.
 Result on 2026-09-22: 4,280 bonds of 625 issuers → 465 cockpit companies (EUR 2,899, CHF 613, GBP 322, USD 200,
 SEK 99, NOK, AUD, CAD); 38 join existing FINRA families through the shared stock, 427 new families keyed by
-the cockpit symbol (SIE.DE, TTE.PA, ABBN.SW). Prices are exchange quotes (15-min delayed, volume ≈ 0) so the
+the cockpit symbol (SIE.DE, TTE.PA, ABBN.SW). Prices are the exchange's last finished session (no volume), so the
 1-day family move is outstanding-weighted; spreads are checked against each currency's government curve
 (Bund, Gilt, Swiss, Swedish, Norwegian, Danish, Australian, Canadian); the market-implied rating uses a
 separate European calibration table; outstanding is converted to USD at the day's FX for the $ columns.
 Covered bonds (Pfandbrief, Boligkreditt, Cédulas …) and any paper rated 3+ notches above the family's typical
 unsecured rating are treated as secured: excluded from the official rating and the implied spread.
+
+**Daily prices (since 2026-12-23).** The screener answers anonymous callers with about 10 rows per request, so it cannot refresh
+this list; prices stood at 2026-11-11 for six weeks. `pipeline/eu_quotes.py` (first stage of run_all.sh, about a minute) asks
+TradingView's quote feed for every bond and stores the answers in `data/raw_eu/quotes.json` (git-ignored). `build.py` lays them
+over the carried rows on every build, online or `--offline`; the raw files stay as pulled.
+- Only a finished session counts: a price stamped today (Berlin time) can still move, so the close before it and its yields are used.
+- A row only moves forward: never to an older quote, to another ISIN, or to a quote without a yield where there was one (unless the
+  price moved 20% or more, which is shown).
+- `px_date` = day of the price. `gy` = government yield of the bond's currency at its maturity on that day (`pipeline/day_curves.py`:
+  the live curve for prices of its own day, else the dated closes in the cockpit's `macro_history.parquet`, at most 7 days earlier).
+  `gs` = `ytw` - `gy`; European rows never use the feed's own g-spread.
+- Old price = `px_date` before `meta.old_before` (as_of minus 5 days). Tagged on Bonds, Issuer, Decide and Invest; `n_old` in
+  issuers.json counts the old ones behind an issuer's spread and implied rating.
+- `run_status.json`: `eu_as_of` = the date at least half the bonds reach, `eu` = counts. The cockpit guardrail (`bin/cockpit catchup`)
+  flags it once it is more than 3 sessions behind.
+- Traps: the feed's plain `yield_to_maturity` lags the price, `metric_ytm` / `metric_ytw` do not. LUXSE "volume" counts one or two
+  fixings and SIX / EURONEXT report in their own currency, so volume is not used.
+- Not refreshed: the list itself (bonds issued after 2026-11-11 are missing; matured ones are dropped), terms and ratings. The 1W / 1M
+  family changes mix November prices until about 2027-01-23 (no page shows them).
 
 ## Cockpit join rules and the override file (2026-09-23, docs/COVERAGE_GAP.md fixes 2 and 3)
 A family gets its cockpit symbol `ck` (issuers.json; by_symbol.json is one row per `ck`) in this order, later steps

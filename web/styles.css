@@ -134,6 +134,7 @@ td{padding:4px 8px;border-bottom:1px solid var(--rowline);text-align:right;font-
 td.l{font-family:var(--sans);font-size:12.5px}
 td .nm{display:inline-block;max-width:30ch;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
 td .nm.w{max-width:44ch}
+@media(max-width:700px){td:has(.fl.old) .nm.w{max-width:25ch}}      /* phones: the old-price tag stays on screen beside the name */
 tbody tr:hover{background:var(--hover)}
 tbody tr[data-t]{cursor:pointer}
 /* Peers comp table: the issuer under review is tinted so it stays findable under any sort; the median row is
@@ -254,7 +255,7 @@ tr.dist td:first-child{box-shadow:inset 3px 0 0 color-mix(in srgb,var(--red) 70%
 .fl.df{background:color-mix(in srgb,var(--deepred) 18%,transparent);color:var(--deepred)}
 .fl.sec{background:color-mix(in srgb,var(--violet) 14%,transparent);color:var(--violet)}
 .fl.dis{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
-.fl.split{background:color-mix(in srgb,var(--amber) 16%,transparent);color:var(--amber)}
+.fl.split,.fl.old{background:color-mix(in srgb,var(--amber) 16%,transparent);color:var(--amber)}
 
 /* ---------- issuer page ---------- */
 .ihead{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}

@@ -20,6 +20,13 @@ if [[ -r "$SP/pipeline/run_guard.sh" ]]; then
   keep_awake_while_running
 fi
 echo "=== $(date '+%F %T') build start" | tee -a "$LOG"
+# European prices (2026-12-23): the bond screener stopped serving the European listings on 2026-11-11, TradingView's quote feed
+# still does -> data/raw_eu/quotes.json, which build.py lays over the carried rows (about a minute, ~20 websocket sessions,
+# free). Before the build, so prices and curves are from the same session. Never fatal: a failed pull keeps the stored
+# prices, and the Cockpit's catchup.py flags the European date once it is more than 3 sessions old.
+if [[ -z "$OFFLINE" ]]; then
+  /usr/bin/perl -e 'alarm shift; exec @ARGV' 300 "$PY" "$DIR/pipeline/eu_quotes.py" 2>&1 | tail -n 3 | tee -a "$LOG" || true
+fi
 if "$PY" "$DIR/pipeline/build.py" $OFFLINE 2>&1 | tee -a "$LOG"; then
   echo "build OK" | tee -a "$LOG"
 else

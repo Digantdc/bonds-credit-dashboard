@@ -36,8 +36,8 @@ agencies' own pages refuse automated reads. Public debt: IMF, already in the Sov
 - **Hedged yield** = local yield - local 1-year + your 1-year. **Cushion** = rise in yield that takes the 12-month return to zero.
 - **Kept** = index return minus government bonds of the same duration over the same months. Average spread minus kept = what defaults,
   rating cuts and price moves took.
-- **Spreads use the bond's own price date.** European-listed prices stopped on 2026-11-11; each is compared with that day's curve and
-  tagged "old price".
+- **Spreads use the bond's own price date.** A price more than 5 days old is compared with that day's curve and tagged "old price".
+  European listings are priced daily by `pipeline/eu_quotes.py` since 2026-12-23 (they had stopped on 2026-11-11).
 - **vs peers** = spread minus the median of bonds in the same currency, rating notch and maturity range (10+ bonds, 5+ issuers).
 
 ## Entry tests

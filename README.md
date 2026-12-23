@@ -9,6 +9,7 @@ g-spreads, three-agency ratings, S&P rating actions, distressed debt and a marke
 - Refresh: `./run_all.sh` (scanner pull + build ≈ 15 s, then the websocket history seed in the foreground, ≈ 10 min);
   launchd `com.digant.bondsdashboard.daily` runs it Tue–Sat 09:30 SGT (previous US session, 4h-delayed prints).
 - Rebuild without fetching: `python3 pipeline/build.py --offline`
+- Refresh European prices only: `python3 pipeline/eu_quotes.py` (≈ 1 min), then the offline rebuild; `--status` shows what is stored
 - Refresh rating trails (S&P/Moody's/Fitch from the bond pages): `python3 pipeline/rating_hist.py` (runs inside run_all.sh)
 - Map more issuer families to stocks: `python3 pipeline/stock_map.py --min-out 2e8`
 - Seed/refresh history for specific names: `python3 pipeline/history.py --tickers ORCL,INTC --top 0 --no-boards`

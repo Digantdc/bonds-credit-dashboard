@@ -24,7 +24,9 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import config as C          # noqa: E402
 import tv_bonds as TV       # noqa: E402
+import day_curves           # noqa: E402
 import eu_bonds             # noqa: E402
+import eu_quotes            # noqa: E402
 
 ET = ZoneInfo("America/New_York")
 NOW = dt.datetime.now(dt.timezone.utc)
@@ -541,7 +543,7 @@ def cashflows(coupon, years, m):
     return [(f + k, coupon / m + (100.0 if k == n - 1 else 0.0)) for k in range(n)]
 
 
-def risk_metrics(bonds, rfs):
+def risk_metrics(bonds):
     """Per bond, from close / current_coupon / yield_to_maturity / years_to_maturity (docs/DATA_NOTES.md §Duration):
     mac   Macaulay duration, years: TradingView's, or the cash-flow rebuild when TradingView has none (dur_src "calc")
     dur   modified duration, filled the same way as Macaulay / (1 + y) — TradingView's convention (annual compounding)
@@ -551,8 +553,8 @@ def risk_metrics(bonds, rfs):
     dv01  price points per 1 bp = dur × (close + acc) / 10,000
     dts   duration × spread = dur × g-spread (bp), the credit-spread risk measure, on the checked spread
     px_rates / px_credit  rates-vs-credit split of the clean price: P_rf = the schedule discounted at the bond's own
-          currency government yield at its maturity, minus accrued; px_rates = P_rf − 100, px_credit = close − P_rf,
-          so close = 100 + px_rates + px_credit. Null where yield, maturity or the curve is missing."""
+          currency government yield at its maturity (gy, spread_check), minus accrued; px_rates = P_rf − 100,
+          px_credit = close − P_rf, so close = 100 + px_rates + px_credit. Null where yield, maturity or gy is missing."""
     n = collections.Counter()
     for b in bonds:
         for k in ("cvx", "acc", "dv01", "dts", "px_rates", "px_credit"):
@@ -580,8 +582,7 @@ def risk_metrics(bonds, rfs):
                 b["cvx"] = w2 / (pv * v * v * m * m)
                 b["acc"] = min(max(pv - px, 0.0), c / m)
                 n["cvx"] += 1
-                rf = rfs.get(b.get("ccy") or "USD")
-                r = rf(min(T, 30)) if rf else None
+                r = b.get("gy")
                 if r is not None:
                     vr = 1 + r / 100 / m
                     p_rf = sum(cf / vr ** t for t, cf in cfs) - b["acc"]
@@ -598,34 +599,39 @@ def risk_metrics(bonds, rfs):
           f"dts {n['dts']} · price split {n['split']} of {len(bonds)}")
 
 
-def spread_check(bonds, treasury, curves=None):
-    """TradingView's g_spread is wrong on short callable paper (Nordea 2027: 180 bp on a 4.77% YTW) and on
-    bonds priced to a tender (Electronic Arts: -150 bp). Cross-check against YTW minus the on-the-run curve of
-    the bond's currency (Treasuries, Bunds, Gilts, Swiss, Swedish ...); when they disagree by > 75 bp trust the
-    curve arithmetic. Also fills spreads TradingView leaves null."""
-    rfs = {"USD": make_rf(treasury)}
-    for ccy in CURVE_CCY:
-        if ccy != "USD":
-            rfs[ccy] = make_rf(treasury, curves, ccy)
+def gov_curves(raw, as_of):
+    """The government curves of this build (day_curves.DayCurves): the one pulled with the raw, for bonds priced on the day
+    it stands for, and the dated store for every other day."""
+    treasury, curves = raw["treasury"], raw.get("curves") or {}
+    live = {ccy: make_rf(treasury, curves, ccy) for ccy in CURVE_CCY}
+    return day_curves.DayCurves(live, day_curves.live_days(raw.get("pulled") or NOW.isoformat(), as_of), day_curves.dated_store(CURVE_CCY), CURVE_CCY)
+
+
+def spread_check(bonds, dc):
+    """gy = the yield of the bond's own currency government curve (Treasuries, Bunds, Gilts, Swiss, Swedish ...) at its
+    maturity ON ITS PRICE DATE; the spread worked out from it is ytw - gy. TradingView's g_spread is wrong on short callable
+    paper (Nordea 2027: 180 bp on a 4.77% YTW) and on bonds priced to a tender (Electronic Arts: -150 bp), so when the two
+    disagree by > 75 bp the curve arithmetic is used, as it is where TradingView has none. European bonds always use it:
+    their quote feed (eu_quotes.py) carries no spread, and one method keeps old and new prices comparable."""
     n_own = 0
     for b in bonds:
-        own = None
-        rf = rfs.get(b.get("ccy") or "USD")
-        if rf and b["ytw"] is not None and b["years"]:
-            r = rf(min(b["years"], 30))
-            own = (b["ytw"] - r) * 100 if r is not None else None
+        b["gy"] = dc.at(b.get("ccy") or "USD", b["px_date"], b["years"])
+        own = (b["ytw"] - b["gy"]) * 100 if b["gy"] is not None and b["ytw"] is not None and b["years"] else None
         b["gs_tv"] = b["gs"]
-        if own is not None and (b["gs"] is None or abs(b["gs"] - own) > 75):
+        if own is not None and (b["gs"] is None or b.get("mkt") == "EU" or abs(b["gs"] - own) > 75):
             b["gs"], b["gs_src"] = round(own, 1), "own"
             n_own += 1
         else:
             b["gs_src"] = "tv" if b["gs"] is not None else None
-        b["distressed"] = bool(b["kind"] == "corporate" and ((b["gs"] is not None and b["gs"] >= C.DISTRESS_SPREAD_BP)
-                                                             or (b["ytw"] is not None and b["ytw"] >= C.DISTRESS_YTW)))
+        wide = (b["gs"] is not None and b["gs"] >= C.DISTRESS_SPREAD_BP) or (b["ytw"] is not None and b["ytw"] >= C.DISTRESS_YTW)
+        years, px = C.DISTRESS_NEAR_PAR
+        repaid_soon = b["years"] is not None and b["years"] < years and (b["price"] or 0) >= px
+        b["distressed"] = bool(b["kind"] == "corporate" and wide and not repaid_soon)
         b["gs_ok"] = bool(b["kind"] == "corporate" and not b["secured"] and b["gs"] is not None and -20 <= b["gs"] <= 5000
                           and b["years"] is not None and 1 <= b["years"] <= 30 and (b["price"] or 0) >= 10)
-    print(f"spread_check: {n_own} of {len(bonds)} bonds use the curve-arithmetic spread")
-    risk_metrics(bonds, rfs)
+    print(f"spread_check: {n_own} of {len(bonds)} bonds use the curve-arithmetic spread; curve of the price date: "
+          f"{dc.used['live']} live, {dc.used['dated']} dated, {dc.used['near']} nearest day, {dc.used['none']} none")
+    risk_metrics(bonds)
 
 
 def stock_row(s):
@@ -763,7 +769,7 @@ def add_eu_families(fams, eu_bonds_, eu_stocks):
 
 def build_issuers(bonds, stocks, quotes, maps, table, as_of, eu_stocks=None):
     issuers, actions, seen = [], [], set()
-    today = NOW.date()
+    today, old_before = NOW.date(), day_curves.old_before(as_of)
     fams = split_families([b for b in bonds if b.get("mkt", "US") == "US"], stocks, quotes, maps)
     fams = add_eu_families(fams, [b for b in bonds if b.get("mkt") == "EU"], eu_stocks or {})
     for key, bs, st_raw, forced_name in fams:
@@ -853,6 +859,7 @@ def build_issuers(bonds, stocks, quotes, maps, table, as_of, eu_stocks=None):
                    if ytw_w is not None else None)
         row = {
             "t": key, "name": name, "kind": kind, "n": len(bs), "n_corp": len(corp), "n_gs": len(spreads),
+            "n_old": sum(1 for b in spreads if (b["px_date"] or "") < old_before),      # of the n_gs behind gs_w and implied
             "subs": [{"name": n_, "out": o} for n_, o in subs[:8]], "n_subs": len(subs),
             "out": out_total,
             "px_w": wavg((b["price"], b["out"]) for b in priced),
@@ -1269,7 +1276,7 @@ def build_home(issuers, bonds, actions, tre, etfs, table, as_of):
          "why": "One row per issuer, agency and move. S&P from the scanner's per-bond rating trail; Moody's and Fitch from each issuer's bond page (largest unsecured bond), refreshed when the scanner's current code moves.",
          "rows": rows(downgrades, 60)},
         {"id": "distressed", "title": "Distressed debt",
-         "why": f"Issuers with at least one bond ≥{C.DISTRESS_SPREAD_BP} bp over Treasuries or ≥{C.DISTRESS_YTW:.0f}% yield-to-worst, ranked by distressed face value. Low price alone is not distress (a 2.5% 2050 at 55 is a rates artefact).",
+         "why": f"Issuers with at least one bond ≥{C.DISTRESS_SPREAD_BP} bp over Treasuries or ≥{C.DISTRESS_YTW:.0f}% yield-to-worst (not bonds due within three months at {C.DISTRESS_NEAR_PAR[1]:.0f} or more), ranked by distressed face value. Low price alone is not distress (a 2.5% 2050 at 55 is a rates artefact).",
          "rows": [base(i) for i in rows(distressed, 40)]},
         {"id": "fallen", "title": "Fallen-angel watch (BBB-/Baa3 by the harshest agency)",
          "why": "One notch from junk at any agency, ≥$1B debt, widest spread first. A cut here forces index-driven selling.",
@@ -1379,11 +1386,16 @@ def main():
     args = ap.parse_args()
     t0 = time.time()
     raw = fetch(args.offline)
+    raw["eu_bonds"], eu = eu_quotes.apply(raw.get("eu_bonds") or [])      # the daily quote feed over the carried rows
     fx = raw.get("fx") or {"USD": 1.0}
     bonds = parse_bonds(raw["bonds"], "US", fx) + parse_bonds(raw.get("eu_bonds") or [], "EU", fx)
     attach_rating_hist(bonds, load_rating_hist())
-    spread_check(bonds, raw["treasury"], raw.get("curves") or {})
     as_of = epoch_date(max((b["time"] or 0) for b in bonds if b.get("mkt", "US") == "US"))
+    old_before = day_curves.old_before(as_of)
+    eu["old"] = sum(1 for b in bonds if b["mkt"] == "EU" and (b["px_date"] or "") < old_before)
+    print(f"european prices: {eu['price_date']} ({eu['repriced']} of {eu['n']} from the quote feed, {eu['kept']} keep an earlier "
+          f"price, {eu['old']} older than {old_before}; {eu['matured']} matured bonds left out)")
+    spread_check(bonds, gov_curves(raw, as_of))
     table = {"US": calibrate(bonds, "US"), "EU": calibrate(bonds, "EU")}
     maps = load_maps()
     quotes = quote_mapped(maps)
@@ -1405,11 +1417,13 @@ def main():
              "years", "ytm", "ytw", "cy", "gs", "zs", "dur", "mac", "dur_src", "cvx", "acc", "dv01", "dts", "px_rates", "px_credit",
              "out", "isin", "cusip", "sector", "industry", "country",
              "snp", "moodys", "fitch", "official", "worst", "implied", "distressed", "secured", "gs_tv", "gs_src", "ath", "atl",
-             "px_src", "px_date"]
+             "px_src", "px_date", "gy"]
     dp = {"mac": 2, "cvx": 1, "acc": 2, "dv01": 3, "dts": 0, "px_rates": 2, "px_credit": 2}      # file-size discipline
     rnd = lambda v, c=None: (round(v, dp.get(c, 3)) if dp.get(c, 3) else int(round(v))) if isinstance(v, float) else v
-    json.dump({"meta": meta("bonds", as_of, ["Columnar: cols + rows. Rating codes: 750=AAA … 660=BBB- … 500=NR (10 per notch).",
-                                             "mac/cvx/acc/dv01/dts/px_rates/px_credit: docs/DATA_NOTES.md §Duration; dur_src calc = duration rebuilt from the cash flows."]),
+    json.dump({"meta": {**meta("bonds", as_of, ["Columnar: cols + rows. Rating codes: 750=AAA … 660=BBB- … 500=NR (10 per notch).",
+                                                "mac/cvx/acc/dv01/dts/px_rates/px_credit: docs/DATA_NOTES.md §Duration; dur_src calc = duration rebuilt from the cash flows.",
+                                                "gy = government yield at the bond's maturity on its px_date; gs = ytw - gy unless gs_src is tv. A px_date before old_before is an old price."]),
+                        "old_before": old_before, "eu_as_of": eu["price_date"]},
                "cols": bcols, "rows": [[rnd(b.get(c), c) for c in bcols] for b in bonds],
                "rating_sp": {str(k): v for k, v in C.RATING_SP.items()},
                "rating_moodys": {str(k): v for k, v in C.RATING_MOODYS.items()}},
@@ -1429,7 +1443,7 @@ def main():
     json.dump(home, open(C.WEBDATA / "home.json", "w"), separators=(",", ":"))
     status = {"generated": NOW.isoformat(timespec="seconds"), "as_of": as_of, "bonds": len(bonds),
               "issuers": len(issuers), "actions": len(actions), "history_rows": n_hist,
-              "secs": round(time.time() - t0, 1)}
+              "eu_as_of": eu["price_date"], "eu": eu, "secs": round(time.time() - t0, 1)}
     flag = degraded_flag()
     if flag:
         status.update(warn=flag["warn"], fallback_raw=flag["fallback_raw"], degraded_since=flag["since"])

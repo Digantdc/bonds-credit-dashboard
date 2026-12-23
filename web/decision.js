@@ -2,7 +2,8 @@
    rate-path card (web/fedpath.js + data/fed_path.json) and the rating × maturity cushion grid).
    Government vs corporate × short (<3y) / intermediate (3–10y) / long (>10y); for each bond its country, years left, coupon,
    YTM / YTW, Macaulay + modified duration, convexity, DV01, the data's g-spread, and the yield of the SAME-CURRENCY
-   government curve at the bond's own maturity (linear between TVC tenors) with the spread in bp. A plain-English read per
+   government curve at the bond's own maturity ON THE DAY OF ITS PRICE (bonds.json gy, pipeline/day_curves.py; linear between
+   TVC tenors) with the spread in bp. An old price is tagged and never compared with today's curve. A plain-English read per
    bond and per bucket. Lock-in stated from the data only (no call/put schedule is in bonds.json).
    Descriptive only — no orders, no recommendations.
    ONE global: window.BondDecision = { mount(main, route, {ensureBonds, curve, spLabel}) } → true when mounted.
@@ -59,6 +60,16 @@
     return { y, how, near: near[2], nearSym: near[3], nearY: near[1] };
   }
 
+  /* the government yield a bond is held against: gy from the file (its price date's curve). A price from the tape's own day also
+     gets the live curve's wording; an older one names its day. gy null = no curve for that day, so no spread. A file without the
+     column (gy undefined) falls back to the live curve. */
+  function govOn(ccy, yrs, pday, gy, meta) {
+    const live = govAt(ccy, yrs);
+    if (gy === undefined || !live) return live;
+    if (!fin(gy)) return null;
+    return !pday || pday === (meta && meta.as_of) ? { ...live, y: gy } : { y: gy, day: pday };
+  }
+
   /* ── one decision row per bond (built once per bonds.json load) ── */
   const PERP_Y = 50;
   let ROWS = null, STATS = null;
@@ -73,7 +84,8 @@
       const perp = (fin(years) && years > PERP_Y) || /\bperp/i.test(desc);
       const tenor = !fin(years) ? null : perp || years > 10 ? "long" : years >= 3 ? "mid" : "short";
       const yld = fin(ytw) ? ytw : fin(ytm) ? ytm : null;
-      const gov = fin(years) && !perp ? govAt(ccy, Math.min(years, 30)) : null;
+      const pday = String(g(r, "px_date") || "").slice(0, 10);
+      const gov = fin(years) && !perp ? govOn(ccy, Math.min(years, 30), pday, C.gy != null ? g(r, "gy") : undefined, B.meta) : null;
       const spr = fin(yld) && gov ? (yld - gov.y) * 100 : null;
       const callable = /callable|\bclbl\b|redeemable|\bred (perp|pfd|non)/i.test(desc) || (fin(ytw) && fin(ytm) && ytw < ytm - 0.05);
       const lock = perp ? "perp" : callable ? "call" : "none";
@@ -90,11 +102,12 @@
         cvx: g(r, "cvx"), dv01: g(r, "dv01"), gs: fin(yld) ? g(r, "gs") : null, gsrc: g(r, "gs_src"), gov, spr, lock,
         frn: /\bFRN\b|float|fltg/i.test(desc), conv: /\bconv/i.test(desc), out: g(r, "out"), rating: off,
         rl: off && spLabel ? spLabel(off) : "", ig: fin(off) && off >= 660 && off < 760, distressed: !!g(r, "distressed"),
-        secured: !!g(r, "secured"), venue: g(r, "venue"), pxsrc: g(r, "px_src"), pxdate: g(r, "px_date"),
+        secured: !!g(r, "secured"), venue: g(r, "venue"), pxsrc: g(r, "px_src"), pxdate: pday,
+        old: !!pday && !!(B.meta && B.meta.old_before) && pday < B.meta.old_before,
         cush, chg: g(r, "chg"), band: bandOf(off), cten: !fin(years) || perp ? null : years < 3 ? "c3" : years < 7 ? "c7" : years < 12 ? "c12" : "c99",
       };
     });
-    STATS = { total: ROWS.length, noYears, noYield, noDur, noCurve, asOf: B.meta && B.meta.as_of };
+    STATS = { total: ROWS.length, noYears, noYield, noDur, noCurve, old: ROWS.filter(r => r.old).length, asOf: B.meta && B.meta.as_of, euAsOf: B.meta && B.meta.eu_as_of };
   }
 
   /* ── state ── */
@@ -148,13 +161,15 @@
     } else out.push(`<b>Price sensitivity.</b> Duration is not in the data for this bond${r.frn ? " (floating-rate notes reset their coupon, so rate duration is near zero)" : ""}; not estimated here.`);
     if (r.gov && fin(r.spr)) {
       const G = CCY_GOV[r.ccy][1];
-      out.push(`<b>Versus government.</b> The ${G} curve at ${n(r.years, 1)} years yields ${pct(r.gov.y)} (${esc(r.gov.how)}; nearest quoted ${esc(r.gov.near)} ${pct(r.gov.nearY)}). ` +
+      out.push(`<b>Versus government.</b> ` + (r.gov.day ? `On ${dLong(r.gov.day)}, the day of this price, the ${G} curve at ${n(r.years, 1)} years yielded ${pct(r.gov.y)}. ` :
+        `The ${G} curve at ${n(r.years, 1)} years yields ${pct(r.gov.y)} (${esc(r.gov.how)}; nearest quoted ${esc(r.gov.near)} ${pct(r.gov.nearY)}). `) +
         (r.kind === "corp" ? `The extra <b>${sbp(r.spr)} bp</b> is the credit spread: what lenders charge for ${esc(r.issuer)}'s default risk and for the bond being less liquid than a ${G} bond.` :
           `${sbp(r.spr)} bp over the ${G} curve: the agency / sovereign premium (credit, liquidity, ${r.ccy === "USD" ? "and for US agencies, any call feature" : "and currency of issue"}).`) +
         (r.spr < 0 ? " A negative spread means it yields less than the government curve at the same maturity — usually a call, a tender, or a stale print." : "") +
         (fin(r.gs) && Math.abs(r.gs - r.spr) > 3 ? ` <span class="dim">(The data's g-spread is ${sbp(r.gs)} bp${r.gsrc === "tv" ? ", TradingView's own figure" : ""}.)</span>` : ""));
     } else if (r.perp) out.push(`<b>Versus government.</b> No maturity, so no matching government tenor.`);
     else if (!CURVES[r.ccy]) out.push(`<b>Versus government.</b> No ${esc(r.ccy)} government curve in the data, so no matched spread.`);
+    if (r.old) out.push(`<b>Old price.</b> The last price in the data is from ${dLong(r.pxdate)}. The yield and spread are that day's; ask for a live quote before relying on them.`);
     if (fin(r.years) && r.years < 0.25) out.push(`<b>Caution.</b> Under 3 months to maturity: a few cents of price move swing the annualised yield by whole points, so treat this yield and spread as noisy.`);
     out.push(`<b>Lock-in.</b> ${lockText(r)}`);
     return out.map(s => `<p>${s}</p>`).join("");
@@ -209,7 +224,7 @@
     const line = cpts.map(q => `${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`).join(" "), last = cpts[cpts.length - 1];
     const ext = xMax > last[0] + 0.5 ? `<line x1="${X(last[0]).toFixed(1)}" x2="${X(xMax).toFixed(1)}" y1="${Y(last[1]).toFixed(1)}" y2="${Y(last[1]).toFixed(1)}" class="gl ex"/><text x="${X(xMax).toFixed(1)}" y="${(Y(last[1]) + 14).toFixed(1)}" text-anchor="end">${esc(last[2])} held flat beyond ${last[0]}y</text>` : "";
     const sticks = pts.filter(r => r.gov).map(r => `<line x1="${X(r.years).toFixed(1)}" x2="${X(r.years).toFixed(1)}" y1="${Y(r.gov.y).toFixed(1)}" y2="${Y(r.yld).toFixed(1)}" class="st"/>`).join("");
-    const dots = pts.map(r => `<circle cx="${X(r.years).toFixed(1)}" cy="${Y(r.yld).toFixed(1)}" r="5" class="dt${S.open === r.sym ? " on" : ""}" data-sym="${esc(r.sym)}"><title>${esc(r.desc)}\n${n(r.years, 2)}y · yield ${n(r.yld, 2)}%${r.gov ? ` · ${CCY_GOV[r.ccy][1]} ${n(r.gov.y, 2)}% · spread ${sbp(r.spr)} bp` : ""}${fin(r.dur) ? ` · mod dur ${n(r.dur, 2)}` : ""}</title></circle>`).join("");
+    const dots = pts.map(r => `<circle cx="${X(r.years).toFixed(1)}" cy="${Y(r.yld).toFixed(1)}" r="5" class="dt${S.open === r.sym ? " on" : ""}" data-sym="${esc(r.sym)}"><title>${esc(r.desc)}\n${n(r.years, 2)}y · yield ${n(r.yld, 2)}%${r.gov ? ` · ${CCY_GOV[r.ccy][1]} ${n(r.gov.y, 2)}% · spread ${sbp(r.spr)} bp` : ""}${fin(r.dur) ? ` · mod dur ${n(r.dur, 2)}` : ""}${r.old ? ` · price from ${dLong(r.pxdate)}` : ""}</title></circle>`).join("");
     const gdots = cpts.map(q => `<circle cx="${X(q[0]).toFixed(1)}" cy="${Y(q[1]).toFixed(1)}" r="3" class="gd"><title>${esc(q[3])} ${n(q[1], 2)}%</title></circle>`).join("");
     const lab = S.q ? esc(S.q) : "these bonds";
     return `<div class="dz-chart"><div class="dz-leg"><span><i class="k-dot"></i>${lab} — ${esc(ccy)} bonds (yield-to-worst)</span><span><i class="k-line"></i>${CCY_GOV[ccy][1]} curve</span><span><i class="k-st"></i>gap = spread vs government</span><span class="dim">hover a dot · click to open its read below</span></div>
@@ -322,7 +337,7 @@
     ["dur", "Mod dur", "Modified duration: ≈ % price change for a 1-point yield move", r => r.dur],
     ["cvx", "Cvx", "Convexity: the curvature that trims losses and adds to gains on big moves", r => r.cvx],
     ["dv01", "DV01 /1M", "Value of 1 bp per 1M face, in the bond's own currency (= DV01 price points × 10,000)", r => r.dv01],
-    ["govy", "Gov yld", "Same-currency government yield at the bond's own maturity (linear between TVC tenors)", r => r.gov && r.gov.y],
+    ["govy", "Gov yld", "Same-currency government yield at the bond's own maturity on the day of its price (linear between TVC tenors)", r => r.gov && r.gov.y],
     ["spr", "vs gov bp", "Bond yield (YTW, else YTM) minus that government yield, basis points", r => r.spr],
     ["cush", "Cushion bp", "Spread ÷ modified duration: how many bp the spread can widen over a year before the extra yield over government bonds is gone (bonds with 6+ months left)", r => r.cush],
     ["gs", "G-spr bp", "The data's g-spread (pipeline/build.py spread_check; TradingView's when they agree within 75 bp)", r => r.gs],
@@ -332,11 +347,11 @@
   function rowHTML(r) {
     const on = S.open === r.sym;
     const tr = `<tr class="${on ? "on" : ""}" data-sym="${esc(r.sym)}">
-      <td class="l bn"><b>${esc(r.issuer)}</b> <span class="dim">${esc(r.desc.replace(r.issuer, "").replace(/^[\s,.]+/, "").slice(0, 46))}</span>${r.distressed ? ' <span class="dz-chip red">distressed</span>' : ""}${r.secured ? ' <span class="dz-chip">secured</span>' : ""}${r.frn ? ' <span class="dz-chip">FRN</span>' : ""}${fin(r.years) && r.years < 0.25 ? ' <span class="dz-chip" title="Under 3 months to maturity: a tiny price change swings the yield, so yields and spreads here are noisy">&lt;3M</span>' : ""}${r.conv ? ' <span class="dz-chip">conv</span>' : ""}</td>
+      <td class="l bn"><div><span class="bnm"><b>${esc(r.issuer)}</b> <span class="dim">${esc(r.desc.replace(r.issuer, "").replace(/^[\s,.]+/, "").slice(0, 46))}</span></span>${r.distressed ? ' <span class="dz-chip red">distressed</span>' : ""}${r.secured ? ' <span class="dz-chip">secured</span>' : ""}${r.frn ? ' <span class="dz-chip">FRN</span>' : ""}${fin(r.years) && r.years < 0.25 ? ' <span class="dz-chip" title="Under 3 months to maturity: a tiny price change swings the yield, so yields and spreads here are noisy">&lt;3M</span>' : ""}${r.conv ? ' <span class="dz-chip">conv</span>' : ""}${r.old ? ` <span class="dz-chip old" title="Last price is from ${dLong(r.pxdate)}, not the latest session. The spread compares it with that day's government curve.">old price · ${dLong(r.pxdate).replace(/ \d{4}$/, "")}</span>` : ""}</div></td>
       <td class="l">${r.kind === "gov" ? "Gov/agency" : "Corp"}</td><td class="l">${esc(r.country)}</td><td class="l">${esc(r.ccy)}</td><td class="l">${esc(r.rl) || NA}</td>
       <td>${r.perp ? "perp" : n(r.years, 1)}</td><td>${n(r.coupon, 3)}</td><td>${pct(r.ytm)}</td><td>${pct(r.ytw)}</td>
       <td>${n(r.mac, 2)}</td><td>${n(r.dur, 2)}${r.dsrc === "calc" ? '<span class="dim" title="rebuilt from the coupon schedule">≈</span>' : ""}</td><td>${n(r.cvx, 1)}</td><td>${fin(r.dv01) ? Math.round(r.dv01 * 10000).toLocaleString("en-US") : NA}</td>
-      <td title="${r.gov ? esc(`${CCY_GOV[r.ccy][1]} at ${n(r.years, 2)}y: ${r.gov.how}; nearest quoted ${r.gov.near} ${r.gov.nearY.toFixed(3)}%`) : ""}">${r.gov ? pct(r.gov.y) : NA}</td>
+      <td title="${r.gov ? esc(`${CCY_GOV[r.ccy][1]} at ${n(r.years, 2)}y` + (r.gov.day ? ` on ${dLong(r.gov.day)}` : `: ${r.gov.how}; nearest quoted ${r.gov.near} ${r.gov.nearY.toFixed(3)}%`)) : ""}">${r.gov ? pct(r.gov.y) : NA}</td>
       <td class="sp ${fin(r.spr) ? (r.spr < 0 ? "neg" : "") : ""}">${fin(r.spr) ? sbp(r.spr) : NA}</td><td>${fin(r.cush) ? Math.round(r.cush).toLocaleString("en-US") : NA}</td><td class="dim">${fin(r.gs) ? sbp(r.gs) : NA}</td>
       <td>${bigM(r.out)}</td><td class="l"><span class="dz-lock ${r.lock}" title="${esc(LOCK[r.lock][1])}">${LOCK[r.lock][0]}</span></td></tr>`;
     return on ? tr + `<tr class="dz-read-row"><td colspan="${COLS.length}"><div class="dz-readbox">${read(r)}<p class="dim">Descriptive only — not a recommendation or an order. Price ${n(r.price, 3)} (${esc(r.pxsrc || "")}, ${esc(r.pxdate || "")}) · ${esc(r.venue || "")} · ${esc(r.sym)}</p></div></td></tr>` : tr;
@@ -379,7 +394,7 @@
     const root = MAIN.querySelector("#dz-root");
     root.innerHTML = `
       <section class="verdict"><h1>${verdict(rows)}</h1>
-        <p class="method">Grouped by type and years to maturity · yield = YTW where present, else YTM · spread = that yield minus the same-currency government yield at the bond's own maturity (TVC tenors, linear between) · durations, convexity and DV01 are the pipeline's (≈ = rebuilt from the coupon schedule) · bond tape as of ${esc(STATS.asOf || "—")}. Descriptive only — no orders.</p></section>
+        <p class="method">Grouped by type and years to maturity · yield = YTW where present, else YTM · spread = that yield minus the same-currency government yield at the bond's own maturity on the day of its price (TVC tenors, linear between) · durations, convexity and DV01 are the pipeline's (≈ = rebuilt from the coupon schedule) · US prices ${esc(STATS.asOf || "—")}${STATS.euAsOf ? ` · European prices ${esc(STATS.euAsOf)}` : ""}. Descriptive only — no orders.</p></section>
       <section class="card"><div class="dz-ctl">
         <input type="search" id="dz-q" placeholder="issuer, ticker or description" value="${esc(S.q)}">
         <span class="dz-ex">${EXAMPLES.map(([l, q, k]) => `<button data-ex="${esc(q)}" data-exk="${k || ""}" class="${S.q === q ? "on" : ""}">${esc(l)}</button>`).join("")}</span>
@@ -395,7 +410,7 @@
       <section class="card"><h3>Bonds <span class="cnt">${rows.length.toLocaleString("en-US")} · click a row for the plain-English read · click a header to sort</span></h3>
         ${table(rows)}
         <p class="note dz-foot"><b>Lock-in.</b> None of these bonds carries a holding lock-in in the data: listed bonds can be sold any trading day at the market price, liquidity permitting — holding to maturity is what earns the quoted yield; selling earlier earns whatever the price is then. The data has no call or put schedule: "callable?" is inferred from yield-to-worst below yield-to-maturity or "callable / redeemable" in the description; "perpetual" bonds have no maturity date.
-        <br><b>Gaps.</b> ${STATS.noYears.toLocaleString("en-US")} of ${STATS.total.toLocaleString("en-US")} bonds have no maturity in years (left out of the tenor boxes) · ${STATS.noYield.toLocaleString("en-US")} have no yield (price-only listings) · ${STATS.noDur.toLocaleString("en-US")} have no duration, convexity or DV01 (shown as —, not estimated) · ${STATS.noCurve.toLocaleString("en-US")} are in a currency with no government curve in the data (no matched spread) · traded volume is not in this tape, so size outstanding stands in for liquidity.</p></section>`;
+        <br><b>Gaps.</b> ${STATS.noYears.toLocaleString("en-US")} of ${STATS.total.toLocaleString("en-US")} bonds have no maturity in years (left out of the tenor boxes) · ${STATS.noYield.toLocaleString("en-US")} have no yield (price-only listings) · ${STATS.noDur.toLocaleString("en-US")} have no duration, convexity or DV01 (shown as —, not estimated) · ${STATS.noCurve.toLocaleString("en-US")} are in a currency with no government curve in the data (no matched spread) · ${STATS.old.toLocaleString("en-US")} have a price more than 5 days old (tagged, and compared with that day's government yield) · traded volume is not in this tape, so size outstanding stands in for liquidity.</p></section>`;
     drawFed();
   }
 
@@ -504,13 +519,14 @@
   #dz-root .dz-t th{position:sticky;top:0;background:var(--panel);color:var(--muted);font-weight:600;text-align:right;padding:5px 7px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
   #dz-root .dz-t th.s{color:var(--text)}#dz-root .dz-t .l{text-align:left}
   #dz-root .dz-t td{text-align:right;padding:5px 7px;border-bottom:1px solid var(--line);white-space:nowrap}
-  #dz-root .dz-t td.bn{max-width:300px;overflow:hidden;text-overflow:ellipsis}
+  #dz-root .dz-t td.bn{max-width:300px;overflow:hidden}#dz-root .dz-t td.bn>div{display:flex;align-items:center}
+  #dz-root .dz-t td.bn .bnm{min-width:90px;overflow:hidden;text-overflow:ellipsis}#dz-root .dz-t td.bn .dz-chip{flex:none}   /* a long name is cut, its tags never */
   #dz-root .dz-t tbody tr[data-sym]{cursor:pointer}#dz-root .dz-t tbody tr[data-sym]:hover,#dz-root .dz-t tbody tr.on{background:var(--panel2)}
   #dz-root .dz-t td.sp{font-weight:600}
   #dz-root .dz-read-row td{text-align:left;white-space:normal;background:var(--panel2);padding:0}
   #dz-root .dz-readbox{padding:8px 14px 6px;border-left:3px solid var(--accent);max-width:120ch;font-size:12.5px;line-height:1.55}
   #dz-root .dz-readbox p{margin:0 0 6px}
-  #dz-root .dz-chip{font-size:10px;padding:0 5px;border-radius:5px;border:1px solid var(--line2);color:var(--muted);margin-left:3px}#dz-root .dz-chip.red{border-color:var(--red);color:var(--red)}
+  #dz-root .dz-chip{font-size:10px;padding:0 5px;border-radius:5px;border:1px solid var(--line2);color:var(--muted);margin-left:3px}#dz-root .dz-chip.red{border-color:var(--red);color:var(--red)}#dz-root .dz-chip.old{border-color:var(--amber);color:var(--amber)}
   #dz-root .dz-lock{font-size:10.5px;padding:1px 6px;border-radius:5px;background:var(--panel2);color:var(--muted)}
   #dz-root .dz-lock.call{color:var(--amber);border:1px solid var(--amber)}#dz-root .dz-lock.perp{color:var(--violet);border:1px solid var(--violet)}
   #dz-root .dz-more{margin:8px 0 0;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel2);color:var(--text);cursor:pointer}
@@ -538,5 +554,5 @@
   st.textContent = css;
   document.head.appendChild(st);
 
-  window.BondDecision = { mount, _govAt: govAt, _buildCurves: buildCurves };
+  window.BondDecision = { mount, _govAt: govAt, _buildCurves: buildCurves, _rows: B => (prep(B), ROWS) };
 })();

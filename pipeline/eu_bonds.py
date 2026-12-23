@@ -4,7 +4,8 @@ Indian / Singaporean / Taiwanese issuers.
 
 Source: the same TradingView bond scanner, exchanges FWB / SWB / LUXSE / DUS / MUN / GETTEX / TRADEGATE / HAM / SIX /
 EURONEXT / LSE / VIE (+ HAN / OTCB / EUROTLX / LSX / BX / LS) (one ISIN is quoted on several venues: keep the freshest
-quote per ISIN). Prices are exchange quotes (15-min delayed, volume mostly zero), so 1-day moves are
+quote per ISIN). The screener stopped serving whole lists (the last one is from 2026-11-11), so this pull only matters if it
+recovers: that list is carried and pipeline/eu_quotes.py prices it daily. No traded volume, so 1-day moves are
 outstanding-weighted, not volume-weighted. The bond page's "primary symbol" for these listings is another bond venue,
 not the stock, so issuers are joined to the cockpit universe (sp500-dashboard rotation.json + tv_symbol_map.json)
 by NAME: every significant token of the company name must appear in the bond issuer's name (first token mandatory,

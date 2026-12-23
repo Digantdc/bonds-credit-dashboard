@@ -193,8 +193,8 @@ Issuer page's Ratings panel): the three agency ladders with plain-English meanin
 the short-term scale, label conventions (modifiers, outlook vs watch, notching, split ratings), the BB-vs-B
 expected-loss worked example with today's median spread per junk notch from curve.json, and how the
 dashboard's codes / official / implied / gap / distress map onto the ladder.
-Then sources (from meta.sources), delays, one paragraph "European listings" (venues, 15-min delayed exchange
-quotes without volume, name-based join to the cockpit's European universe and the family keys, covered bonds
+Then sources (from meta.sources), delays, one paragraph "European listings" (venues, last finished session's
+exchange prices without volume, name-based join to the cockpit's European universe and the family keys, covered bonds
 as secured, spreads over each currency's own government curve, USD conversion for $ columns), definitions:
 g-spread, z-spread, YTW, distressed (≥1,000 bp or ≥10% YTW),
 market-implied rating (bucket-matched median spread, outstanding-weighted), rating code scale, family vs

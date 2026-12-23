@@ -20,7 +20,7 @@ const TIP_H = {
   "Implied": "Market-implied rating: the notch whose median spread (same maturity bucket, today) is nearest the family's outstanding-weighted g-spread.",
   "Gap": "Official minus implied, in notches: ▼2 = the market prices the issuer two notches harsher than the agencies; ▲ = kinder.",
   "Spread": "Outstanding-weighted g-spread of the family's unsecured priced bonds (1–30y), basis points over each bond's own government curve (Treasuries for USD, Bunds for EUR, gilts for GBP …).",
-  "Mkt": "Where the family's bonds trade: US = FINRA/TRACE prints, EU = European exchange listings (15-min delayed quotes), US+EU = both. Hover a cell for the currencies.",
+  "Mkt": "Where the family's bonds trade: US = FINRA/TRACE prints, EU = European exchange listings (last session's price), US+EU = both. Hover a cell for the currencies.",
   "Ccy": "Currency the bond is denominated in; its yield and g-spread are read against that currency's own government curve.",
   "Venue": "Exchange the quote comes from: FINRA (TRACE prints) or a European venue — hover a code for the exchange's name.",
   "Curve": "Government benchmark curve by currency (TradingView TVC symbols): DE Bunds for EUR, GB gilts for GBP, CH Swiss Confederation for CHF, then Sweden, Norway, Denmark, Australia, Canada; US Treasuries for reference.",
@@ -49,9 +49,9 @@ const TIP_H = {
   "Coupon": "Annual coupon rate, % of par.",
   "Maturity": "Final maturity date.",
   "Yrs": "Years to maturity.",
-  "Price": "Last price, % of par (100 = par): a TRACE print ~4 hours delayed for US bonds, a 15-min delayed exchange quote for European listings.",
+  "Price": "Last price, % of par (100 = par): a TRACE print ~4 hours delayed for US bonds, the last finished session's exchange price for European listings. A bond with no price for more than 5 days keeps its last one, tagged “old price”.",
   "1D%": "Bond price change over the last session, %.",
-  "g-spread": "Yield-to-worst minus the bond's own currency government yield at the same maturity (Treasuries, Bunds, gilts …), bp. ≈ marks the pipeline's own curve arithmetic where TradingView's figure was off by more than 75 bp.",
+  "g-spread": "Yield-to-worst minus the bond's own currency government yield at the same maturity (Treasuries, Bunds, gilts …) on the day of the bond's price, bp. ≈ marks the pipeline's own arithmetic, used where TradingView has no figure or one more than 75 bp off.",
   "Dur": "Modified duration: approximate % price change for a one-point move in yield. ≈ marks a duration rebuilt from the coupon schedule where TradingView has none.",
   "Mac": "Macaulay duration, years: the present-value-weighted average time to the bond's payments. Always a little above the modified duration (Dur = Mac ÷ (1 + yield/payments a year)).",
   "Cvx": "Convexity, years²: how fast duration itself changes as yields move. Price against yield is a curve, so a bond gains more on a 100 bp rally than it loses on a 100 bp sell-off; the extra is ½ × Cvx × Δy². Rebuilt from the coupon schedule at the bond's own yield.",
@@ -109,7 +109,7 @@ const AG_TIP = { snp: "S&P long-term rating carried by the family's biggest unse
 /* ---------------------------------------------------------------- markets, venues, currencies (US FINRA + European listings, 2026-09-23)
    bonds.json: mkt "US" | "EU", venue, ccy, out_ccy (native face; `out` is USD). issuers.json: mkt "US" | "EU" | "US+EU",
    ccys[], chg_w ("volume" | "outstanding"). curve.json: curves {DE02Y …} government yields by currency, fx {EUR: USD per unit}. */
-const MKT_LONG = { US: "US — FINRA/TRACE prints", EU: "Europe — exchange-listed bonds, 15-min delayed quotes", "US+EU": "US FINRA prints and European exchange listings" };
+const MKT_LONG = { US: "US — FINRA/TRACE prints", EU: "Europe — exchange-listed bonds, last session's price", "US+EU": "US FINRA prints and European exchange listings" };
 const MKT_CHIPS = [["", "All markets", "Every family: US FINRA prints and European exchange listings."], ["US", "US", "Families with FINRA/TRACE-printed bonds (US and mixed US+EU families)."], ["EU", "Europe", "Families with bonds listed on European exchanges (EU-only and mixed US+EU families)."]];
 const mktMatch = (m, want) => !want || (want === "EU" ? (m === "EU" || m === "US+EU") : (m !== "EU"));
 const VENUE_NAME = { FINRA: "FINRA / TRACE — US OTC prints, ~4 hours delayed", SWB: "Börse Stuttgart", FWB: "Frankfurt Stock Exchange (Börse Frankfurt)", LUXSE: "Luxembourg Stock Exchange", DUS: "Börse Düsseldorf", MUN: "Börse München", GETTEX: "gettex (Bayerische Börse, Munich)", TRADEGATE: "Tradegate Exchange (Berlin)", HAM: "Börse Hamburg", SIX: "SIX Swiss Exchange (Zurich)", EURONEXT: "Euronext (Paris / Amsterdam / Brussels / Lisbon / Dublin / Oslo)", LSE: "London Stock Exchange", VIE: "Vienna Stock Exchange (Wiener Börse)" };
@@ -244,10 +244,11 @@ function gapGlyph(g) {
   return g > 0 ? `<span class="gap neg" title="market prices it ${n} notch${s} harsher than the official rating">▼${n}</span>`
     : `<span class="gap pos" title="market prices it ${n} notch${s} kinder than the official rating">▲${n}</span>`;
 }
-/* "≈" marks a spread the pipeline recomputed as YTW − Treasury because TradingView's g-spread disagreed by >75 bp. */
+/* "≈" marks a spread the pipeline worked out itself (build.py spread_check): YTW − the government curve of the bond's price date,
+   where TradingView has no g-spread or its figure is more than 75 bp off. */
 function gsCell(v, src, tv) {
   if (!isNum(v)) return NA;
-  return f.bp(v) + (src === "own" ? `<span class="approx" title="YTW − Treasury curve; TradingView's g-spread${isNum(tv) ? ` (${num(tv, 0)} bp)` : ""} disagreed by >75 bp">≈</span>` : "");
+  return f.bp(v) + (src === "own" ? `<span class="approx" title="YTW − the government curve of the bond's currency on its price date${isNum(tv) ? ` (TradingView's own figure: ${num(tv, 0)} bp)` : ""}">≈</span>` : "");
 }
 const shortName = n => String(n || "").replace(/,?\s+(Inc\.?|Corp\.?|Corporation|Co\.?|Company|LLC|L\.P\.|LP|plc|PLC|Ltd\.?|Limited|N\.V\.|S\.A\.|AG|SE|Holdings?|Group)\.?$/i, "");
 const wordsN = n => ({ 1: "one", 2: "two", 3: "three", 4: "four", 5: "five" }[n] || String(n));
@@ -272,6 +273,12 @@ const getHist = t => once("hist:" + t, () => getJSON(`hist/${t.replace(/\//g, "_
 const getUs10y = () => once("us10y", () => getJSON("hist/_us10y.json"));
 const asOf = () => D.home?.meta?.as_of || D.issuers?.meta?.as_of || D.status?.as_of || new Date().toISOString().slice(0, 10);
 const isListed = r => r.listed != null ? !!r.listed : r.stock != null;
+/* Old price: from more than five days before the newest session (bonds.json meta.old_before, pipeline/day_curves.py). Its yield and
+   spread belong to that day, so it is tagged instead of passed off as today's. */
+const pxDay = r => D.bonds.C.px_date != null ? String(r[D.bonds.C.px_date] || "").slice(0, 10) : "";
+const isOldPx = r => { const d = pxDay(r), b = D.bonds.meta?.old_before; return !!d && !!b && d < b; };
+const dayText = iso => { const [y, m, d] = iso.split("-"); return `${+d} ${MON[m - 1]}${y === asOf().slice(0, 4) ? "" : " " + y}`; };
+const oldTag = r => isOldPx(r) ? ` <span class="fl old" title="Last price is from ${dayText(pxDay(r))}, not the latest session. The spread compares it with that day's government curve.">old price · ${dayText(pxDay(r))}</span>` : "";
 
 function indexIssuers() {
   const rows = D.issuers?.rows || [];
@@ -1266,7 +1273,8 @@ function ratingsPanel(r) {
   if (!isNum(r.implied)) mkt = "Not enough unsecured priced bonds to imply a rating from spreads.";
   else {
     const g = r.gap, n = Math.abs(g || 0), rel = g > 0 ? `${wordsN(n)} notch${n > 1 ? "es" : ""} below` : g < 0 ? `${wordsN(n)} notch${n > 1 ? "es" : ""} above` : "in line with";
-    mkt = `Market prices ${esc(shortName(r.name))} like <b>${esc(r.implied_l)}</b>, ${rel} ${AGENCY[r.agency] || "the official"}'s ${esc(r.official_l || "rating")}, on a weighted g-spread of <b>${f.bp(r.gs_w)} bp</b>${isNum(r.n_gs) ? ` across ${r.n_gs} unsecured priced bond${r.n_gs === 1 ? "" : "s"}` : ""}.`;
+    mkt = `Market prices ${esc(shortName(r.name))} like <b>${esc(r.implied_l)}</b>, ${rel} ${AGENCY[r.agency] || "the official"}'s ${esc(r.official_l || "rating")}, on a weighted g-spread of <b>${f.bp(r.gs_w)} bp</b>${isNum(r.n_gs) ? ` across ${r.n_gs} unsecured priced bond${r.n_gs === 1 ? "" : "s"}` : ""}.`
+      + (r.n_old * 4 >= r.n_gs && r.n_old ? ` <span class="fl old" title="More than 5 days old. Each spread uses the government curve of its own price date, but this read may lag the market.">${r.n_old} of ${r.n_gs} price${r.n_gs === 1 ? "" : "s"} old</span>` : "");
   }
   return `<h3>Ratings <a class="glink" href="#tab=about&sec=guide" title="Agency ladders, default rates, how to read a notch">how to read ratings ↗</a> <a class="glink" href="#tab=about&sec=issuerguide" title="What every panel on this page is for, and the questions it is laid out to answer">how to read this page ↗</a></h3>${ag}<p>${junk}</p>${split}<p>${mkt}</p>${lastLines(r)}`;
 }
@@ -1377,16 +1385,18 @@ async function drawIssuerBonds(r) {
   const bc = $("#bcnt"); if (bc) bc.textContent = `${rows.length} bonds · ${f.money(r.out)} face${mix.length > 1 ? ` · ${mix.map(([c, n]) => `${n} ${c}`).join(", ")}` : ""} · default sort by maturity`;
   const note = $("#curvenote");
   if (note) note.textContent = `Each dot is one corporate bond (hollow = secured / pass-through paper, red = distressed). Grey line: today's ${govName} — ${govCcy} government yields${govCcy !== "USD" ? ", the family's main currency by face" : ""}. Dashed: what ${r.official_l || "same-rated"}-rated peers trade at — the ${useEU ? "European" : "US"} calibration median spread per maturity bucket, added to the curve.${mix.length > 1 ? ` Bonds in the family's other currencies (${mix.filter(([c]) => c !== govCcy).map(([c]) => c).join(", ")}) sit on their own government curves, so they plot above or below this one.` : ""}`;
+  const faded = c => `color-mix(in srgb, ${c} 42%, var(--panel))`;                        // an old price: same colour, faded
   const points = rows.filter(x => x[C.kind] === "corporate" && isNum(x[C.years]) && isNum(x[C.ytw]))
-    .map(x => ({ x: x[C.years], y: x[C.ytw], label: x[C.desc], hollow: C.secured != null && !!x[C.secured], color: x[C.distressed] ? PAL.red : PAL.blue, row: x }));
+    .map(x => ({ x: x[C.years], y: x[C.ytw], label: x[C.desc], hollow: C.secured != null && !!x[C.secured], color: (c => isOldPx(x) ? faded(c) : c)(x[C.distressed] ? PAL.red : PAL.blue), row: x }));
+  const nOld = points.filter(p => isOldPx(p.row)).length;
   const lines = [];
   if (gpts.length) lines.push({ name: `${govName} (${govCcy})`, pts: gpts, color: PAL.muted, width: 1.4 });
   if (peer.length) lines.push({ name: `${r.official_l} peers (${useEU ? "European" : "US"} calibration median)`, pts: peer, color: PAL.amber, dash: "5 4", width: 1.4 });
   if (curve) scatterChart(curve, {
     points, lines, height: 300, xDomain: [0, Math.max(30, ...points.map(p => p.x)) * 1.04], xLabel: "years to maturity", yLabel: "YTW",
     yFmt: v => num(v, 2) + "%", xFmt: v => num(v, 0) + "y", empty: "no priced corporate bonds",
-    legend: [{ name: "bond", color: PAL.blue }, { name: "secured / pass-through", color: PAL.blue, hollow: true }, { name: "distressed", color: PAL.red }, ...lines.map(l => ({ name: l.name, color: l.color, dash: l.dash }))],
-    tipOf: p => { const x = p.row; return `<b>${esc(x[C.desc])}</b>` + tipRow("YTW", f.yld(x[C.ytw])) + tipRow("g-spread", f.bp(x[C.gs]) + " bp") + tipRow("price", f.px(x[C.price]))
+    legend: [{ name: "bond", color: PAL.blue }, { name: "secured / pass-through", color: PAL.blue, hollow: true }, { name: "distressed", color: PAL.red }, ...(nOld ? [{ name: `faded: old price (${nOld})`, color: faded(PAL.blue) }] : []), ...lines.map(l => ({ name: l.name, color: l.color, dash: l.dash }))],
+    tipOf: p => { const x = p.row; return `<b>${esc(x[C.desc])}</b>` + tipRow("YTW", f.yld(x[C.ytw])) + tipRow("g-spread", f.bp(x[C.gs]) + " bp") + tipRow("price", f.px(x[C.price])) + (isOldPx(x) ? tipRow("price from", dayText(pxDay(x))) : "")
       + (C.ccy != null ? tipRow("currency · venue", `${esc(x[C.ccy] || "USD")}${C.venue != null && x[C.venue] ? " · " + esc(x[C.venue]) : ""}`) : "")
       + tipRow("S&P / Moody's", `${spLabel(x[C.snp]) ?? "—"} / ${mdLabel(x[C.moodys]) ?? "—"}`) + tipRow("outstanding", f.money(x[C.out])); },
   });
@@ -1410,7 +1420,7 @@ const BOND_SEG = {
 };
 function bondCols(C, issuerView) {
   const g = k => r => r[C[k]];
-  const bflags = r => (r[C.distressed] ? ' <span class="fl dis">distressed</span>' : "") + (C.secured != null && r[C.secured] ? ' <span class="fl sec">secured</span>' : "");
+  const bflags = r => (r[C.distressed] ? ' <span class="fl dis">distressed</span>' : "") + (C.secured != null && r[C.secured] ? ' <span class="fl sec">secured</span>' : "") + oldTag(r);
   const link = r => C.sym != null && r[C.sym] ? String(r[C.sym]).replace(":", "-") : "FINRA-" + r[C.name];   // FINRA:ORCL… or SWB:XS…
   const ccyOf = r => (C.ccy != null && r[C.ccy]) || "USD";
   /* Outstanding hover: the native face (out_ccy in the bond's currency); `out` is already USD at today's FX. */
@@ -1552,7 +1562,7 @@ function renderUniverseTable() {
 
 /* ================================================================ BONDS (screener) */
 const BF = { q: "", kind: "corporate", mkt: "", bucket: "", yMin: "", yMax: "", minGs: "", maxPx: "", dist: false, minVol: "", exSec: false, sector: readSector("bonds") };
-const MKT_CHIPS_B = [["", "All markets", "Every bond: US FINRA prints and European exchange listings."], ["US", "US", "Bonds printed on FINRA/TRACE (USD, ~4 hours delayed)."], ["EU", "Europe", "Bonds listed on European exchanges (EUR, GBP, CHF …; 15-min delayed quotes, no traded volume)."]];
+const MKT_CHIPS_B = [["", "All markets", "Every bond: US FINRA prints and European exchange listings."], ["US", "US", "Bonds printed on FINRA/TRACE (USD, ~4 hours delayed)."], ["EU", "Europe", "Bonds listed on European exchanges (EUR, GBP, CHF …; last session's price, no traded volume)."]];
 function bondBucket(code, b) {
   switch (b) {
     case "ig": return isNum(code) && code >= 660;
@@ -1616,8 +1626,8 @@ function renderBondsTable() {
   T.rowsAll = bondRows;
   const all = sortRows(applyCF(T, bondRows()), T.cols, T.sort), rows = all.slice(0, T.shown);
   const nEU = C.mkt != null ? all.reduce((n, r) => n + (r[C.mkt] === "EU" ? 1 : 0), 0) : 0, nUS = all.length - nEU;
-  const parts = [nUS ? `${num(nUS)} US` : "", nEU ? `${num(nEU)} European` : ""].filter(Boolean);
-  $("#bcount").textContent = `${parts.length ? parts.join(" + ") + " bonds" : "0 bonds"}${BF.sector ? ` · ${BF.sector}` : ""} · of ${num(D.bonds.rows.length)}`;
+  const parts = [nUS ? `${num(nUS)} US` : "", nEU ? `${num(nEU)} European` : ""].filter(Boolean), nOld = all.reduce((n, r) => n + isOldPx(r), 0);
+  $("#bcount").textContent = `${parts.length ? parts.join(" + ") + " bonds" : "0 bonds"}${BF.sector ? ` · ${BF.sector}` : ""} · of ${num(D.bonds.rows.length)}${nOld ? ` · ${num(nOld)} with an old price` : ""}`;
   el.innerHTML = cfBar("bonds") + (rows.length ? tableHTML(T.cols, rows, { id: "bonds", sort: T.sort, rowKey: r => r[C.fam ?? C.prefix], rowCls: r => (r[C.distressed] ? "dist " : "") + "band " + bucket(r[C.official], null) })
     : '<div class="empty">No bonds match these filters.</div>') + moreBtn("bonds", all.length, rows.length, T.step);
 }
@@ -1706,9 +1716,9 @@ function renderAbout() {
     <h3>Sources and delays</h3><ul>${src || "<li>see meta.sources</li>"}</ul>
     <p class="note">Bond prints are FINRA/TRACE trades as shown by the TradingView bond screener, ~4 hours delayed; the session shown in the header badge is the last TRACE session in the file. Stock fields come from the TradingView stock screener at build time. ${st ? `Last build: ${esc(st.generated || "")} — ${num(st.bonds || 0)} bonds, ${num(st.issuers || 0)} families, ${num(st.actions || 0)} rating actions, ${st.secs ?? "?"} s.` : ""}</p>
     <h3>European listings</h3>
-    <p class="note">Next to the FINRA tape sit the exchange-listed bonds of the cockpit's European issuers — Stuttgart (SWB), Frankfurt (FWB), Luxembourg (LUXSE), Düsseldorf, Munich, gettex, Tradegate, Hamburg, SIX, Euronext, LSE and Vienna — read from the same TradingView bond screener as exchange quotes, 15 minutes delayed and mostly without traded volume, so a European family's 1D bond move is outstanding-weighted (“—” in the Traded column). Issuers are joined by name to the cockpit's European universe: a family with no FINRA paper is keyed by its cockpit symbol (SIE.DE, TTE.PA), a family that also prints on TRACE keeps its FINRA key (HBC, DXSCF). Covered bonds count as secured. Each bond's g-spread is over its own currency's government curve (Bunds for EUR, gilts for GBP, Swiss Confederation for CHF …), the European set has its own calibration table (Curve tab), and $ columns convert face at the build's FX rates — the native face is on hover.</p>
+    <p class="note">Next to the FINRA tape sit the exchange-listed bonds of the cockpit's European issuers — Stuttgart (SWB), Frankfurt (FWB), Luxembourg (LUXSE), Düsseldorf, Munich, gettex, Tradegate, Hamburg, SIX, Euronext, LSE and Vienna — the list and terms from the same TradingView bond screener, the prices and yields from TradingView's quote feed: each listing's last finished session${st?.eu_as_of ? ` (now ${esc(st.eu_as_of)})` : ""}, without traded volume, so a European family's 1D bond move is outstanding-weighted (“—” in the Traded column). Issuers are joined by name to the cockpit's European universe: a family with no FINRA paper is keyed by its cockpit symbol (SIE.DE, TTE.PA), a family that also prints on TRACE keeps its FINRA key (HBC, DXSCF). Covered bonds count as secured. A bond with no price for more than 5 days keeps its last one, tagged “old price”. Each bond's g-spread is over its own currency's government curve on the day of its price (Bunds for EUR, gilts for GBP, Swiss Confederation for CHF …), the European set has its own calibration table (Curve tab), and $ columns convert face at the build's FX rates — the native face is on hover.</p>
     <h3>Definitions</h3><dl>
-      <dt>g-spread</dt><dd>Bond yield minus the interpolated Treasury yield at the same maturity, in basis points (bp, 1/100 of a percent). Where TradingView's figure disagreed by more than 75 bp with YTW − curve, the pipeline's own value is used and marked ≈.</dd>
+      <dt>g-spread</dt><dd>Bond yield minus the interpolated government yield at the same maturity on the day of the bond's price, in basis points (bp, 1/100 of a percent). Where TradingView has no figure, or one more than 75 bp away from YTW − curve, the pipeline's own value is used and marked ≈.</dd>
       <dt>z-spread</dt><dd>The constant spread over the whole Treasury zero curve that reprices the bond; close to the g-spread for bullet bonds.</dd>
       <dt>YTW</dt><dd>Yield-to-worst: the lowest yield across the bond's call and maturity dates at today's price.</dd>
       <dt>Distressed</dt><dd>A bond at ≥1,000 bp over Treasuries or ≥10% YTW. A low price alone is not distress — a 2.5% coupon 2050 bond at 55 is a rates artefact.</dd>

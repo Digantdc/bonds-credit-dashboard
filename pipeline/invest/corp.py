@@ -1,8 +1,8 @@
 """Corporate bonds by issuer country: one small file per country plus the per-country summary for the World page.
 
 Spread = bond yield minus the same-currency government yield at the bond's own maturity ON THE BOND'S OWN PRICE DATE. The
-feed's own spread is used when the price is current; European-listed bonds froze on 2026-11-11 when the TradingView screener
-closed, and an old yield against today's curve would show a move in Bunds as a move in credit.
+feed's own spread is used when the price is current; a bond that stops trading keeps its last price, and that old yield against
+today's curve would show a move in Bunds as a move in credit.
 `rv` = the bond's spread minus the median of its peers (same currency, rating notch and maturity bucket; at least 10 bonds
 from 5 issuers, else the whole rating band). Positive = pays more than similar bonds, usually for a reason: read the flags.
 """

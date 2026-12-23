@@ -186,7 +186,8 @@ def merge_bond_master(rows, bonds, as_of):
 def add_estimates(rows, bonds, cblock, as_of, master, freqs=None):
     """Slots 16 / 17 on every merged tuple (slots 0-15): 16 = our estimated yield to maturity (%, 3dp) when slot 1 is
     null and bond_yield.why_not() passes, 17 = slot 16 minus the bond-currency government curve at slot 0 years (bp,
-    1dp). Rows gain n_est. Returns counts."""
+    1dp). A TradingView price is settled and compared on its own date (px_date, and gy = the government yield of that day).
+    Rows gain n_est. Returns counts."""
     import bond_master as BM
     settle = Y.settle_date(as_of)
     ix = {c: k for k, c in enumerate(bonds.get("cols", []))}
@@ -224,19 +225,23 @@ def add_estimates(rows, bonds, cblock, as_of, master, freqs=None):
                 f = freqs.get(s[6]) or next((freqs[i] for i in [mb.get("isin"), g(tb, "isin"), *(mb.get("alt") or ())]
                                              if i and i in freqs), None)
                 fr = Y.freq_of(f, s[5])
-                reason = Y.why_not(px, cpn, mat, settle, conv=bool(s[15]), cfi=Y.cfi_of(mb.get("cfi"), mb.get("type")),
+                pday = g(tb, "px_date")
+                day = Y.settle_date(pday) if pday and pday < as_of else settle
+                reason = Y.why_not(px, cpn, mat, day, conv=bool(s[15]), cfi=Y.cfi_of(mb.get("cfi"), mb.get("type")),
                                    typ=mb.get("type"), flags=flags, perp="perp" in flags or "perpetual" in flags,
                                    desc=" ".join(str(x) for x in (g(tb, "desc"), mb.get("desc_src"), mb.get("desc"), s[7]) if x))
                 if reason is None and fr is None:
                     reason = "no_schedule"
                 if reason is None:
-                    y = Y.ytm(px, cpn, mat, settle, fr)
+                    y = Y.ytm(px, cpn, mat, day, fr)
                     if y is None:
                         reason = "no_root"
                     else:
                         if s[5] not in govs:
                             govs[s[5]] = Y.gov_points(cblock, s[5])
-                        gy = Y.curve_at(govs[s[5]], s[0]) if len(govs[s[5]]) > 1 and s[0] is not None else None
+                        gy = g(tb, "gy")
+                        if gy is None and not (pday and pday < as_of) and len(govs[s[5]]) > 1 and s[0] is not None:
+                            gy = Y.curve_at(govs[s[5]], s[0])
                         sp = (y - gy) * 100 if gy is not None else None
                         if sp is not None and sp < Y.MIN_SPREAD_BP:
                             reason = "below_gov_curve"          # not a plain bullet (see bond_yield.MIN_SPREAD_BP)

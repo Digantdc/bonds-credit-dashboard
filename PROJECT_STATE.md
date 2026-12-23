@@ -3,9 +3,14 @@
 Resume from here in a few thousand tokens. Owner: Digant. Started 2026-09-22.
 
 ## Status
+- **2026-12-23 European prices refresh daily again** (they stood at 2026-11-11): `pipeline/eu_quotes.py` (TradingView quote feed, first
+  stage of run_all.sh) and `pipeline/day_curves.py` (each spread against the government curve of its own price date). First pull:
+  6,320 of 6,385 bonds at 2026-12-22. "Old price" tags on Bonds, Issuer, Decide; `eu_as_of` in run_status.json, watched by the cockpit
+  guardrail. Rules, traps and what is not refreshed: `docs/DATA_NOTES.md` (European bonds). OPEN: new European issues since
+  2026-11-11 and ratings on European rows (the feed carries `bond_snp_rating_lt` and siblings, unused).
 - **2026-12-23 Invest tab (choose bonds country by country) built and PUBLISHED** (owner: "Publish it") — see `docs/INVEST.md` (files, formulas,
   test record, limits, how to take it down). `pipeline/invest/*`, `web/invest.js`, a `run_all.sh` stage before the publish step. Same day: the Issuer picker crashed for
-  issuers with no listed stock (`stockClose` in app.js); fixed. OPEN: European-listed prices frozen at 2026-11-11 (see `docs/INVEST.md`).
+  issuers with no listed stock (`stockClose` in app.js); fixed. European-listed prices: see the entry above.
 - **2026-10-25 Sovereign tab (government debt by country) under construction** — own state file `SOVEREIGN_DEBT_STATE.md`;
   pipeline/sovereign/*, web/sovereign.js, run_all.sh stage after sync_cvw; localhost-only until the owner says "publish sovereign".
 - **2026-10-24 INCIDENT, OPEN: TradingView caps anonymous `bond/scan` at 10 rows per request** (any range; offset >= 10

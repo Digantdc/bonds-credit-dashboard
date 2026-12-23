@@ -270,8 +270,8 @@ def tv_lines(bonds_doc, issuers_doc, as_of_tv):
                     "maturity": g(b, "maturity"), "ccy": g(b, "ccy"), "amount": num(g(b, "out_ccy")),
                     "amount_ccy": g(b, "ccy"), "amount_usd": num(g(b, "out")), "type": "corporate", "flags": flags,
                     "desc": g(b, "desc"), "tv_sym": g(b, "sym"), "fam": g(b, "fam"),
-                    "price": ({"px": px, "ytw": ytw, "date": as_of_tv, "src": "tv"} if (px is not None or ytw is not None)
-                              else None)})
+                    "price": ({"px": px, "ytw": ytw, "date": g(b, "px_date") or as_of_tv, "src": "tv"}
+                              if (px is not None or ytw is not None) else None)})
     return out
 
 

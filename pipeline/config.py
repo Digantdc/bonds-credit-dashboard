@@ -34,6 +34,8 @@ IG_MIN = 660          # BBB- / Baa3 is the last investment-grade notch
 JUNK_TOP = 650        # BB+ / Ba1
 DISTRESS_SPREAD_BP = 1000   # the classic distressed definition: >= 1,000 bp over Treasuries
 DISTRESS_YTW = 10.0
+DISTRESS_NEAR_PAR = (0.25, 97.0)   # but not a bond about to be repaid: under 3 months left and priced at 97 or more, where a
+                                   # one-point discount annualises to 10%+ (Deutsche Bank Jan 2027 at 99.5: 11%)
 
 TREASURY = ["US01MY", "US03MY", "US06MY", "US01Y", "US02Y", "US03Y", "US05Y",
             "US07Y", "US10Y", "US20Y", "US30Y"]
