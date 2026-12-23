@@ -3,8 +3,8 @@
 Resume from here in a few thousand tokens. Owner: Digant. Started 2026-09-22.
 
 ## Status
-- **2026-12-23 Invest tab (choose bonds country by country) built, localhost only** — see `docs/INVEST.md` (files, formulas, test record, limits,
-  how to publish). `pipeline/invest/*`, `web/invest.js`, a `run_all.sh` stage before the publish step. Same day: the Issuer picker crashed for
+- **2026-12-23 Invest tab (choose bonds country by country) built and PUBLISHED** (owner: "Publish it") — see `docs/INVEST.md` (files, formulas,
+  test record, limits, how to take it down). `pipeline/invest/*`, `web/invest.js`, a `run_all.sh` stage before the publish step. Same day: the Issuer picker crashed for
   issuers with no listed stock (`stockClose` in app.js); fixed. OPEN: European-listed prices frozen at 2026-11-11 (see `docs/INVEST.md`).
 - **2026-10-25 Sovereign tab (government debt by country) under construction** — own state file `SOVEREIGN_DEBT_STATE.md`;
   pipeline/sovereign/*, web/sovereign.js, run_all.sh stage after sync_cvw; localhost-only until the owner says "publish sovereign".

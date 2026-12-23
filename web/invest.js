@@ -1,14 +1,14 @@
 /* invest.js — Bonds & Credit ▸ Invest: pick a country, then weigh its government and company bonds side by side on yield,
    duration, rating, payoff history and entry timing (2026-12-23).
    ONE global: window.Invest = { live, mount, PUBLIC_ON, _m }. ES module loaded BEFORE app.js, so TABS can ask live().
-   Data: data/invest/{world,corp_<ISO2>,issues_<ISO2>}.json (pipeline/invest/, docs/INVEST.md). Tables use app.js's own kit
+   Data: data/invest/{world,corp_US,corp_rest,issues_<ISO2>}.json (pipeline/invest/, docs/INVEST.md). Tables use app.js's own kit
    (sort + ▾ column filters) passed in as `helpers`.
    Hash: #tab=invest[&c=US][&v=cmp|gov|corp|when|buy]; no c = World. Choices kept in localStorage: inv-fx, inv-n.
    Screens describe what bonds pay and what happened before; they never tell the reader what to buy.
-   Ship switch: PUBLIC_ON (false = localhost only until the owner says "publish invest"). Colours: CSS variables only. */
+   Ship switch: PUBLIC_ON (true = on the public site since 2026-12-23; false = localhost only). Colours: CSS variables only. */
 import { lineChart } from "./charts.js?v=4";
 
-const PUBLIC_ON = false;
+const PUBLIC_ON = true;
 const LOCAL = /^(127\.0\.0\.1|localhost|\[::1\]|::1)$/.test(location.hostname);
 const live = () => PUBLIC_ON === true || LOCAL;
 
@@ -225,7 +225,7 @@ function draw() {
   const vs = !C ? [] : W.markets[C] ? VIEWS.filter(v => W.corp[C] || v[0] !== "corp") : VIEWS.filter(v => v[0] === "corp");
   V = !C ? "" : vs.some(v => v[0] === q.get("v")) ? q.get("v") : vs[0][0];
   const key = C + V, moved = key !== LAST; LAST = key;
-  ROOT.innerHTML = nav() + (vs.length > 1 ? `<div class="ctl isec inv-views"><b class="inv-title">${esc(W.markets[C].name)}</b>${vs.map(v => chip(V === v[0], `data-go="${link(C, v[0])}"`, v[1], v[2])).join("")}</div>` : "") + '<div class="inv-body"></div>';
+  ROOT.innerHTML = nav() + (vs.length > 1 ? `<div class="ctl isec inv-views"><b class="inv-title">${esc(W.markets[C].name)}</b>${vs.map(v => chip(V === v[0], `data-go="${link(C, v[0])}"`, v[1], v[2])).join("")}</div>` : "") + '<div class="inv-body"></div><p class="inv-cap">Evidence, not investment advice. Prices are not live: check a current quote before you buy.</p>';
   BODY = ROOT.querySelector(".inv-body");
   try { (C ? { cmp: compare, gov: government, corp: companies, when, buy }[V] : world)(); }
   catch (e) { console.error("Invest · " + C + " " + V, e); BODY.innerHTML = '<div class="empty pad">This view could not be drawn. The others still work.</div>'; }
@@ -300,10 +300,11 @@ function head(m) {
 const cells = c => Object.fromEntries(Object.entries(W.corp[c]?.cells || {}).map(([k, [n, y, spr, mac, yrs, gov]]) => [k, { n, y, spr, mac, yrs, gov }]));
 /* run fn(file) now if the file is here, else once it lands and the reader is still on this page */
 const FILES = {};
-function withFile(name, fn) {
+const corpList = c => (c === "US" ? get("corp_US.json") : get("corp_rest.json").then(d => d?.[c] || null));   // every other country shares one file
+function withFile(name, fn, load = () => get(name)) {
   if (FILES[name]) return fn(FILES[name]);
   const key = C + V;
-  get(name).then(D => {
+  load().then(D => {
     if (D) { if (D.cols) D.ix = Object.fromEntries(D.cols.map((k, i) => [k, i])); FILES[name] = D; }
     if (ROOT?.isConnected && C + V === key) fn(D);
   }).catch(e => console.error("Invest · " + name, e));
@@ -416,7 +417,7 @@ function companies() {
       ${co.ccy.length > 1 ? `<span class="sep"></span>${chip(!f.ccy, 'data-ccy=""', "All currencies")}${co.ccy.map(([k]) => chip(f.ccy === k, `data-ccy="${k}"`, cc(k))).join("")}` : ""}${old < .5 && co.old ? `<span class="sep"></span>${chip(f.fresh, "data-fresh", "Fresh prices only", `Hides ${nf(co.old)} bonds whose last price is not from the latest session`)}` : ""}<span class="count" id="inv-n"></span></div><p class="inv-cap">${PRESET[f.p][1]}${f.p === "paid" && old <= .5 ? " Old prices are left out." : ""}</p><div id="inv-ct"><div class="loading">Loading ${nf(co.n)} bonds…</div></div></div>`;
   gridPaint(cells(C));
   S.D = null;
-  withFile(`corp_${C}.json`, D => { if (D) bondList(D, f, old); else $("#inv-ct").innerHTML = '<div class="empty pad">The bond list for this country is not built.</div>'; });
+  withFile("corp_" + C, D => { if (D) bondList(D, f, old); else $("#inv-ct").innerHTML = '<div class="empty pad">The bond list for this country is not built.</div>'; }, () => corpList(C));
 }
 function bondList(D, f, old) {
   const i = D.ix, g = (r, k) => r[i[k]], sp = r => D.issuers[g(r, "iss")] || g(r, "fam");
@@ -482,7 +483,7 @@ function when() {
         <p class="inv-cap">${nr ? `Starting from today's level, the next year averaged ${sg(nr.avg)} points against government bonds and won ${nf(nr.win)}% of the time.` : ""}</p><div class="inv-sp" data-path="${x}"></div></div>`; }).join("")}</div>
     <div class="card">${h3("What a bond desk checks each morning", "US market, today against its own history")}<div id="inv-w"></div><p class="inv-cap"><a href="#tab=decide">Where futures put the Fed's rate over the next year →</a></p></div>`;
   const body = BODY;
-  get("spread_path.json").then(P => { if (P && body === BODY) for (const el of body.querySelectorAll("[data-path]")) { const p = P[el.dataset.path], [y0, m0] = p.start.split("-").map(Number); lineChart(el, { height: 120, legend: false, series: [{ name: "Extra yield", color: "var(--accent)", width: 1.8, fmt: v => nf(v, 1), pts: p.v.map((v, i) => { const t = y0 * 12 + m0 - 1 + i * p.step; return [new Date(Date.UTC(Math.floor(t / 12), t % 12 + 1, 0)).toISOString().slice(0, 10), v]; }) }] }); } });
+  if (LOCAL) get("spread_path.json").then(P => { if (P && body === BODY) for (const el of body.querySelectorAll("[data-path]")) { const p = P[el.dataset.path], [y0, m0] = p.start.split("-").map(Number); lineChart(el, { height: 120, legend: false, series: [{ name: "Extra yield", color: "var(--accent)", width: 1.8, fmt: v => nf(v, 1), pts: p.v.map((v, i) => { const t = y0 * 12 + m0 - 1 + i * p.step; return [new Date(Date.UTC(Math.floor(t / 12), t % 12 + 1, 0)).toISOString().slice(0, 10), v]; }) }] }); } });
   const N = { slope: ["10-year minus 2-year yield", "Below zero has come before most US recessions; the climb back above zero often comes with rate cuts."], move: ["Expected swing in yields (MOVE)", "What options say yields will do in a year, bp. High = nervous; cushions need to be bigger."], tp: ["Term premium, 10-year", "Extra pay for locking money up rather than rolling short bills. Higher = long bonds pay better for their risk."],
     real: ["Inflation-protected 10-year yield", "What the government pays after inflation. High = more left after inflation if held to the end."], be: ["Inflation priced in, 10 years", "The inflation rate at which normal and inflation-linked Treasuries pay the same."], ig: ["Investment-grade extra yield", "Low = little pay for default and downgrade risk."], hy: ["High-yield extra yield", "The credit market's fear gauge."],
     bbgap: ["BB minus BBB", "Pay for stepping from investment grade into junk. Narrow = buyers are reaching for yield."], cccgap: ["CCC minus B", "Widening while the rest is calm = stress starting at the weakest companies."], banks: ["Banks tightening loan terms, net", "Above zero = more banks making borrowing harder. Quarterly."], drift: ["Rating cuts per raise, 90 days", "S&P and Fitch actions on the bonds here. Above 1 = more cuts than raises."] };

@@ -15,7 +15,7 @@ looks like past good entries, and what can be bought (funds, Treasury and SGS is
 | Governments | `gov.py` | clean yields, monthly returns of each maturity rebuilt from the curve |
 | Entry tests | `signals.py` | the five government signals and their record |
 | Credit | `credit.py` | promised against kept, spread buckets, credit signals |
-| Company bonds | `corp.py` | `web/data/invest/corp_<ISO2>.json`, rating x maturity medians |
+| Company bonds | `corp.py` | `web/data/invest/corp_US.json`, `corp_rest.json` (all other countries), rating x maturity medians |
 | Issues and funds | `issues.py`, `data/invest/funds.json` | Treasury and SGS lists, sovereign ratings, fund facts. `funds.json` is kept by hand |
 | Assembly | `build.py` | `web/data/invest/world.json` (everything except the bond lists) |
 | Page | `web/invest.js`, `web/invest.css` | hooked into `web/app.js` (TABS, RENDER, `renderInvest`) and `web/index.html` |
@@ -70,8 +70,10 @@ Credit: starting spread matters (IG t 4.3, HY t 3.0); spread trend and bank lend
 
 ## Publishing
 
-Localhost only until the owner says so. To publish: set `const PUBLIC_ON = true;` in `web/invest.js`, bump `?v=` in `web/index.html`, deploy.
+On the public site since 2026-12-23. The switch is `const PUBLIC_ON` in `web/invest.js`: set it to false, bump `?v=` in `web/index.html` and
+deploy to take the tab down everywhere but localhost.
 `sp500-dashboard/build_public.sh` leaves `data/invest/` out of the public copy while the switch is off, and includes it when on.
 `spread_path.json` (quarterly points of two licensed ICE BofA spread series, drawn under the credit bars) is never copied to the public site;
 without it the page simply leaves those two lines out.
+Keep the number of generated files small: the public site is at its file limit, and each extra file pushes a company page off it.
 The generated files are git-ignored here because this repository is public.

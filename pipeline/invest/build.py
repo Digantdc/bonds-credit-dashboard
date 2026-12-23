@@ -5,7 +5,7 @@
     cd pipeline && python3 -m invest.build --offline    # no network: cached reference files, stored histories
 
 Writes web/data/invest/: world.json (22 government markets, signals, credit indices, funds, per-country corporate summary),
-corp_<ISO2>.json (every priced bond of that country's issuers) and issues_US.json / issues_SG.json (government bonds by issue).
+corp_US.json and corp_rest.json (every priced bond, by country of the issuer) and issues_US.json / issues_SG.json (government bonds by issue).
 Run invest.series first (run_all.sh does). Method notes: docs/INVEST.md. Any failure leaves the last good files in place.
 """
 import argparse
@@ -249,7 +249,7 @@ def main():
            "signals": credit.study(CR, Z), "names": credit.SIG}
     # raw points of a licensed index: a file of its own, which the public build always leaves out (docs/INVEST.md)
     path = {k: {"start": str(v.index[0]), "step": 3, "v": [round(float(x), 2) for x in v]} for k, v in q.items()}
-    (OUT / "spread_path.json").write_text(json.dumps(path, separators=(",", ":")))
+    corp.put(OUT / "spread_path.json", path)
     acts = json.loads((C.WEBDATA / "actions.json").read_text())["rows"]
     crows, skipped = corp.load(DLY, asof)
     corp.relative_value(crows)
@@ -264,14 +264,12 @@ def main():
             day = MKT[iso]["as_of"]
             o = {"meta": {"as_of": day, "list_as_of": doc["as_of"], "generated": gen, "ccy": G.MK[iso][1], "bills": doc.get("bills")},
                  "rows": issues.price(doc["rows"], pts, day)}
-            (OUT / f"issues_{iso}.json").write_text(json.dumps(o, separators=(",", ":")))
+            corp.put(OUT / f"issues_{iso}.json", o)
     world = {"meta": {"generated": gen, "as_of": max(m["as_of"] for m in MKT.values()), "corp_as_of": asof, "shocks": SHOCKS, "windows": WIN,
                       "ratings_read": rt["fetched"], "split": str(X.SPLIT), "skipped": dict(skipped),
                       "hist_to": str(pd.Timestamp.today().to_period("M") - 1)},
              "markets": MKT, "signals": sig, "score": score, "credit": cre, "watch": watch(CR, DLY["US"], acts, asof), "funds": funds(issues.cached("funds_sgx.json", issues.sgx_funds, 1, a.offline)), "corp": csum}
-    tmp = OUT / "world.json.tmp"
-    tmp.write_text(json.dumps(rnd(world), separators=(",", ":"), ensure_ascii=False))
-    tmp.replace(OUT / "world.json")
+    corp.put(OUT / "world.json", rnd(world))
     print(f"invest build: {len(MKT)} government markets, {sum(c['n'] for c in csum.values()):,} corporate bonds in {len(csum)} countries, "
           f"{(OUT / 'world.json').stat().st_size // 1024} KB, as of {world['meta']['as_of']}")
     return 0

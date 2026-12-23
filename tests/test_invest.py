@@ -173,6 +173,20 @@ def test_world_file_is_consistent():
             assert v["kept"] == pytest.approx(v["ret"] - v["gov"], abs=0.002) and v["kept"] < v["avg_oas"], k
 
 
+def bonds_of(iso):
+    return json.loads((DATA / "corp_US.json").read_text()) if iso == "US" else json.loads((DATA / "corp_rest.json").read_text())[iso]
+
+
+@need_files
+def test_the_tab_ships_few_files_and_every_country_has_its_list():
+    """The public site is at its file limit: every extra file here takes a company page off it."""
+    assert {p.name for p in DATA.iterdir()} == {"world.json", "spread_path.json", "corp_US.json", "corp_rest.json",
+                                                "issues_US.json", "issues_SG.json"}
+    w = json.loads((DATA / "world.json").read_text())["corp"]
+    assert set(w) == {"US"} | set(json.loads((DATA / "corp_rest.json").read_text()))
+    assert all(len(bonds_of(i)["rows"]) == w[i]["n"] for i in w)
+
+
 @need_files
 def test_raw_index_points_stay_out_of_the_shared_file():
     assert "path" not in json.loads((DATA / "world.json").read_text())["credit"]
@@ -181,7 +195,7 @@ def test_raw_index_points_stay_out_of_the_shared_file():
 
 @need_files
 def test_country_files_have_same_date_spreads():
-    d = json.loads((DATA / "corp_DE.json").read_text())
+    d = bonds_of("DE")
     c = {k: i for i, k in enumerate(d["cols"])}
     long = S.split(pd.read_parquet(S.DIR / "gov.parquet")) if (S.DIR / "gov.parquet").exists() else pytest.skip("no store")
     by = {"DE": G.daily("DE", long)}
@@ -196,7 +210,7 @@ def test_country_files_have_same_date_spreads():
 def test_rating_grid_matches_the_bond_list_and_unrated_is_blank():
     w = json.loads((DATA / "world.json").read_text())["corp"]
     for iso in ("US", "DE", "GB"):
-        d = json.loads((DATA / f"corp_{iso}.json").read_text())
+        d = bonds_of(iso)
         c = {k: i for i, k in enumerate(d["cols"])}
         g = lambda r, k: r[c[k]]
         assert not [r for r in d["rows"] for k in ("rt", "snp", "mdy", "fit") if g(r, k) is not None and g(r, k) <= 500]

@@ -156,9 +156,18 @@ def summary(rows):
 R = {"px": 3, "cpn": 3, "yrs": 2, "y": 3, "mac": 2, "mod": 2, "cvx": 1, "spr": 0, "rv": 0}
 
 
+def put(path, doc):
+    """Whole or not at all: a publish can copy this folder at any moment."""
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(doc, separators=(",", ":"), ensure_ascii=False))
+    tmp.replace(path)
+
+
 def write(rows, outdir, asof, generated):
-    """corp_<ISO2>.json for every country with 5+ priced bonds. Returns {iso2: summary}."""
-    by, out = defaultdict(list), {}
+    """Bond lists of every country with 5+ priced bonds: corp_US.json, and corp_rest.json = {iso2: list} for the others.
+    Two files, not one per country: the public site is at its file limit, so each extra file pushes a company page out.
+    Returns {iso2: summary}."""
+    by, out, rest = defaultdict(list), {}, {}
     for r in rows:
         if r["country"] in ISO:
             by[ISO[r["country"]]].append(r)
@@ -185,6 +194,10 @@ def write(rows, outdir, asof, generated):
         s = {"name": name[iso], **summary(z)}
         doc = {"meta": {"as_of": asof, "generated": generated, "country": iso, **s}, "cols": COLS, "flags": F, "issuers": issuers,
                "rows": data}
-        (outdir / f"corp_{iso}.json").write_text(json.dumps(doc, separators=(",", ":"), ensure_ascii=False))
         out[iso] = s
+        if iso == "US":
+            put(outdir / "corp_US.json", doc)
+        else:
+            rest[iso] = doc
+    put(outdir / "corp_rest.json", rest)
     return out
