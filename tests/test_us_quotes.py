@@ -98,6 +98,9 @@ class Session(unittest.TestCase):
         got, s = one(row(day="2026-11-10", src="tv", fresh=False), trade(day="2026-12-23"))
         self.assertEqual((got["close"], s["as_of"], s["trade_date"]), (99.0, DAY, "2026-12-23"))
 
+    def test_a_carried_row_never_sets_the_us_date(self):
+        self.assertEqual(U.session_of([row(), row("FINRA:B", day="2026-12-23", src="tv", fresh=False)]), DAY)
+
     def test_the_date_of_a_screener_pull(self):
         """Rows straight from TradingView's screener carry no px_fresh: all of them count."""
         rows = [{k: v for k, v in row(f"FINRA:{i}", day=d).items() if k not in ("px_fresh", "px_src")} for i, d in enumerate(("2026-11-10", "2026-11-11"))]
