@@ -272,7 +272,7 @@ def main():
     tmp = OUT / "world.json.tmp"
     tmp.write_text(json.dumps(rnd(world), separators=(",", ":"), ensure_ascii=False))
     tmp.replace(OUT / "world.json")
-    print(f"invest build: {len(MKT)} government markets, {len(crows):,} corporate bonds in {len(csum)} countries, "
+    print(f"invest build: {len(MKT)} government markets, {sum(c['n'] for c in csum.values()):,} corporate bonds in {len(csum)} countries, "
           f"{(OUT / 'world.json').stat().st_size // 1024} KB, as of {world['meta']['as_of']}")
     return 0
 
