@@ -148,7 +148,7 @@ function mktChip(r) {
 
 const DATA = "data/";
 const TABS = [
-  { id: "home", label: "Home" }, { id: "issuer", label: "Issuer" }, { id: "ratings", label: "Ratings" },
+  { id: "home", label: "Home" }, ...(window.Invest?.live?.() ? [{ id: "invest", label: "Invest" }] : []), { id: "issuer", label: "Issuer" }, { id: "ratings", label: "Ratings" },
   { id: "universe", label: "Universe" }, { id: "bonds", label: "Bonds" }, { id: "decide", label: "Decide" }, { id: "curve", label: "Curve" },
   ...(window.Sovereign?.live?.() ? [{ id: "sovereign", label: "Sovereign" }] : []),
   { id: "about", label: "About" },
@@ -448,8 +448,9 @@ function route() {
 function renderNav() {
   $("#nav").innerHTML = TABS.map(t => `<button data-tab="${t.id}" class="${ROUTE.tab === t.id ? "on" : ""}">${t.label}${t.id === "issuer" && lastIssuer ? `<span class="nb">${esc(lastIssuer)}</span>` : ""}</button>`).join("");
 }
-const RENDER = { home: renderHome, issuer: renderIssuer, ratings: renderRatings, universe: renderUniverse, bonds: renderBonds, decide: renderDecide, curve: renderCurve, sovereign: renderSovereign, about: renderAbout };
+const RENDER = { home: renderHome, invest: renderInvest, issuer: renderIssuer, ratings: renderRatings, universe: renderUniverse, bonds: renderBonds, decide: renderDecide, curve: renderCurve, sovereign: renderSovereign, about: renderAbout };
 function renderDecide() { if (!window.BondDecision?.mount?.(main, ROUTE, { ensureBonds, curve: D.curve, spLabel: c => SP_L[c] })) main.innerHTML = '<div class="empty pad">Decide view not available.</div>'; }   // web/decision.js (bond decision view)
+function renderInvest() { if (!window.Invest?.mount?.(main, ROUTE, { tableHTML, TBL, cfBar, applyCF, sortRows })) main.innerHTML = '<div class="empty pad">Invest tab not available.</div>'; }   // web/invest.js (localhost-first ship switch)
 function renderSovereign() { if (!window.Sovereign?.mount?.(main, ROUTE, { tableHTML, TBL, cfBar, applyCF, sortRows })) main.innerHTML = '<div class="empty pad">Sovereign tab not available.</div>'; }   // web/sovereign.js (localhost-first ship switch)
 function render() {
   const key = ROUTE.tab + "/" + (ROUTE.t || "");
@@ -668,7 +669,7 @@ const stockSym = r => typeof r.stock === "string" ? r.stock : r.stock?.sym || nu
 const stockCell = r => { const s = stockSym(r); return s ? `<span class="tk">${esc(s.split(":").pop())}</span>` : NA; };
 /* Price sits beside market cap as its own column rather than tucked into the Stock cell, so it can be sorted
    and filtered like every other number. */
-const stockClose = r => { const c = typeof r.stock === "object" ? r.stock.close : ISS.byT.get(r.t)?.stock?.close; return isNum(c) ? c : null; };
+const stockClose = r => { const c = typeof r.stock === "object" ? r.stock?.close : ISS.byT.get(r.t)?.stock?.close; return isNum(c) ? c : null; };   // stock is null for issuers with no listed share
 const PRICE_COL = { k: "close", h: "Price", f: r => f.px(stockClose(r)), s: stockClose, tip: "Last close of the family's stock, in its own listing currency." };
 /* The full return ladder, one definition shared by every family-level table so a column of a given name is the
    same horizon everywhere. */

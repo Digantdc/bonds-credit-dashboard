@@ -96,6 +96,13 @@ fi
 if [[ -z "$OFFLINE" ]]; then
   "$PY" "$DIR/pipeline/fed_path.py" 2>&1 | tail -n 1 | tee -a "$LOG" || true
 fi
+# Invest tab (2026-12-23): yields, exchange rates, credit indices and lending standards (about 55 short TradingView websocket
+# sessions, free), then web/data/invest/ (country ladders, payoff history, entry tests, every priced company bond, Treasury and
+# SGS lists). About 30 s. Never fatal: a failed step keeps the last good files. Reads what the stages above built. Shown on
+# localhost only until web/invest.js PUBLIC_ON (the cockpit's build_public.sh leaves data/invest/ out until then). docs/INVEST.md.
+( cd "$DIR/pipeline" && /usr/bin/perl -e 'alarm shift; exec @ARGV' 300 "$PY" -m invest.series $OFFLINE ) 2>&1 | tail -n 1 | tee -a "$LOG"
+( cd "$DIR/pipeline" && /usr/bin/perl -e 'alarm shift; exec @ARGV' 300 "$PY" -W ignore -m invest.build $OFFLINE ) 2>&1 | tail -n 1 | tee -a "$LOG"
+[[ ${pipestatus[1]:-1} -eq 0 ]] || echo "invest build: WARN failed (last good files kept; bonds run unaffected)" | tee -a "$LOG"
 # Publish (2026-10-14): the public /bonds/ section only moved when the cockpit next published (the 21:00 gap job),
 # so markets.digantdc.com/bonds/ ran ~11 h behind this job every day. The cockpit's deploy_public.sh copies bonds/data
 # with everything else (data files only while its .deploy-hold is up) — never fatal for the bonds run.

@@ -42,3 +42,8 @@ state/bond_coverage/launchd_drafts/
 # IBKR FINRA price layer (2026-11-19, pipeline/finra_ibkr.py): quote files and the ISIN -> conId cache are re-derivable
 data/raw_ibkr/
 state/finra_ibkr/
+
+# Invest tab (docs/INVEST.md): vendor histories, cached registers and the built files are all re-derivable; funds.json is hand-kept
+data/invest/*
+!data/invest/funds.json
+web/data/invest/
