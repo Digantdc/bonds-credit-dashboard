@@ -143,6 +143,9 @@ class Built(unittest.TestCase):
         late = [b["sym"] for b in self.us if b["px_date"] < self.meta["old_before"] and store.get(b["sym"], {}).get("d", "") > b["px_date"] and store[b["sym"]].get("ytw")]
         self.assertEqual(late, [])
 
+    def test_no_bond_shows_a_zero_yield(self):
+        self.assertEqual([b["sym"] for b in self.us if b["ytw"] == 0], [])      # IBKR's 0 means it has none (finra_ibkr.y_ok)
+
     def test_the_status_file_counts_what_the_pages_show(self):
         us = self.status["us"]
         self.assertEqual(us["n"], len(self.us))

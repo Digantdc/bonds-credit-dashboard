@@ -94,6 +94,30 @@ class ComposeRow(unittest.TestCase):
         self.assertEqual(r["px_yield"], "calc_disagree")
         self.assertLess(r["yield_to_worst"], 6)
 
+    def test_a_zero_from_ibkr_is_no_yield(self):
+        self.assertEqual([F.y_ok(v) for v in (0, 0.0, -1, None, float("nan"), -0.4, 5.25)], [None] * 5 + [-0.4, 5.25])
+        frn = tv_row(description="AB Corp FRN 15-JUN-2031", coupon_frequency="quarterly")
+        r, kind = F.compose_row(frn, self.q(bid=99.9, ask=100.1, bidYield=0.0, askYield=0.0), None, self.S)
+        self.assertEqual((kind, r["close"]), ("ibkr_mid", 100.0))                                      # the price is good
+        self.assertEqual((r["yield_to_maturity"], r["yield_to_worst"], r["px_yield"]), (None, None, None))
+        r, _ = F.compose_row(tv_row(), self.q(bid=98.7, ask=98.9, bidYield=0.0, askYield=0.0), None, self.S)
+        self.assertAlmostEqual(r["yield_to_worst"], BY.ytm(98.8, 5.0, "2031-06-15", BY.settle_date(self.S, 1), 2), places=3)
+        self.assertEqual(r["px_yield"], "calc")                                                         # a plain bond: ours
+
+    def test_one_real_side_is_never_averaged_with_a_zero(self):
+        perp = tv_row(description="AB Corp 7.1% PERP", maturity_date=None)
+        for sides in ({"bidYield": 8.682, "askYield": 0.0}, {"bidYield": 0.0, "askYield": 8.682}, {"bidYield": 8.682}):
+            r, kind = F.compose_row(perp, self.q(bid=94.2, ask=94.4, **sides), None, self.S)
+            self.assertEqual((kind, r["yield_to_worst"], r["px_yield"]), ("ibkr_mid", 8.682, "ibkr"), sides)
+
+    def test_the_pull_waits_for_a_real_yield_and_never_stores_a_zero(self):
+        tk = mock.Mock(bid=99.0, ask=99.6, last=None, close=None, bidYield=5.25, askYield=0.0, lastYield=0.0, time=None, marketDataType=1)
+        self.assertFalse(F.complete(tk))
+        rec = F.ticker_rec(tk, 1, None)
+        self.assertEqual((rec["bidYield"], "askYield" in rec, "lastYield" in rec), (5.25, False, False))
+        tk.askYield = 5.11
+        self.assertTrue(F.complete(tk))
+
     def test_wide_market_uses_the_bid_and_bad_one_sided_print_is_rejected(self):
         r, kind = F.compose_row(tv_row(), self.q(bid=97.0, ask=110.0), None, self.S)
         self.assertEqual((kind, r["close"]), ("ibkr_bid", 97.0))

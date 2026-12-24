@@ -120,8 +120,10 @@ def px_ok(v):
 
 
 def y_ok(v):
+    """A yield, or None. IBKR sends exactly 0 (or -1) where it has none: about 1,900 of 12,000 bonds a session, mostly
+    floating-rate notes and perpetuals, 850 of them on one side of the quote only."""
     v = num(v)
-    return v if v is not None and v != -1 and -5 < v < 80 else None
+    return v if v and v != -1 and -5 < v < 80 else None
 
 
 def ymd(v) -> str | None:
@@ -442,7 +444,8 @@ def pick_price(q: dict | None, bar: dict | None, prev_close) -> tuple:
     by, ay = y_ok(q.get("bidYield")), y_ok(q.get("askYield"))
     why = None
     if b and a and a >= b and (a - b) / ((a + b) / 2) <= WIDE_SPREAD:
-        return (a + b) / 2, "mid", ((by + ay) / 2 if by is not None and ay is not None else None), None
+        ys = [y for y in (by, ay) if y is not None]              # one side alone is within a few bp of the middle
+        return (a + b) / 2, "mid", (sum(ys) / len(ys) if ys else None), None
     if b and a and a >= b:
         why = "wide"
     cands = []

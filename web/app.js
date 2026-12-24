@@ -1720,7 +1720,7 @@ function renderAbout() {
     <h3>Definitions</h3><dl>
       <dt>g-spread</dt><dd>Bond yield minus the interpolated government yield at the same maturity on the day of the bond's price, in basis points (bp, 1/100 of a percent). Where TradingView has no figure, or one more than 75 bp away from YTW − curve, the pipeline's own value is used and marked ≈.</dd>
       <dt>z-spread</dt><dd>The constant spread over the whole Treasury zero curve that reprices the bond; close to the g-spread for bullet bonds.</dd>
-      <dt>YTW</dt><dd>Yield-to-worst: the lowest yield across the bond's call and maturity dates at today's price.</dd>
+      <dt>YTW</dt><dd>Yield-to-worst: the lowest yield across the bond's call and maturity dates at today's price. A dash means the source gives none, mostly on floating-rate notes and perpetuals.</dd>
       <dt>Distressed</dt><dd>A bond at ≥1,000 bp over Treasuries or ≥10% YTW. A low price alone is not distress — a 2.5% coupon 2050 bond at 55 is a rates artefact.</dd>
       <dt>Market-implied rating</dt><dd>The notch whose calibration median spread (same maturity bucket) is nearest each bond's spread, aggregated per family weighted by outstanding face, over unsecured priced bonds only. Gap = official − implied: ▼2 means the market prices the issuer two notches harsher than the agencies.</dd>
       <dt>Official rating</dt><dd>The harshest of S&amp;P, Moody's and Fitch at issuer level (their labels differ: BBB- = Baa3). Split-rated families are flagged.</dd>
