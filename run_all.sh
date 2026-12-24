@@ -25,7 +25,7 @@ echo "=== $(date '+%F %T') build start" | tee -a "$LOG"
 # free). Before the build, so prices and curves are from the same session. Never fatal: a failed pull keeps the stored
 # prices, and the Cockpit's catchup.py flags the European date once it is more than 3 sessions old.
 if [[ -z "$OFFLINE" ]]; then
-  /usr/bin/perl -e 'alarm shift; exec @ARGV' 300 "$PY" "$DIR/pipeline/eu_quotes.py" 2>&1 | tail -n 3 | tee -a "$LOG" || true
+  /usr/bin/perl -e 'alarm shift; exec @ARGV' 900 "$PY" "$DIR/pipeline/eu_quotes.py" 2>&1 | tail -n 3 | tee -a "$LOG" || true
 fi
 if "$PY" "$DIR/pipeline/build.py" $OFFLINE 2>&1 | tee -a "$LOG"; then
   echo "build OK" | tee -a "$LOG"
@@ -47,7 +47,7 @@ bash "$SP/pipeline/sync_cvw.sh" --quiet 2>&1 | tee -a "$LOG" || true
 if [[ -z "$OFFLINE" ]]; then
   # Last trades of the US bonds the build above has no two-sided IBKR quote for (2026-12-24, ~660 of them, seconds)
   # -> data/raw_us/quotes.json; the --offline rebuild below lays them over the rows. Never fatal, like eu_quotes.py.
-  /usr/bin/perl -e 'alarm shift; exec @ARGV' 180 "$PY" "$DIR/pipeline/us_quotes.py" 2>&1 | tail -n 3 | tee -a "$LOG" || true
+  /usr/bin/perl -e 'alarm shift; exec @ARGV' 600 "$PY" "$DIR/pipeline/us_quotes.py" 2>&1 | tail -n 3 | tee -a "$LOG" || true
   "$PY" "$DIR/pipeline/rating_hist.py" --min-out 1e8 --max-age 30 2>&1 | tee -a "$LOG"
   "$PY" "$DIR/pipeline/build.py" --offline 2>&1 | tail -3 | tee -a "$LOG"
   # the Peers panel's Performance and Fundamentals faces: the cockpit's equity metrics cut to this universe
