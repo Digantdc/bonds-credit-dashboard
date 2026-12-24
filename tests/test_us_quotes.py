@@ -138,6 +138,8 @@ class Built(unittest.TestCase):
         store = Q.load(U.STORE).get("quotes") or {}
         if not store:
             self.skipTest("no stored trades on this machine")
+        if Path(U.STORE).stat().st_mtime > (ROOT / "web/data/bonds.json").stat().st_mtime:
+            self.skipTest("trades pulled after the last build: run pipeline/build.py --offline")
         late = [b["sym"] for b in self.us if b["px_date"] < self.meta["old_before"] and store.get(b["sym"], {}).get("d", "") > b["px_date"] and store[b["sym"]].get("ytw")]
         self.assertEqual(late, [])
 
