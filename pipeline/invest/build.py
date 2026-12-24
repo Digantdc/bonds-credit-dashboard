@@ -4,8 +4,9 @@
     cd pipeline && python3 -m invest.build              # after the main bonds build; ~40 s
     cd pipeline && python3 -m invest.build --offline    # no network: cached reference files, stored histories
 
-Writes web/data/invest/: world.json (22 government markets, signals, credit indices, funds, per-country corporate summary),
-corp_US.json and corp_rest.json (every priced bond, by country of the issuer) and issues_US.json / issues_SG.json (government bonds by issue).
+Writes web/data/invest/: world.json (22 government markets, signals, funds, per-country corporate summary), corp_US.json and
+corp_rest.json (every priced bond, by country of the issuer), issues_US.json / issues_SG.json (government bonds by issue) and _local.json
+(every figure worked out from the ICE BofA indices: localhost only, the public build never copies it).
 Run invest.series first (run_all.sh does). Method notes: docs/INVEST.md. Any failure leaves the last good files in place.
 """
 import argparse
@@ -26,6 +27,8 @@ SHOCKS = [-200, -100, -50, 0, 50, 100, 200]
 WIN = (12, 36, 60, 120)
 EDGES = {"carry": [-99, 0, 1, 2, 3, 99], "real": [-99, 0, 1, 2, 3, 99], "cushion": [-9, .5, .75, 1, 1.5, 99]}
 SCORED = ("carry", "real", "cushion")
+# ICE licenses its bond indices for internal use only (off the public site since 2026-12-24): these watch rows go to _local.json
+ICE_WATCH = ("ig", "hy", "bbgap", "cccgap")
 SP = {**{v: k for k, v in C.RATING_SP.items()}, **{v: k for k, v in C.RATING_MOODYS.items()}}
 
 
@@ -245,12 +248,14 @@ def main():
         ctab[k]["keptw"] = {w: (ctab[k]["win"][w] - ctab[k]["win_gov"][w]) if None not in (ctab[k]["win"][w], ctab[k]["win_gov"][w]) else None
                             for w in ctab[k]["win"]}
     q = {k: Z[k]["o"].iloc[::-3].iloc[::-1] for k in ("IG", "HY")}
-    cre = {"table": ctab, "buckets": {k: credit.buckets(Z, k) for k in ("IG", "HY")},
-           "signals": credit.study(CR, Z), "names": credit.SIG}
-    # raw points of a licensed index: a file of its own, which the public build always leaves out (docs/INVEST.md)
-    path = {k: {"start": str(v.index[0]), "step": 3, "v": [round(float(x), 2) for x in v]} for k, v in q.items()}
-    corp.put(OUT / "spread_path.json", path)
     acts = json.loads((C.WEBDATA / "actions.json").read_text())["rows"]
+    desk = watch(CR, DLY["US"], acts, asof)
+    # everything worked out from the ICE indices: a file of its own, which the public build always leaves out (docs/INVEST.md)
+    ice = {"credit": {"table": ctab, "buckets": {k: credit.buckets(Z, k) for k in ("IG", "HY")}, "signals": credit.study(CR, Z), "names": credit.SIG},
+           "watch": [w for w in desk if w["k"] in ICE_WATCH],
+           "path": {k: {"start": str(v.index[0]), "step": 3, "v": [round(float(x), 2) for x in v]} for k, v in q.items()}}
+    corp.put(OUT / "_local.json", rnd(ice))
+    (OUT / "spread_path.json").unlink(missing_ok=True)                # what this file was called until 2026-12-24
     crows, skipped = corp.load(DLY, asof)
     corp.relative_value(crows)
     csum = corp.write(crows, OUT, asof, gen)
@@ -268,7 +273,7 @@ def main():
     world = {"meta": {"generated": gen, "as_of": max(m["as_of"] for m in MKT.values()), "corp_as_of": asof, "shocks": SHOCKS, "windows": WIN,
                       "ratings_read": rt["fetched"], "split": str(X.SPLIT), "skipped": dict(skipped),
                       "hist_to": str(pd.Timestamp.today().to_period("M") - 1)},
-             "markets": MKT, "signals": sig, "score": score, "credit": cre, "watch": watch(CR, DLY["US"], acts, asof), "funds": funds(issues.cached("funds_sgx.json", issues.sgx_funds, 1, a.offline)), "corp": csum}
+             "markets": MKT, "signals": sig, "score": score, "watch": [w for w in desk if w["k"] not in ICE_WATCH], "funds": funds(issues.cached("funds_sgx.json", issues.sgx_funds, 1, a.offline)), "corp": csum}
     corp.put(OUT / "world.json", rnd(world))
     print(f"invest build: {len(MKT)} government markets, {sum(c['n'] for c in csum.values()):,} corporate bonds in {len(csum)} countries, "
           f"{(OUT / 'world.json').stat().st_size // 1024} KB, as of {world['meta']['as_of']}")

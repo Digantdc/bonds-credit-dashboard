@@ -12,7 +12,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
-from invest import corp, credit, gov as G, issues, maths as M, series as S, signals as X  # noqa: E402
+from invest import build, corp, credit, gov as G, issues, maths as M, series as S, signals as X  # noqa: E402
 
 WEB = ROOT / "web"
 DATA = WEB / "data" / "invest"
@@ -168,7 +168,7 @@ def test_world_file_is_consistent():
                 assert e["hist"]["SGD"] == e["hist"]["L"]
         s = m["entry"]
         assert s["score"] == sum(s[k] >= 1 for k in ("carry", "real", "cushion")), c
-    for k, v in W["credit"]["table"].items():
+    for k, v in json.loads((DATA / "_local.json").read_text())["credit"]["table"].items():
         if v.get("ret") is not None:
             assert v["kept"] == pytest.approx(v["ret"] - v["gov"], abs=0.002) and v["kept"] < v["avg_oas"], k
 
@@ -180,7 +180,7 @@ def bonds_of(iso):
 @need_files
 def test_the_tab_ships_few_files_and_every_country_has_its_list():
     """The public site is at its file limit: every extra file here takes a company page off it."""
-    assert {p.name for p in DATA.iterdir()} == {"world.json", "spread_path.json", "corp_US.json", "corp_rest.json",
+    assert {p.name for p in DATA.iterdir()} == {"world.json", "_local.json", "corp_US.json", "corp_rest.json",
                                                 "issues_US.json", "issues_SG.json"}
     w = json.loads((DATA / "world.json").read_text())["corp"]
     assert set(w) == {"US"} | set(json.loads((DATA / "corp_rest.json").read_text()))
@@ -188,9 +188,19 @@ def test_the_tab_ships_few_files_and_every_country_has_its_list():
 
 
 @need_files
-def test_raw_index_points_stay_out_of_the_shared_file():
-    assert "path" not in json.loads((DATA / "world.json").read_text())["credit"]
-    assert set(json.loads((DATA / "spread_path.json").read_text())) == {"IG", "HY"}
+def test_ice_figures_stay_out_of_every_shared_file():
+    """ICE licenses its bond indices for internal use only: whatever is worked out from them lives in _local.json, which is never published."""
+    w, x = (json.loads((DATA / f"{n}.json").read_text()) for n in ("world", "_local"))
+    assert set(x) == {"credit", "watch", "path"} and not {"credit", "path"} & set(w)
+    assert {r["k"] for r in x["watch"]} == set(build.ICE_WATCH) and not {r["k"] for r in w["watch"]} & set(build.ICE_WATCH)
+    assert set(x["path"]) == {"IG", "HY"} and {"table", "buckets", "signals"} <= set(x["credit"])
+    sh = S.SP / "build_public.sh"
+    assert not sh.exists() or "--exclude 'data/invest/_local.json'" in sh.read_text(), "the public builder must skip _local.json"
+
+
+def test_page_asks_for_the_licensed_file_on_localhost_only():
+    js = (WEB / "invest.js").read_text()
+    assert js.count('get("_local.json")') == 1 and 'LOCAL ? get("_local.json") : null' in js
 
 
 @need_files

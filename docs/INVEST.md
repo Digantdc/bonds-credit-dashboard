@@ -1,6 +1,7 @@
 # Invest tab: choosing bonds country by country
 
-`#tab=invest[&c=US][&v=cmp|gov|corp|when|buy]` (no `c` = World). Built 2026-12-23. **Status: localhost only.**
+`#tab=invest[&c=US][&v=cmp|gov|corp|when|buy]` (no `c` = World). Built and published 2026-12-23. **Two versions since 2026-12-24:** localhost shows everything; the public
+site leaves out every figure made from the ICE BofA indices (see Publishing).
 
 Answers, for 22 government markets and 39 countries of company issuers: what each maturity and rating pays, how long the money
 is out (Macaulay), how far the price can move (modified, convexity, DV01), what holders actually earned, whether today's entry
@@ -14,10 +15,10 @@ looks like past good entries, and what can be bought (funds, Treasury and SGS is
 | Maths | `maths.py` | prices, durations, 12-month payoff, cushion; `web/invest.js` repeats three of them and a test compares the two |
 | Governments | `gov.py` | clean yields, monthly returns of each maturity rebuilt from the curve |
 | Entry tests | `signals.py` | the five government signals and their record |
-| Credit | `credit.py` | promised against kept, spread buckets, credit signals |
+| Credit | `credit.py` | promised against kept, spread buckets, credit signals: all from ICE BofA indices, so all go to `_local.json` |
 | Company bonds | `corp.py` | `web/data/invest/corp_US.json`, `corp_rest.json` (all other countries), rating x maturity medians |
 | Issues and funds | `issues.py`, `data/invest/funds.json` | Treasury and SGS lists, sovereign ratings, fund facts. `funds.json` is kept by hand |
-| Assembly | `build.py` | `web/data/invest/world.json` (everything except the bond lists) |
+| Assembly | `build.py` | `web/data/invest/world.json` (everything except the bond lists) and `_local.json` (localhost only) |
 | Page | `web/invest.js`, `web/invest.css` | hooked into `web/app.js` (TABS, RENDER, `renderInvest`) and `web/index.html` |
 
 Run: `cd pipeline && python3 -m invest.series && python3 -W ignore -m invest.build` (about 35 s; `--offline` reuses the stores).
@@ -57,13 +58,13 @@ Score = how many of the three pass. Next-year return over cash: 0 of 3 -0.1 (won
 worst years -26, -36, -24, -21. **Caveats:** the 1-point cut-offs were set before the score was read but after the single signals were known, so
 the score is not an independent test. Monthly entries overlap. Since 2010 only 107 entries scored 3. Entries in 2021-22 lost at every score.
 
-Credit: starting spread matters (IG t 4.3, HY t 3.0); spread trend and bank lending standards do not.
+Credit signals are tested the same way on the ICE BofA indices; the results show on localhost only.
 
 ## Limits
 
 - UK and German histories start in 2014-16 for some maturities; the US 20-year in 2020. "Record from" shows it.
 - Local-currency company bonds of Japan, China, Korea, India, Singapore, Hong Kong and Taiwan are not in the feed: those pages show their US$ and euro bonds.
-- Payoff history by rating exists for US$ indices only. It covers all maturities, while the rows show 3 to 7 years.
+- Payoff history by rating exists for US$ indices only, and shows on localhost only. It covers all maturities, while the rows show 3 to 7 years.
 - Treasury and SGS yields and prices are read off the curve, not quotes. Other countries have no single-issue list.
 - SGX fund returns are left out: the feed misses payouts for some funds.
 - Singapore's gross debt is mostly invested, not spent (mof.gov.sg, "Our assets and liabilities"), so 166% of GDP overstates its burden.
@@ -73,7 +74,10 @@ Credit: starting spread matters (IG t 4.3, HY t 3.0); spread trend and bank lend
 On the public site since 2026-12-23. The switch is `const PUBLIC_ON` in `web/invest.js`: set it to false, bump `?v=` in `web/index.html` and
 deploy to take the tab down everywhere but localhost.
 `sp500-dashboard/build_public.sh` leaves `data/invest/` out of the public copy while the switch is off, and includes it when on.
-`spread_path.json` (quarterly points of two licensed ICE BofA spread series, drawn under the credit bars) is never copied to the public site;
-without it the page simply leaves those two lines out.
+**ICE BofA indices are licensed for internal use only**, so nothing worked out from them is published (owner decision, 2026-12-24). `build.py`
+writes it all to `_local.json`: spreads, returns, promised against kept, spread buckets, credit signals, four watch rows and the two spread
+lines. The builder never copies that file and the page asks for it on localhost only. Without it the public page drops those cards and
+quotes the medians of the bonds listed here instead. To see the public version locally, rename `_local.json` and reload. A new figure
+from a `BAML*` series belongs in `_local.json`; `test_ice_figures_stay_out_of_every_shared_file` checks it.
 Keep the number of generated files small: the public site is at its file limit, and each extra file pushes a company page off it.
 The generated files are git-ignored here because this repository is public.

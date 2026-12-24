@@ -3,6 +3,8 @@
    ONE global: window.Invest = { live, mount, PUBLIC_ON, _m }. ES module loaded BEFORE app.js, so TABS can ask live().
    Data: data/invest/{world,corp_US,corp_rest,issues_<ISO2>}.json (pipeline/invest/, docs/INVEST.md). Tables use app.js's own kit
    (sort + ▾ column filters) passed in as `helpers`.
+   W.credit (long-run spreads, returns and what holders kept, from the ICE BofA indices) is licensed for internal use only: it comes from
+   data/invest/_local.json, asked for on localhost and never published. Every view must read well without it.
    Hash: #tab=invest[&c=US][&v=cmp|gov|corp|when|buy]; no c = World. Choices kept in localStorage: inv-fx, inv-n.
    Screens describe what bonds pay and what happened before; they never tell the reader what to buy.
    Ship switch: PUBLIC_ON (true = on the public site since 2026-12-23; false = localhost only). Colours: CSS variables only. */
@@ -93,7 +95,7 @@ const TESTS = {
   cushion: { n: "Room for error", u: "× a normal year", d: 2, tip: "How far yields can rise before a year's return is wiped out, divided by how much they normally move in a year. Passes at 1 or more.", why: "Can it absorb a normal bad year?" },
 };
 const VIEWS = [["cmp", "Compare", "Government and company bonds of this country on one table"], ["gov", "Government", "Every maturity: yield, duration, payoff, history"],
-  ["corp", "Companies", "What each rating and maturity pays, and every bond"], ["when", "When to enter", "Three entry tests, their record, and credit spreads"], ["buy", "How to buy", "Funds and individual government bonds"]];
+  ["corp", "Companies", "What each rating and maturity pays, and every bond"], ["when", "When to enter", "Three entry tests, their record, and what a bond desk checks"], ["buy", "How to buy", "Funds and individual government bonds"]];
 
 /* ---------------------------------------------------------------- state + data */
 let H = null, W = null, ROOT = null, BODY = null, C = "", V = "", LAST = "";
@@ -245,13 +247,14 @@ function world() {
   const M = ORDER.filter(c => W.markets[c]).map(c => ({ c, m: W.markets[c], co: W.corp[c] })), n = S.n, best = Math.max(...M.map(r => r.m.entry.score ?? 0));
   const top = M.filter(r => r.m.entry.score === best).sort((a, b) => b.m.entry.carry - a.m.entry.carry), sr = scoreRow(best), s0 = scoreRow(0), hc = cc(home()), hm = home() === "USD" ? "US" : "SG";
   const gap = f => { const v = M.map(f); return Math.max(...v) - Math.min(...v); }, thin = p => p < 33 ? "thin" : p < 67 ? "about average" : "generous";
-  const own = L(W.markets[hm], "10").y, ig = W.credit.table.IG, hy = W.credit.table.HY;
+  const own = L(W.markets[hm], "10").y, ice = W.credit?.table, sp = Object.values(W.corp).filter(k => k.ig.n >= 10).map(k => k.ig.spr), usc = W.corp.US;
   BODY.innerHTML = say(`<b>${cap(list(top.map(r => the(r.m.name))))}</b> pass ${best} of the 3 entry tests today${best < 3 ? "; no market passes all three" : ""}.`,
     `Since ${W.score.from.slice(0, 4)}, 10-year bonds bought at ${best} of 3 beat cash over the next year ${nf(sr.win)}% of the time (average ${sg(sr.avg)} points). At 0 of 3: ${nf(s0.win)}% (${sg(s0.avg)}).`)
     + `<div class="grid g2"><div class="card">${h3("Government: 10-year yield, before and after locking the exchange rate", "", "Hedged yield = local yield − local 1-year rate + your 1-year rate")}
         <p class="inv-cap">Lock the exchange rate and the gap between the best and worst payer shrinks from ${pts(gap(r => L(r.m, "10").y))} to ${nf(gap(r => hedged(L(r.m, "10").y, r.m.ccy)), 1)}. Most of a high yield abroad pays for currency risk.</p><div id="inv-d1"></div></div>
       <div class="card">${h3("Companies: what they pay over their government", "3–7 years to maturity", "Median yield of plain bonds with 3 to 7 years left, in the currency most of that country's bonds use, against the government yield at the same maturity on the same day")}
-        <p class="inv-cap">Extra pay is ${thin(ig.pct)} today. US investment grade: ${nf(ig.oas * 100)} bp, lower on ${nf(ig.pct)}% of days since ${ig.from.slice(0, 4)}. US high yield: ${nf(hy.oas * 100)} bp, lower on ${nf(hy.pct)}%.</p><div id="inv-d2"></div></div></div>
+        <p class="inv-cap">${ice ? `Extra pay is ${thin(ice.IG.pct)} today. US investment grade: ${nf(ice.IG.oas * 100)} bp, lower on ${nf(ice.IG.pct)}% of days since ${ice.IG.from.slice(0, 4)}. US high yield: ${nf(ice.HY.oas * 100)} bp, lower on ${nf(ice.HY.pct)}%.`
+           : `Investment-grade companies pay ${nf(Math.min(...sp))} to ${nf(Math.max(...sp))} bp more than their government, depending on the country. In the US it is ${nf(usc.ig.spr)} bp, and ${nf(usc.hy.spr)} bp for high yield.`}</p><div id="inv-d2"></div></div></div>
     <div class="card"><div class="ctl"><b class="inv-title s">Every market</b>${["2", "5", "10", "30"].map(k => chip(n === k, `data-set="n:${k}"`, k + "-year", `Range, cushion, fall and returns for the ${k}-year bond`)).join("")}<span class="sep"></span><span>Returns in</span>${fxChips()}<span class="count">yields of ${day(W.meta.as_of)}</span></div><div id="inv-t"></div></div>`;
   const gov = { k: "y", name: "10-year yield", color: "var(--blue)", shape: "" }, hed = { k: "h", name: `Hedged to ${hc}`, color: "var(--orange)", shape: "di" };
   dumbbell($("#inv-d1"), M.map(r => { const y = L(r.m, "10").y, h = hedged(y, r.m.ccy); return { c: r.c, lab: r.m.name, y, h, end: pc(h), more: trow("", "1-year rate there", pc(r.m.cash[1])) }; }).sort((a, b) => b.h - a.h),
@@ -312,13 +315,14 @@ function withFile(name, fn, load = () => get(name)) {
 
 /* ================================================================ COMPARE */
 function compare() {
-  const m = W.markets[C], co = W.corp[C];
-  BODY.innerHTML = `<div id="inv-say"></div>${head(m)}<div class="grid g2"><div class="card" id="inv-cv"></div><div class="card" id="inv-kept"></div></div><div class="card" id="inv-all"></div>${glossary(m)}`;
-  const K = cells(C), main = co?.main, same = main === m.ccy || (main === "EUR" && m.ccy === "EUR"), T = W.credit.table, us = main === "USD", got = BANDS.filter(b => K[b[0] + "m"]?.n >= 5);
+  const m = W.markets[C], co = W.corp[C], ice = W.credit?.table;
+  BODY.innerHTML = `<div id="inv-say"></div>${head(m)}${ice ? '<div class="grid g2"><div class="card" id="inv-cv"></div><div class="card" id="inv-kept"></div></div>' : '<div class="card" id="inv-cv"></div>'}<div class="card" id="inv-all"></div>${glossary(m)}`;
+  const K = cells(C), main = co?.main, same = main === m.ccy || (main === "EUR" && m.ccy === "EUR"), T = ice || {}, us = main === "USD", got = BANDS.filter(b => K[b[0] + "m"]?.n >= 5);
   const igm = co?.ig, bb = K.BBm?.n >= 5 ? K.BBm : null;
   const steps = igm?.y ? `Investment-grade companies pay <b>${nf(igm.spr)} bp</b> more than ${same ? "the government" : `${cc(main)} government bonds`} at 3–7 years${bb ? `, BB-rated <b>${nf(bb.spr)} bp</b> more` : ""}` : "";
   $("#inv-say").innerHTML = say(steps ? `${steps}.` : `The 10-year pays <b>${pc(L(m, "10").y)}</b>. ${co ? `Only ${co.n} company bonds from ${esc(m.name)} are in the feed, too few to compare by rating` : `No company bonds from ${esc(m.name)} are in the feed`}.`,
-    us ? `Since ${T.IG.from.slice(0, 4)}, holders of US$ bonds kept ${nf(T.IG.kept, 1)} of the ${pts(T.IG.avg_oas)} a year promised on investment grade, and ${nf(T.BB.kept, 1)} of ${nf(T.BB.avg_oas, 1)} on BB. Defaults, rating cuts and price falls took the rest.`
+    us && ice ? `Since ${T.IG.from.slice(0, 4)}, holders of US$ bonds kept ${nf(T.IG.kept, 1)} of the ${pts(T.IG.avg_oas)} a year promised on investment grade, and ${nf(T.BB.kept, 1)} of ${nf(T.BB.avg_oas, 1)} on BB. Defaults, rating cuts and price falls took the rest.`
+      : co && same && steps ? `That extra yield is a promise: defaults, rating cuts and price falls take part of it. <a href="${link(C, "buy")}">What bond funds returned →</a>`
       : co && !same ? `These companies borrow mostly in ${cc(main)}, so their bonds are measured against ${cc(main)} government yields, not the local ones above.` : "");
   /* curve chart */
   const use = YEARS.map((_, b) => b).filter(b => K["G" + b]?.n >= 5), cv = $("#inv-cv"), X = use.map(b => K["G" + b].yrs);
@@ -332,7 +336,7 @@ function compare() {
     cv.innerHTML = `${h3("Government yield by maturity", `%, ${cc(m.ccy)}`)}<div id="inv-c1"></div>`;
     const t = tenors(m).map(Number); curves($("#inv-c1"), [{ name: "Government", color: "var(--text)", gov: true, pts: t.map((n, i) => [n, L(m, String(n)).y, i]) }], t);
   }
-  kept($("#inv-kept"), main);
+  if (ice) kept($("#inv-kept"), main);
   /* the one table */
   const f = FREQ[main] || 2, h = home(), wide = a => `<td style="${heat(a, 14)}">${sg(a, 1)}</td>`;
   const dur = got.map(b => T[b[0]]?.dur).filter(fin), rows = [], maxY = Math.max(...tenors(m).map(n => L(m, n).y), ...got.map(b => K[b[0] + "m"].y));
@@ -347,7 +351,7 @@ function compare() {
     ...(showH ? [[`In ${cc(h)} %`, `Yield after locking the exchange rate into ${cc(h)}`]] : []), ["Rating", ""], ["Macaulay", "Macaulay duration, years: the average wait for your money, weighted by size. Longer = price moves more."],
     ["Yields −1 pt", "Your 12-month return if yields fall 1 point"], ["No change", "Your 12-month return if yields stay where they are"], ["Yields +1 pt", "Your 12-month return if yields rise 1 point"],
     ["Worst 12m", "Worst 12-month total return in the record, %"], ["Worst fall", "Biggest peak-to-trough loss in the record, %"], ["Last 10y", "Total return over the last 10 years, % a year"]], rows)
-    + (!got.length ? "" : `<p class="inv-cap">Company rows are ${cc(main)} bonds with 3–7 years left. ${us ? `Their last three columns are the whole US$ index for that rating since ${T.IG.from.slice(0, 4)}, which holds longer bonds too (duration ${nf(Math.min(...dur))} to ${nf(Math.max(...dur))} years).` : "Long payoff history by rating exists only for US$ bonds, so their last three columns are blank."}${co.old > co.n / 2 ? ` Most prices date from ${day(co.price_date)}.` : ""}</p>`);
+    + (!got.length ? "" : `<p class="inv-cap">Company rows are ${cc(main)} bonds with 3–7 years left. ${us && ice ? `Their last three columns are the whole US$ index for that rating since ${T.IG.from.slice(0, 4)}, which holds longer bonds too (duration ${nf(Math.min(...dur))} to ${nf(Math.max(...dur))} years).` : ice ? "Long payoff history by rating exists only for US$ bonds, so their last three columns are blank." : "There is no long payoff history by rating here, so their last three columns are blank."}${co.old > co.n / 2 ? ` Most prices date from ${day(co.price_date)}.` : ""}</p>`);
 }
 /* what each rating promised and what holders kept */
 function kept(box, main) {
@@ -405,12 +409,12 @@ const PRESET = {
 };
 /* verdict and grid come from world.json, so they show at once; the bond list (up to 2 MB) follows */
 function companies() {
-  const co = W.corp[C], main = co.main, old = co.old / co.n, ix = W.credit.table.IG;
+  const co = W.corp[C], main = co.main, old = co.old / co.n, ix = W.credit?.table.IG;
   if (!S.f || S.f.c !== C) S.f = { c: C, p: "all", b: "", yb: "", ccy: "", q: "", fresh: false, one: false };
   const f = S.f, lc = W.markets[C]?.ccy;
   BODY.innerHTML = say(co.ig.y ? `Investment-grade companies from ${the(esc(co.name))} pay <b>${pc(co.ig.y)}</b> for 3–7 years, <b>${nf(co.ig.spr)} bp</b> over ${cc(main)} government bonds${co.hy.y ? `; high yield pays <b>${pc(co.hy.y)}</b>` : ""}.`
       : `${co.n < 30 ? "Only " : ""}${nf(co.n)} bonds from ${the(esc(co.name))} are in the feed${co.hy.y ? `; its high-yield bonds pay <b>${pc(co.hy.y)}</b> for 3–7 years` : ""}.`,
-      `${co.ig.y ? `${nf(co.n)} bonds from ${nf(co.issuers)} issuers` : `${nf(co.issuers)} issuers`}, mostly in ${cc(main)}. ${old > .5 ? `<b class="warn">${nf(old * 100)}% of prices are from ${day(co.price_date)}</b>, so check a live quote; spreads use that day's government yields.` : main === "USD" ? `US$ investment-grade extra yield has been lower than today on ${nf(ix.pct)}% of days since ${ix.from.slice(0, 4)}.` : ""}${lc && !co.ccy.some(x => x[0] === lc) ? ` ${cc(lc)} company bonds are not in the feed${C === "SG" ? "; the S$ company funds are under How to buy" : ""}.` : ""}`)
+      `${co.ig.y ? `${nf(co.n)} bonds from ${nf(co.issuers)} issuers` : `${nf(co.issuers)} issuers`}, mostly in ${cc(main)}. ${old > .5 ? `<b class="warn">${nf(old * 100)}% of prices are from ${day(co.price_date)}</b>, so check a live quote; spreads use that day's government yields.` : main === "USD" && ix ? `US$ investment-grade extra yield has been lower than today on ${nf(ix.pct)}% of days since ${ix.from.slice(0, 4)}.` : ""}${lc && !co.ccy.some(x => x[0] === lc) ? ` ${cc(lc)} company bonds are not in the feed${C === "SG" ? "; the S$ company funds are under How to buy" : ""}.` : ""}`)
     + `<div class="card"><div class="ctl"><b class="inv-title s">What each rating and maturity pays</b>${[["y", "Yield %"], ["spr", "Over government, bp"], ["mac", "Macaulay, years"], ["n", "Bonds"]].map(([k, l]) => chip(S.grid === k, `data-set="grid:${k}"`, l)).join("")}<span class="count">${cc(main)} · median of plain bonds · tap a cell to list them</span></div><div id="inv-grid"></div></div>
     <div class="card" id="inv-find"><div class="ctl inv-pre">${Object.entries(PRESET).map(([k, p]) => chip(f.p === k, `data-pre="${k}"`, p[0], p[1])).join("")}<span class="sep"></span>${chip(f.one, "data-one", "One per company", "Keeps each company's top bond on this list; open a row to reach the rest")}<input type="search" id="inv-q" placeholder="Company…" value="${esc(f.q)}" autocomplete="off"></div>
       <div class="ctl"><span>Rating</span>${chip(!f.b, 'data-band=""', "Any")}${BANDS.map(b => chip(f.b === b[0], `data-band="${b[0]}"`, b[1])).join("")}<span class="sep"></span><span>Years</span>${chip(f.yb === "", 'data-yb=""', "Any")}${YEARS.map(([a, b], j) => chip(f.yb === j, `data-yb="${j}"`, yLab(a, b))).join("")}
@@ -475,19 +479,18 @@ function when() {
     <div class="grid g2"><div class="card"><div class="ctl"><b class="inv-title s">All three together</b>${chip(since === "all", 'data-set="since:all"', `Since ${W.score.from.slice(0, 4)}`)}${chip(since === "post", 'data-set="since:post"', "Since 2010")}</div>
         ${columns(W.score.rows.map(r => ({ v: val(r), lab: `${r.lo} of 3`, sub: since === "all" ? `${nf(r.win)}% won` : `${nf(r.n_post)} entries`, on: r.lo === k, tip: `${cnt(r)} monthly entries in 22 markets. Worst 12 months ${nf(r.worst)}.` })), { h: 150 })}
         <p class="inv-cap">Bars: average return over cash in the next 12 months, points. Higher scores did better in ${W.score.right[0]} of ${W.score.right[1]} markets${late ? ", yet bonds bought in 2021–22, before the big rise in yields, lost to cash on average at every score" : ""}.</p></div>
-      <div class="card">${h3("Tests that did not hold up", "tried the same way, no reliable record", "Same data, same rule: right sign before and after 2010 and a t-value of 2 or more. These failed.")}${[["Yield high against its own 10 years", G.value.t, `today: ${fin(e.value) ? ord(e.value) + " percentile" : "—"}`], ["Yields already falling (trend)", G.trend.t, `today: ${fin(e.trend) ? sg(e.trend, 2) : "—"}`], ["Credit spreads narrowing", W.credit.signals.IG_trend.t, "company bonds"], ["Banks easing loan terms", W.credit.signals.IG_banks.t, "company bonds"]].map(([n, t, s]) => `<div class="inv-fail"><i class="no">✕</i><b>${n}</b><span>${s}</span><em>t ${nf(t, 1)}</em></div>`).join("")}
+      <div class="card">${h3("Tests that did not hold up", "tried the same way, no reliable record", "Same data, same rule: right sign before and after 2010 and a t-value of 2 or more. These failed.")}${[["Yield high against its own 10 years", G.value.t, `today: ${fin(e.value) ? ord(e.value) + " percentile" : "—"}`], ["Yields already falling (trend)", G.trend.t, `today: ${fin(e.trend) ? sg(e.trend, 2) : "—"}`], ...(W.credit ? [["Credit spreads narrowing", W.credit.signals.IG_trend.t, "company bonds"], ["Banks easing loan terms", W.credit.signals.IG_banks.t, "company bonds"]] : [])].map(([n, t, s]) => `<div class="inv-fail"><i class="no">✕</i><b>${n}</b><span>${s}</span><em>t ${nf(t, 1)}</em></div>`).join("")}
         <p class="inv-cap">For comparison, the three tests above score t ${nf(G.carry.t, 1)}, ${nf(G.real.t, 1)} and ${nf(G.cushion.t, 1)}. A ${fin(e.value) && e.value > 80 ? "high yield like today's" : "yield that is high for its history"} is not a signal by itself.</p></div></div>
-    <div class="grid g2">${["IG", "HY"].map(x => { const B = W.credit.buckets[x], t = W.credit.table[x], nr = B.rows.find(r => r.here);
+    ${!W.credit ? "" : `<div class="grid g2">${["IG", "HY"].map(x => { const B = W.credit.buckets[x], t = W.credit.table[x], nr = B.rows.find(r => r.here);
       return `<div class="card">${h3(x === "IG" ? "Company bonds, investment grade" : "Company bonds, high yield", `extra yield now ${nf(t.oas, 2)}, ${ord(t.pct)} percentile`, "US$ index: the longest record there is, and it sets the tone for other markets. Bars: next-12-month return over government bonds of the same duration, by the extra yield at the start.")}
         ${columns(B.rows.map(r => ({ v: r.avg, lab: r.hi >= 99 ? `${r.lo}+` : r.lo ? `${r.lo}–${r.hi}` : `under ${r.hi}`, sub: `${nf(r.win)}% won`, on: r.here, tip: `${r.n} months in ${r.spells} separate spells since ${B.from.slice(0, 4)}. Worst ${nf(r.worst)}.` })), { h: 130 })}
-        <p class="inv-cap">${nr ? `Starting from today's level, the next year averaged ${sg(nr.avg)} points against government bonds and won ${nf(nr.win)}% of the time.` : ""}</p><div class="inv-sp" data-path="${x}"></div></div>`; }).join("")}</div>
+        <p class="inv-cap">${nr ? `Starting from today's level, the next year averaged ${sg(nr.avg)} points against government bonds and won ${nf(nr.win)}% of the time.` : ""}</p><div class="inv-sp" data-path="${x}"></div></div>`; }).join("")}</div>`}
     <div class="card">${h3("What a bond desk checks each morning", "US market, today against its own history")}<div id="inv-w"></div><p class="inv-cap"><a href="#tab=decide">Where futures put the Fed's rate over the next year →</a></p></div>`;
-  const body = BODY;
-  if (LOCAL) get("spread_path.json").then(P => { if (P && body === BODY) for (const el of body.querySelectorAll("[data-path]")) { const p = P[el.dataset.path], [y0, m0] = p.start.split("-").map(Number); lineChart(el, { height: 120, legend: false, series: [{ name: "Extra yield", color: "var(--accent)", width: 1.8, fmt: v => nf(v, 1), pts: p.v.map((v, i) => { const t = y0 * 12 + m0 - 1 + i * p.step; return [new Date(Date.UTC(Math.floor(t / 12), t % 12 + 1, 0)).toISOString().slice(0, 10), v]; }) }] }); } });
+  if (W.path) { for (const el of BODY.querySelectorAll("[data-path]")) { const p = W.path[el.dataset.path], [y0, m0] = p.start.split("-").map(Number); lineChart(el, { height: 120, legend: false, series: [{ name: "Extra yield", color: "var(--accent)", width: 1.8, fmt: v => nf(v, 1), pts: p.v.map((v, i) => { const t = y0 * 12 + m0 - 1 + i * p.step; return [new Date(Date.UTC(Math.floor(t / 12), t % 12 + 1, 0)).toISOString().slice(0, 10), v]; }) }] }); } }
   const N = { slope: ["10-year minus 2-year yield", "Below zero has come before most US recessions; the climb back above zero often comes with rate cuts."], move: ["Expected swing in yields (MOVE)", "What options say yields will do in a year, bp. High = nervous; cushions need to be bigger."], tp: ["Term premium, 10-year", "Extra pay for locking money up rather than rolling short bills. Higher = long bonds pay better for their risk."],
     real: ["Inflation-protected 10-year yield", "What the government pays after inflation. High = more left after inflation if held to the end."], be: ["Inflation priced in, 10 years", "The inflation rate at which normal and inflation-linked Treasuries pay the same."], ig: ["Investment-grade extra yield", "Low = little pay for default and downgrade risk."], hy: ["High-yield extra yield", "The credit market's fear gauge."],
-    bbgap: ["BB minus BBB", "Pay for stepping from investment grade into junk. Narrow = buyers are reaching for yield."], cccgap: ["CCC minus B", "Widening while the rest is calm = stress starting at the weakest companies."], banks: ["Banks tightening loan terms, net", "Above zero = more banks making borrowing harder. Quarterly."], drift: ["Rating cuts per raise, 90 days", "S&P and Fitch actions on the bonds here. Above 1 = more cuts than raises."] };
-  $("#inv-w").innerHTML = plain([["", "", 1], ["Now", ""], ["3 months ago", ""], ["Against its history", "0 = lowest on record, 100 = highest"], ["As of", ""]], W.watch.map(w => { const u = w.u === "%" ? "%" : w.u.startsWith("bp") ? " bp" : w.u.startsWith("%") ? "%" : "", d = w.k === "drift" ? 2 : w.u === "%" ? 2 : w.k === "banks" ? 1 : 0; return `<tr title="${esc(N[w.k][1])}"><td class="l">${N[w.k][0]}</td><td><b>${fin(w.v) ? nf(w.v, d) + u : "—"}</b></td><td>${fin(w.ago) ? nf(w.ago, d) + u : w.k === "drift" ? `<span class="dim">${w.dn} cuts, ${w.up} raises</span>` : NA}</td><td>${fin(w.pct) ? `${range(w.pct)} <small class="dim">since ${w.from}</small>` : NA}</td><td class="dim">${day(w.date)}</td></tr>`; }), "watch");
+    bbgap: ["BB minus BBB", "Pay for stepping from investment grade into junk. Narrow = buyers are reaching for yield."], cccgap: ["CCC minus B", "Widening while the rest is calm = stress starting at the weakest companies."], banks: ["Banks tightening loan terms, net", "Above zero = more banks making borrowing harder. Quarterly."], drift: ["Rating cuts per raise, 90 days", "S&P and Fitch actions on the bonds here. Above 1 = more cuts than raises."] }, keys = Object.keys(N);
+  $("#inv-w").innerHTML = plain([["", "", 1], ["Now", ""], ["3 months ago", ""], ["Against its history", "0 = lowest on record, 100 = highest"], ["As of", ""]], W.watch.slice().sort((a, b) => keys.indexOf(a.k) - keys.indexOf(b.k)).map(w => { const u = w.u === "%" ? "%" : w.u.startsWith("bp") ? " bp" : w.u.startsWith("%") ? "%" : "", d = w.k === "drift" ? 2 : w.u === "%" ? 2 : w.k === "banks" ? 1 : 0; return `<tr title="${esc(N[w.k][1])}"><td class="l">${N[w.k][0]}</td><td><b>${fin(w.v) ? nf(w.v, d) + u : "—"}</b></td><td>${fin(w.ago) ? nf(w.ago, d) + u : w.k === "drift" ? `<span class="dim">${w.dn} cuts, ${w.up} raises</span>` : NA}</td><td>${fin(w.pct) ? `${range(w.pct)} <small class="dim">since ${w.from}</small>` : NA}</td><td class="dim">${day(w.date)}</td></tr>`; }), "watch");
 }
 
 /* ================================================================ BUY */
@@ -554,7 +557,7 @@ function mount(main, route, helpers) {
     const root = ROOT = main.querySelector("#inv-root");
     root.addEventListener("click", onClick); root.addEventListener("input", onInput); root.addEventListener("change", onChange);
     if (W) draw();
-    else get("world.json").then(d => { if (root !== ROOT || !root.isConnected) return; if (!d) { root.innerHTML = '<div class="empty pad">Bond data for this tab has not been built yet.</div>'; return; } W = d; draw(); }).catch(e => console.error("Invest · draw", e));
+    else Promise.all([get("world.json"), LOCAL ? get("_local.json") : null]).then(([d, x]) => { if (root !== ROOT || !root.isConnected) return; if (!d) { root.innerHTML = '<div class="empty pad">Bond data for this tab has not been built yet.</div>'; return; } W = x ? { ...d, ...x, watch: d.watch.concat(x.watch) } : d; draw(); }).catch(e => console.error("Invest · draw", e));
     void route;
     return true;
   } catch (e) { console.error("Invest · mount", e); return false; }

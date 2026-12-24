@@ -109,7 +109,7 @@ fi
 # Invest tab (2026-12-23): yields, exchange rates, credit indices and lending standards (about 55 short TradingView websocket
 # sessions, free), then web/data/invest/ (country ladders, payoff history, entry tests, every priced company bond, Treasury and
 # SGS lists). About 30 s. Never fatal: a failed step keeps the last good files. Reads what the stages above built.
-# Public since 2026-12-23, so the publish step below ships it daily (all but spread_path.json, a licensed series). docs/INVEST.md.
+# Public since 2026-12-23, so the publish step below ships it daily (all but _local.json, made from the licensed ICE indices). docs/INVEST.md.
 ( cd "$DIR/pipeline" && /usr/bin/perl -e 'alarm shift; exec @ARGV' 300 "$PY" -m invest.series $OFFLINE ) 2>&1 | tail -n 1 | tee -a "$LOG"
 ( cd "$DIR/pipeline" && /usr/bin/perl -e 'alarm shift; exec @ARGV' 300 "$PY" -W ignore -m invest.build $OFFLINE ) 2>&1 | tail -n 1 | tee -a "$LOG"
 [[ ${pipestatus[1]:-1} -eq 0 ]] || echo "invest build: WARN failed (last good files kept; bonds run unaffected)" | tee -a "$LOG"
