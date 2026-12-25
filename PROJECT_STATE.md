@@ -8,8 +8,10 @@ Resume from here in a few thousand tokens. Owner: Digant. Started 2026-09-22.
   measurements: `docs/DATA_NOTES.md` (US prices).
 - **2026-12-24 False 0% yields removed**: IBKR sends exactly 0 for "no yield". 424 bonds showed it, 264 of them with a false spread of about
   -480 bp, and 67 more showed half their real yield (0 averaged with the real side). `finra_ibkr.y_ok` + `pick_price`; DATA_NOTES has the
-  measurements. OPEN: bank notes whose IBKR yield is more than 1 point from our formula still get the formula, which is wrong for those that
-  turn floating before they mature (Goldman Sachs 3.615% 2028: 3.9% shown, 5.3% at IBKR).
+  measurements. First scheduled runs with it, and with both quote pulls: 12-24 and 12-25, fine, and live on the public site.
+  OPEN (asked the owner): notes whose IBKR yield is more than 1 point above our formula still get the formula, which is wrong for those that turn
+  floating before they mature (Goldman Sachs 3.615% 2028: 3.9% shown, 5.3% at IBKR). 43 notes, $60B face on 12-24; 6 of 29 jump from day to
+  day at IBKR (Enstar, H.B. Fuller, Athene ...), so a change needs a cap.
 - **2026-12-23 European prices refresh daily again** (they stood at 2026-11-11): `pipeline/eu_quotes.py` (TradingView quote feed, first
   stage of run_all.sh) and `pipeline/day_curves.py` (each spread against the government curve of its own price date). First pull:
   6,320 of 6,385 bonds at 2026-12-22. "Old price" tags on Bonds, Issuer, Decide; `eu_as_of` in run_status.json, watched by the cockpit

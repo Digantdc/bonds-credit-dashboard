@@ -649,7 +649,8 @@ def ticker_rec(tk, conid: int, err) -> dict:
 
 
 def complete(tk) -> bool:
-    return bool(px_ok(tk.bid) and px_ok(tk.ask) and y_ok(tk.bidYield) is not None and y_ok(tk.askYield) is not None)
+    """Both prices, and an answer on both yields. A 0 is an answer (IBKR has none): waiting longer never brought a real one."""
+    return bool(px_ok(tk.bid) and px_ok(tk.ask) and all(num(y) is not None and y != -1 for y in (tk.bidYield, tk.askYield)))
 
 
 async def quote_pass(client, guard, stop, items: list[tuple[str, int]], doc: dict, lines: int = MAX_LINES,

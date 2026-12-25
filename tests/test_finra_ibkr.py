@@ -110,9 +110,13 @@ class ComposeRow(unittest.TestCase):
             r, kind = F.compose_row(perp, self.q(bid=94.2, ask=94.4, **sides), None, self.S)
             self.assertEqual((kind, r["yield_to_worst"], r["px_yield"]), ("ibkr_mid", 8.682, "ibkr"), sides)
 
-    def test_the_pull_waits_for_a_real_yield_and_never_stores_a_zero(self):
-        tk = mock.Mock(bid=99.0, ask=99.6, last=None, close=None, bidYield=5.25, askYield=0.0, lastYield=0.0, time=None, marketDataType=1)
+    def test_the_pull_waits_for_both_answers_and_never_stores_a_zero(self):
+        tk = mock.Mock(bid=99.0, ask=99.6, last=None, close=None, bidYield=5.25, askYield=float("nan"), lastYield=0.0, time=None, marketDataType=1)
+        self.assertFalse(F.complete(tk))                    # not answered yet
+        tk.askYield = -1
         self.assertFalse(F.complete(tk))
+        tk.askYield = 0.0                                   # the answer is: no yield
+        self.assertTrue(F.complete(tk))
         rec = F.ticker_rec(tk, 1, None)
         self.assertEqual((rec["bidYield"], "askYield" in rec, "lastYield" in rec), (5.25, False, False))
         tk.askYield = 5.11

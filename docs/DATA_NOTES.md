@@ -80,7 +80,7 @@ Three sources, best first; `px_src` in bonds.json says which one a bond has.
 - Trades are read about 4 hours late, so the 09:30 SGT run sees New York trades up to about 16:30. A day counts from 17:00 there.
 - Matured US bonds are dropped, as the European ones are.
 - **IBKR's 0% yields (2026-12-24):** it sends exactly 0 where it has no yield, on both sides of the quote for about 1,000 bonds a session and
-  on one side for about 850. `finra_ibkr.y_ok` treats 0 as missing, and the pull keeps such a line open for its full 7 seconds. One real side
+  on one side for about 850. `finra_ibkr.y_ok` treats 0 as missing. Waiting longer for a real one brings none (tried 2026-12-24). One real side
   is used alone, never averaged with the 0. With no side left, a plain fixed-rate bond gets our own formula and the rest (floating-rate notes,
   perpetuals) stay blank. Evidence: against the same bond's two-sided quote on the neighbouring day, the lone side misses by a median 1.9 bp and
   our formula by 17.5 bp (290 pairs, mostly bank notes that turn floating before they mature, which the formula cannot see).
